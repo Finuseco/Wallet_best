@@ -178,11 +178,11 @@ fun AgentShoppingDialog(
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            containerColor = Color(0xFF0F172A),
+            containerColor = Color(0xFF7A22D4),
             topBar = {
                 // Header
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shadowElevation = 8.dp
                 ) {
                     Column(
@@ -204,7 +204,7 @@ fun AgentShoppingDialog(
                                         .size(42.dp)
                                         .background(
                                             Brush.linearGradient(
-                                                listOf(Color(0xFFFF6600), Color(0xFFFF9900))
+                                                listOf(Color(0xFF7A22D4), Color(0xFFFF9900))
                                             ),
                                             CircleShape
                                         ),
@@ -306,11 +306,11 @@ fun AgentShoppingDialog(
                         TabRow(
                             selectedTabIndex = uiState.shoppingActiveTab,
                             containerColor = Color.Transparent,
-                            contentColor = Color(0xFFFF6600),
+                            contentColor = Color(0xFF7A22D4),
                             indicator = { tabPositions ->
                                 TabRowDefaults.Indicator(
                                     modifier = Modifier.tabIndicatorOffset(tabPositions[uiState.shoppingActiveTab]),
-                                    color = Color(0xFFFF6600),
+                                    color = Color(0xFF7A22D4),
                                     height = 3.dp
                                 )
                             },
@@ -324,7 +324,7 @@ fun AgentShoppingDialog(
                                         Icon(
                                             imageVector = item.second,
                                             contentDescription = null,
-                                            tint = if (uiState.shoppingActiveTab == index) Color(0xFFFF6600) else Color(0xFF94A3B8),
+                                            tint = if (uiState.shoppingActiveTab == index) Color(0xFF7A22D4) else Color(0xFF94A3B8),
                                             modifier = Modifier.size(17.dp)
                                         )
                                     },
@@ -336,7 +336,7 @@ fun AgentShoppingDialog(
                                             fontSize = 11.5.sp,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
-                                            color = if (uiState.shoppingActiveTab == index) Color(0xFFFF6600) else Color(0xFF94A3B8)
+                                            color = if (uiState.shoppingActiveTab == index) Color(0xFF7A22D4) else Color(0xFF94A3B8)
                                         )
                                     }
                                 )
@@ -350,11 +350,16 @@ fun AgentShoppingDialog(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
-                    .background(Color(0xFF0B1120))
+                    .background(Color(0xFF190A28))
             ) {
-                if (uiState.isShoppingLoading && uiState.shoppingBoutiques.isEmpty() && uiState.shoppingProducts.isEmpty()) {
+                if (uiState.isLoadingShoppingBoutiques && uiState.shoppingBoutiques.isEmpty()) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Color(0xFFFF6600))
+                        CircularProgressIndicator(color = Color(0xFF7A22D4))
+                    }
+                } else if (uiState.shoppingBoutiquesError != null && uiState.shoppingBoutiques.isEmpty()) {
+                    Column(modifier = Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(uiState.shoppingBoutiquesError ?: "Chargement des boutiques impossible.", color = Color.White)
+                        Button(onClick = onRefresh) { Text("Réessayer") }
                     }
                 } else {
                     when (uiState.shoppingActiveTab) {
@@ -443,7 +448,7 @@ fun AgentShoppingDialog(
     if (showBoutiqueModal) {
         AlertDialog(
             onDismissRequest = { showBoutiqueModal = false },
-            containerColor = Color(0xFF1E293B),
+            containerColor = Color(0xFF7A22D4),
             shape = RoundedCornerShape(18.dp),
             title = {
                 Row(
@@ -453,7 +458,7 @@ fun AgentShoppingDialog(
                     Icon(
                         if (boutiqueToEdit != null) Icons.Default.Edit else Icons.Default.AddBusiness,
                         contentDescription = null,
-                        tint = Color(0xFFFF6600)
+                        tint = Color(0xFF7A22D4)
                     )
                     Text(
                         text = if (boutiqueToEdit != null) "Modifier la Boutique" else "Créer une Boutique",
@@ -482,16 +487,16 @@ fun AgentShoppingDialog(
                         value = boutiqueNameInput,
                         onValueChange = { boutiqueNameInput = it },
                         label = { Text("Nom de la boutique *", color = Color(0xFF94A3B8)) },
-                        placeholder = { Text("Ex : Mode Élegance Kinshasa", color = Color(0xFF64748B)) },
+                        placeholder = { Text("Ex : Mode Élegance Kinshasa", color = Color(0xFF7B42AD)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -500,16 +505,16 @@ fun AgentShoppingDialog(
                         value = boutiqueAddressInput,
                         onValueChange = { boutiqueAddressInput = it },
                         label = { Text("Adresse physique", color = Color(0xFF94A3B8)) },
-                        placeholder = { Text("Ex : Av. Kasa-Vubu 12, Kinshasa", color = Color(0xFF64748B)) },
+                        placeholder = { Text("Ex : Av. Kasa-Vubu 12, Kinshasa", color = Color(0xFF7B42AD)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -518,7 +523,7 @@ fun AgentShoppingDialog(
                         value = boutiqueWhatsappInput,
                         onValueChange = { boutiqueWhatsappInput = it },
                         label = { Text("Numéro WhatsApp Public", color = Color(0xFF94A3B8)) },
-                        placeholder = { Text("Ex : +243812345678", color = Color(0xFF64748B)) },
+                        placeholder = { Text("Ex : +243812345678", color = Color(0xFF7B42AD)) },
                         leadingIcon = {
                             Icon(Icons.Default.Whatsapp, contentDescription = null, tint = Color(0xFF25D366))
                         },
@@ -526,12 +531,12 @@ fun AgentShoppingDialog(
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -563,7 +568,7 @@ fun AgentShoppingDialog(
                         }
                         showBoutiqueModal = false
                     },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Text(
@@ -587,7 +592,7 @@ fun AgentShoppingDialog(
         val refInfo = uiState.productReferenceInfo
         AlertDialog(
             onDismissRequest = { showReferenceModal = false },
-            containerColor = Color(0xFF1E293B),
+            containerColor = Color(0xFF7A22D4),
             shape = RoundedCornerShape(18.dp),
             title = {
                 Row(
@@ -610,7 +615,7 @@ fun AgentShoppingDialog(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Surface(
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFF190A28),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -619,7 +624,7 @@ fun AgentShoppingDialog(
                             
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Text("ID Produit :", color = Color(0xFF94A3B8), fontSize = 12.sp)
-                                Text(refInfo?.productId ?: p.id, color = Color(0xFF38BDF8), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text(refInfo?.productId ?: p.id, color = Color(0xFFA66BE0), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             }
                             
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -641,7 +646,7 @@ fun AgentShoppingDialog(
                             Toast.makeText(context, "Référence copiée dans le presse-papier !", Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF334155)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A2B62)),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
@@ -666,7 +671,7 @@ fun AgentShoppingDialog(
                 itemToDeleteId = null
                 itemToDeleteName = null
             },
-            containerColor = Color(0xFF1E293B),
+            containerColor = Color(0xFF7A22D4),
             shape = RoundedCornerShape(16.dp),
             title = {
                 Text(
@@ -733,11 +738,7 @@ private fun BoutiquesTabContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column {
                     Text(
                         text = "Vos Boutiques Shopping",
@@ -756,7 +757,7 @@ private fun BoutiquesTabContent(
 
                 Button(
                     onClick = onCreateClick,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                 ) {
@@ -770,9 +771,9 @@ private fun BoutiquesTabContent(
         if (boutiques.isEmpty()) {
             item {
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier.fillMaxWidth().padding(top = 20.dp)
                 ) {
                     Column(
@@ -783,10 +784,10 @@ private fun BoutiquesTabContent(
                         Box(
                             modifier = Modifier
                                 .size(60.dp)
-                                .background(Color(0xFFFF6600).copy(alpha = 0.15f), CircleShape),
+                                .background(Color(0xFF7A22D4).copy(alpha = 0.15f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(32.dp))
+                            Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(32.dp))
                         }
                         Text(
                             text = "Aucune boutique créée",
@@ -805,7 +806,7 @@ private fun BoutiquesTabContent(
                         Spacer(modifier = Modifier.height(6.dp))
                         Button(
                             onClick = onCreateClick,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(Icons.Default.AddBusiness, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -819,9 +820,9 @@ private fun BoutiquesTabContent(
             items(boutiques) { b ->
                 val countProducts = products.count { it.boutiqueId == b.id }
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -837,10 +838,10 @@ private fun BoutiquesTabContent(
                                 Box(
                                     modifier = Modifier
                                         .size(38.dp)
-                                        .background(Color(0xFF0F172A), RoundedCornerShape(8.dp)),
+                                        .background(Color(0xFF190A28), RoundedCornerShape(8.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(20.dp))
+                                    Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(20.dp))
                                 }
                                 Column {
                                     Text(
@@ -853,7 +854,7 @@ private fun BoutiquesTabContent(
                                     Text(
                                         text = "ID: ${b.id}",
                                         fontSize = 11.sp,
-                                        color = Color(0xFF64748B),
+                                        color = Color(0xFF7B42AD),
                                         fontFamily = MulishFontFamily
                                     )
                                 }
@@ -882,7 +883,7 @@ private fun BoutiquesTabContent(
                                     Icon(
                                         Icons.Default.Place,
                                         contentDescription = null,
-                                        tint = Color(0xFFFF6600),
+                                        tint = Color(0xFF7A22D4),
                                         modifier = Modifier.size(14.dp)
                                     )
                                     Text(
@@ -913,7 +914,7 @@ private fun BoutiquesTabContent(
                             }
                         }
 
-                        Divider(color = Color(0xFF334155), thickness = 0.8.dp)
+                        Divider(color = Color(0xFF4A2B62), thickness = 0.8.dp)
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -924,9 +925,9 @@ private fun BoutiquesTabContent(
                                 onClick = { onViewProducts(b) },
                                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
                             ) {
-                                Icon(Icons.Default.ShoppingBag, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color(0xFF38BDF8))
+                                Icon(Icons.Default.ShoppingBag, contentDescription = null, modifier = Modifier.size(15.dp), tint = Color(0xFFA66BE0))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Voir les produits", color = Color(0xFF38BDF8), fontSize = 12.sp)
+                                Text("Voir les produits", color = Color(0xFFA66BE0), fontSize = 12.sp)
                             }
 
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -994,7 +995,7 @@ private fun ProductsTabContent(
 
                 Button(
                     onClick = onPublishNewClick,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
                 ) {
@@ -1033,9 +1034,9 @@ private fun ProductsTabContent(
         if (filteredProducts.isEmpty()) {
             item {
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier.fillMaxWidth().padding(top = 20.dp)
                 ) {
                     Column(
@@ -1046,10 +1047,10 @@ private fun ProductsTabContent(
                         Box(
                             modifier = Modifier
                                 .size(60.dp)
-                                .background(Color(0xFF38BDF8).copy(alpha = 0.15f), CircleShape),
+                                .background(Color(0xFFA66BE0).copy(alpha = 0.15f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(32.dp))
+                            Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(32.dp))
                         }
                         Text(
                             text = "Aucun produit trouvé",
@@ -1068,7 +1069,7 @@ private fun ProductsTabContent(
                         Spacer(modifier = Modifier.height(6.dp))
                         Button(
                             onClick = onPublishNewClick,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -1100,9 +1101,9 @@ private fun FilterChipShopping(
 ) {
     Surface(
         onClick = onClick,
-        color = if (isSelected) Color(0xFFFF6600) else Color(0xFF1E293B),
+        color = if (isSelected) Color(0xFF7A22D4) else Color(0xFF190A28),
         shape = RoundedCornerShape(20.dp),
-        border = BorderStroke(1.dp, if (isSelected) Color(0xFFFF6600) else Color(0xFF334155))
+        border = BorderStroke(1.dp, if (isSelected) Color(0xFF7A22D4) else Color(0xFF4A2B62))
     ) {
         Text(
             text = label,
@@ -1130,9 +1131,9 @@ private fun ProductAgentCard(
     val category = SHOPPING_CATEGORIES.find { it.id == product.categoryId }?.nameFr ?: product.categoryId
 
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
         shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(1.dp, Color(0xFF334155)),
+        border = BorderStroke(1.dp, Color(0xFF4A2B62)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1146,7 +1147,7 @@ private fun ProductAgentCard(
                     modifier = Modifier
                         .size(72.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF0F172A)),
+                        .background(Color(0xFF190A28)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (!imgUrl.isNullOrBlank()) {
@@ -1156,7 +1157,7 @@ private fun ProductAgentCard(
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
-                        Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(32.dp))
+                        Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(32.dp))
                     }
                 }
 
@@ -1184,7 +1185,7 @@ private fun ProductAgentCard(
                                 Text("Public", fontSize = 10.5.sp, color = Color(0xFF34D399), fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                             }
                         } else {
-                            Surface(color = Color(0xFF64748B).copy(alpha = 0.2f), shape = RoundedCornerShape(4.dp)) {
+                            Surface(color = Color(0xFF7B42AD).copy(alpha = 0.2f), shape = RoundedCornerShape(4.dp)) {
                                 Text("Privé", fontSize = 10.5.sp, color = Color(0xFF94A3B8), fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                             }
                         }
@@ -1225,7 +1226,7 @@ private fun ProductAgentCard(
                             text = "Stock : ${product.stock}",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (product.stock > 0) Color(0xFF38BDF8) else Color(0xFFEF4444)
+                            color = if (product.stock > 0) Color(0xFFA66BE0) else Color(0xFFEF4444)
                         )
                     }
                 }
@@ -1235,7 +1236,7 @@ private fun ProductAgentCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                    .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -1303,7 +1304,7 @@ private fun ProductAgentCard(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     IconButton(onClick = onViewReference, modifier = Modifier.size(30.dp)) {
-                        Icon(Icons.Default.QrCode, contentDescription = "Référence", tint = Color(0xFF38BDF8), modifier = Modifier.size(16.dp))
+                        Icon(Icons.Default.QrCode, contentDescription = "Référence", tint = Color(0xFFA66BE0), modifier = Modifier.size(16.dp))
                     }
                     IconButton(onClick = onEdit, modifier = Modifier.size(30.dp)) {
                         Icon(Icons.Default.Edit, contentDescription = "Modifier", tint = Color(0xFFFF9900), modifier = Modifier.size(16.dp))
@@ -1436,9 +1437,9 @@ private fun PublishProductTabContent(
         // Section: Boutique Selector
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Boutique de Rattachement *", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.5.sp)
@@ -1456,7 +1457,7 @@ private fun PublishProductTabContent(
                         }
                         Button(
                             onClick = onCreateBoutiqueClick,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             shape = RoundedCornerShape(8.dp)
                         ) {
                             Text("Créer une boutique", fontSize = 12.sp)
@@ -1473,29 +1474,29 @@ private fun PublishProductTabContent(
                                 readOnly = true,
                                 label = { Text("Sélectionnez la boutique") },
                                 leadingIcon = {
-                                    Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(18.dp))
                                 },
                                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = boutiqueDropdownExpanded) },
                                 modifier = Modifier.menuAnchor().fillMaxWidth(),
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedTextColor = Color.White,
                                     unfocusedTextColor = Color.White,
-                                    focusedBorderColor = Color(0xFFFF6600),
-                                    unfocusedBorderColor = Color(0xFF334155),
-                                    focusedContainerColor = Color(0xFF0F172A),
-                                    unfocusedContainerColor = Color(0xFF0F172A)
+                                    focusedBorderColor = Color(0xFF7A22D4),
+                                    unfocusedBorderColor = Color(0xFF4A2B62),
+                                    focusedContainerColor = Color(0xFF190A28),
+                                    unfocusedContainerColor = Color(0xFF190A28)
                                 ),
                                 shape = RoundedCornerShape(10.dp)
                             )
                             ExposedDropdownMenu(
                                 expanded = boutiqueDropdownExpanded,
                                 onDismissRequest = { boutiqueDropdownExpanded = false },
-                                modifier = Modifier.background(Color(0xFF1E293B))
+                                modifier = Modifier.background(Color(0xFF190A28))
                             ) {
                                 boutiques.forEach { b ->
                                     DropdownMenuItem(
                                         leadingIcon = {
-                                            Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(16.dp))
+                                            Icon(Icons.Default.Store, contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(16.dp))
                                         },
                                         text = { Text(b.name, color = Color.White) },
                                         onClick = {
@@ -1514,9 +1515,9 @@ private fun PublishProductTabContent(
         // Section: Informations Générales
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Informations Générales", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.5.sp)
@@ -1531,10 +1532,10 @@ private fun PublishProductTabContent(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -1549,10 +1550,10 @@ private fun PublishProductTabContent(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -1569,29 +1570,29 @@ private fun PublishProductTabContent(
                             readOnly = true,
                             label = { Text("Catégorie *") },
                             leadingIcon = {
-                                Icon(getCategoryIcon(selectedCat.id), contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(18.dp))
+                                Icon(getCategoryIcon(selectedCat.id), contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(18.dp))
                             },
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = categoryDropdownExpanded) },
                             modifier = Modifier.menuAnchor().fillMaxWidth(),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(10.dp)
                         )
                         ExposedDropdownMenu(
                             expanded = categoryDropdownExpanded,
                             onDismissRequest = { categoryDropdownExpanded = false },
-                            modifier = Modifier.background(Color(0xFF1E293B))
+                            modifier = Modifier.background(Color(0xFF190A28))
                         ) {
                             SHOPPING_CATEGORIES.forEach { cat ->
                                 DropdownMenuItem(
                                     leadingIcon = {
-                                        Icon(getCategoryIcon(cat.id), contentDescription = null, tint = Color(0xFFFF6600), modifier = Modifier.size(18.dp))
+                                        Icon(getCategoryIcon(cat.id), contentDescription = null, tint = Color(0xFF7A22D4), modifier = Modifier.size(18.dp))
                                     },
                                     text = { Text(cat.nameFr, color = Color.White) },
                                     onClick = {
@@ -1616,10 +1617,10 @@ private fun PublishProductTabContent(
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedBorderColor = Color(0xFFFF6600),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF0F172A),
-                            unfocusedContainerColor = Color(0xFF0F172A)
+                            focusedBorderColor = Color(0xFF7A22D4),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         shape = RoundedCornerShape(10.dp)
                     )
@@ -1630,9 +1631,9 @@ private fun PublishProductTabContent(
         // Section: Prix & Stock
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Prix & Stock", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.5.sp)
@@ -1648,10 +1649,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(10.dp)
                         )
@@ -1667,9 +1668,9 @@ private fun PublishProductTabContent(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
                                 focusedBorderColor = Color(0xFF00E676),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(10.dp)
                         )
@@ -1682,7 +1683,7 @@ private fun PublishProductTabContent(
                         val marginVal = pSell - pBuy
                         val marginPct = if (pBuy > 0) (marginVal / pBuy) * 100 else 100.0
                         Surface(
-                            color = Color(0xFF0F172A),
+                            color = Color(0xFF190A28),
                             shape = RoundedCornerShape(8.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -1713,10 +1714,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(10.dp)
                         )
@@ -1731,10 +1732,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(10.dp)
                         )
@@ -1746,9 +1747,9 @@ private fun PublishProductTabContent(
         // Section: Images (1 à 5)
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
@@ -1770,10 +1771,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(8.dp)
                         )
@@ -1786,7 +1787,7 @@ private fun PublishProductTabContent(
                                 }
                             },
                             enabled = imageUrlInput.isNotBlank() && imagesList.size < 5,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             shape = RoundedCornerShape(8.dp)
                         ) {
                             Text("Ajouter")
@@ -1801,7 +1802,7 @@ private fun PublishProductTabContent(
                             },
                             contentPadding = PaddingValues(0.dp)
                         ) {
-                            Text("+ Image Démo", color = Color(0xFF38BDF8), fontSize = 11.5.sp)
+                            Text("+ Image Démo", color = Color(0xFFA66BE0), fontSize = 11.5.sp)
                         }
                     }
 
@@ -1813,7 +1814,7 @@ private fun PublishProductTabContent(
                                     modifier = Modifier
                                         .size(60.dp)
                                         .clip(RoundedCornerShape(8.dp))
-                                        .background(Color(0xFF0F172A))
+                                        .background(Color(0xFF190A28))
                                 ) {
                                     AsyncImage(
                                         model = img,
@@ -1840,9 +1841,9 @@ private fun PublishProductTabContent(
         // Section: Variations (Couleurs / Tailles & Stock)
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Variations (Couleur & Stock) *", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.5.sp)
@@ -1858,10 +1859,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(8.dp)
                         )
@@ -1876,10 +1877,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(8.dp)
                         )
@@ -1895,7 +1896,7 @@ private fun PublishProductTabContent(
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00E676)),
                             shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text("Ajouter", color = Color(0xFF0F172A), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("Ajouter", color = Color(0xFF190A28), fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                     }
 
@@ -1904,7 +1905,7 @@ private fun PublishProductTabContent(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
@@ -1924,9 +1925,9 @@ private fun PublishProductTabContent(
         // Section: Tarifs de Livraison (Optionnel)
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("Tarifs de Livraison par Province", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.5.sp)
@@ -1941,10 +1942,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(8.dp)
                         )
@@ -1959,10 +1960,10 @@ private fun PublishProductTabContent(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedTextColor = Color.White,
                                 unfocusedTextColor = Color.White,
-                                focusedBorderColor = Color(0xFFFF6600),
-                                unfocusedBorderColor = Color(0xFF334155),
-                                focusedContainerColor = Color(0xFF0F172A),
-                                unfocusedContainerColor = Color(0xFF0F172A)
+                                focusedBorderColor = Color(0xFF7A22D4),
+                                unfocusedBorderColor = Color(0xFF4A2B62),
+                                focusedContainerColor = Color(0xFF190A28),
+                                unfocusedContainerColor = Color(0xFF190A28)
                             ),
                             shape = RoundedCornerShape(8.dp)
                         )
@@ -1975,7 +1976,7 @@ private fun PublishProductTabContent(
                                     newShipProvince = ""
                                 }
                             },
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF38BDF8)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA66BE0)),
                             shape = RoundedCornerShape(8.dp)
                         ) {
                             Text("+", fontWeight = FontWeight.Bold)
@@ -1986,7 +1987,7 @@ private fun PublishProductTabContent(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                                .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
@@ -1998,7 +1999,7 @@ private fun PublishProductTabContent(
                                 Icon(
                                     imageVector = Icons.Default.LocalShipping,
                                     contentDescription = null,
-                                    tint = Color(0xFF38BDF8),
+                                    tint = Color(0xFFA66BE0),
                                     modifier = Modifier.size(15.dp)
                                 )
                                 Text("${s.province} (${s.country}) : ${s.rate} $", color = Color.White, fontSize = 12.sp)
@@ -2016,9 +2017,9 @@ private fun PublishProductTabContent(
         if (categoryId == "cat-electronique" || categoryId == "cat-livre") {
             item {
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155))
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62))
                 ) {
                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
@@ -2035,7 +2036,7 @@ private fun PublishProductTabContent(
                                     onValueChange = { brand = it },
                                     label = { Text("Marque") },
                                     modifier = Modifier.weight(1f),
-                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                                 OutlinedTextField(
@@ -2043,7 +2044,7 @@ private fun PublishProductTabContent(
                                     onValueChange = { model = it },
                                     label = { Text("Modèle") },
                                     modifier = Modifier.weight(1f),
-                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                             }
@@ -2053,7 +2054,7 @@ private fun PublishProductTabContent(
                                 label = { Text("Mémoire / Stockage") },
                                 placeholder = { Text("Ex : 256GB / 8GB RAM") },
                                 modifier = Modifier.fillMaxWidth(),
-                                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                 shape = RoundedCornerShape(8.dp)
                             )
                         } else if (categoryId == "cat-livre") {
@@ -2063,7 +2064,7 @@ private fun PublishProductTabContent(
                                     onValueChange = { isbn10 = it },
                                     label = { Text("ISBN-10") },
                                     modifier = Modifier.weight(1f),
-                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                                 OutlinedTextField(
@@ -2071,7 +2072,7 @@ private fun PublishProductTabContent(
                                     onValueChange = { isbn13 = it },
                                     label = { Text("ISBN-13") },
                                     modifier = Modifier.weight(1f),
-                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                             }
@@ -2080,7 +2081,7 @@ private fun PublishProductTabContent(
                                 onValueChange = { pdfUrl = it },
                                 label = { Text("Lien PDF (Optionnel)") },
                                 modifier = Modifier.fillMaxWidth(),
-                                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF0F172A), unfocusedContainerColor = Color(0xFF0F172A)),
+                                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedContainerColor = Color(0xFF190A28), unfocusedContainerColor = Color(0xFF190A28)),
                                 shape = RoundedCornerShape(8.dp)
                             )
                         }
@@ -2092,9 +2093,9 @@ private fun PublishProductTabContent(
         // Section: Visibilité publique
         item {
             Surface(
-                color = Color(0xFF1E293B),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -2115,8 +2116,8 @@ private fun PublishProductTabContent(
                         colors = SwitchDefaults.colors(
                             checkedThumbColor = Color(0xFF00E676),
                             checkedTrackColor = Color(0xFF00E676).copy(alpha = 0.3f),
-                            uncheckedThumbColor = Color(0xFF64748B),
-                            uncheckedTrackColor = Color(0xFF334155)
+                            uncheckedThumbColor = Color(0xFF7B42AD),
+                            uncheckedTrackColor = Color(0xFF4A2B62)
                         )
                     )
                 }
@@ -2184,7 +2185,7 @@ private fun PublishProductTabContent(
                 },
                 enabled = !isLoading,
                 modifier = Modifier.fillMaxWidth().height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                 shape = RoundedCornerShape(12.dp)
             ) {
                 if (isLoading) {
@@ -2230,9 +2231,9 @@ private fun PublicCatalogTabContent(
     ) {
         item {
             Card(
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
                 shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, Color(0xFF334155)),
+                border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -2247,7 +2248,7 @@ private fun PublicCatalogTabContent(
                         }
 
                         IconButton(onClick = { onRefreshCatalog(selectedStoreId) }) {
-                            Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFF38BDF8))
+                            Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFFA66BE0))
                         }
                     }
 
@@ -2284,13 +2285,13 @@ private fun PublicCatalogTabContent(
         if (isLoading) {
             item {
                 Box(modifier = Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = Color(0xFFFF6600))
+                    CircularProgressIndicator(color = Color(0xFF7A22D4))
                 }
             }
         } else if (publicCatalog == null || publicCatalog.products.isEmpty()) {
             item {
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                 ) {
@@ -2299,7 +2300,7 @@ private fun PublicCatalogTabContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(32.dp))
+                        Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(32.dp))
                         Text("Aucun article public dans cette sélection", color = Color(0xFF94A3B8), fontSize = 13.sp)
                     }
                 }
@@ -2307,7 +2308,7 @@ private fun PublicCatalogTabContent(
         } else {
             items(publicCatalog.products) { p ->
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -2321,13 +2322,13 @@ private fun PublicCatalogTabContent(
                             modifier = Modifier
                                 .size(56.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(Color(0xFF0F172A)),
+                                .background(Color(0xFF190A28)),
                             contentAlignment = Alignment.Center
                         ) {
                             if (!img.isNullOrBlank()) {
                                 AsyncImage(model = img, contentDescription = null, modifier = Modifier.fillMaxSize())
                             } else {
-                                Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF64748B))
+                                Icon(Icons.Default.ShoppingBag, contentDescription = null, tint = Color(0xFF7B42AD))
                             }
                         }
 
@@ -2339,8 +2340,8 @@ private fun PublicCatalogTabContent(
 
                         p.seller?.let { sel ->
                             sel.walletId?.let { wid ->
-                                Surface(color = Color(0xFF0F172A), shape = RoundedCornerShape(6.dp)) {
-                                    Text(wid.take(8) + "...", color = Color(0xFF38BDF8), fontSize = 11.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp))
+                                Surface(color = Color(0xFF190A28), shape = RoundedCornerShape(6.dp)) {
+                                    Text(wid.take(8) + "...", color = Color(0xFFA66BE0), fontSize = 11.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp))
                                 }
                             }
                         }

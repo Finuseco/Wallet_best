@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.util.formatLoanCalendarDate
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,6 +27,9 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.components.ToofanButton
 import com.example.ui.components.ToofanInputField
 import com.example.ui.theme.*
+import com.example.util.formatLoanCalendarDateTime
+import com.example.util.formatLoanMoney
+import com.example.util.formatLoanPercent
 import com.example.ui.viewmodel.DashboardUiState
 import com.example.ui.viewmodel.DashboardViewModel
 
@@ -34,8 +39,12 @@ fun LoansDialog(
     viewModel: DashboardViewModel,
     onDismiss: () -> Unit
 ) {
+    LoanConfirmationDialog(uiState,viewModel)
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = Color.White,
+        titleContentColor = ToofanMainDark,
+        textContentColor = ToofanBodyText,
         title = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -44,7 +53,7 @@ fun LoansDialog(
                 Icon(
                     imageVector = Icons.Default.MonetizationOn,
                     contentDescription = null,
-                    tint = ToFocusBorderColor,
+                    tint = BrandPurple,
                     modifier = Modifier.size(24.dp)
                 )
                 Text(
@@ -79,7 +88,7 @@ fun LoansDialog(
                                 .weight(1f)
                                 .height(34.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) ToofanGreen else Color.Transparent)
+                                .background(if (isSelected) BrandPurple else Color.Transparent)
                                 .clickable { viewModel.setLoanSelectedTab(index) },
                             contentAlignment = Alignment.Center
                         ) {
@@ -118,6 +127,11 @@ fun SubTabLoanOffer(
     uiState: DashboardUiState,
     viewModel: DashboardViewModel
 ) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf("USD","EUR","CDF").forEach { currency ->
+            FilterChip(selected=uiState.loanCurrency==currency,onClick={viewModel.setLoanCurrency(currency)},label={Text(currency)}, colors=FilterChipDefaults.filterChipColors(selectedContainerColor=BrandPurple,selectedLabelColor=Color.White),enabled=!uiState.isRequestingLoan)
+        }
+    }
     if (uiState.isLoadingLoanOffer) {
         Box(
             modifier = Modifier
@@ -206,16 +220,19 @@ fun SubTabLoanOffer(
                 }
 
                 item {
+                    Text(if (offer.currency == "CDF") "Franc congolais (CDF)" else if (offer.currency == "EUR") "Euro (EUR)" else "Dollar américain (USD)", color = BrandPurple, fontWeight = FontWeight.Bold)
+                }
+                item {
                     // Parameters Display
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = ToofanGrey1.copy(alpha = 0.1f),
+                        color = Color(0xFFF7F3FB),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            RecapRow("Intérêt configuré :", "${offer.interestRate ?: 0.0}%")
-                            RecapRow("Taux de garantie :", "${(offer.guaranteeRate ?: 0.0) * 100}%")
-                            RecapRow("Solde maximum disponible :", "${String.format("%.2f", offer.balance)} ${offer.currency}")
+                            LoanDetailRow("Intérêt configuré", formatLoanPercent(offer.interestRates[uiState.loanRequestDuration.toString()] ?: offer.interestRate ?: 0.0))
+                            LoanDetailRow("Taux de garantie", formatLoanPercent((offer.guaranteeRate ?: 0.0) * 100))
+                            LoanDetailRow("Solde de votre compte", formatLoanMoney(offer.balance, offer.currency), isBold = true, customColor = BrandPurple)
                         }
                     }
                 }
@@ -223,7 +240,7 @@ fun SubTabLoanOffer(
                 if (offer.eligible) {
                     item {
                         Text(
-                            text = "Montant demandé",
+                            text = "Montant demandé (${offer.currency})",
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
@@ -232,7 +249,7 @@ fun SubTabLoanOffer(
                         ToofanInputField(
                             value = uiState.loanRequestAmount,
                             onValueChange = { viewModel.setLoanRequestAmount(it) },
-                            placeholder = "Saisissez le montant"
+                            placeholder = if (offer.currency == "CDF") "Ex. 50 000 CDF" else "Ex. 50,00 ${offer.currency}"
                         )
                     }
 
@@ -255,12 +272,12 @@ fun SubTabLoanOffer(
                                         .weight(1f)
                                         .border(
                                             width = if (isSelected) 2.dp else 1.dp,
-                                            color = if (isSelected) ToofanGreen else Color.LightGray,
+                                            color = if (isSelected) BrandPurple else Color.LightGray,
                                             shape = RoundedCornerShape(8.dp)
                                         )
                                         .clip(RoundedCornerShape(8.dp))
                                         .clickable { viewModel.setLoanRequestDuration(dur) },
-                                    color = if (isSelected) ToofanGreen.copy(alpha = 0.08f) else Color.White
+                                    color = if (isSelected) BrandPurple.copy(alpha = 0.08f) else Color.White
                                 ) {
                                     Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.Center) {
                                         Text(
@@ -268,7 +285,7 @@ fun SubTabLoanOffer(
                                             fontFamily = MulishFontFamily,
                                             fontSize = 11.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = if (isSelected) ToofanGreen else ToofanMainDark
+                                            color = if (isSelected) BrandPurple else ToofanMainDark
                                         )
                                     }
                                 }
@@ -299,7 +316,7 @@ fun SubTabLoanOffer(
 
                         ToofanButton(
                             title = "Soumettre la demande",
-                            onClick = { viewModel.submitLoanRequest() },
+                            onClick = { viewModel.reviewLoanRequest() },
                             isLoading = uiState.isRequestingLoan,
                             enabled = uiState.loanRequestAmount.toDoubleOrNull() != null && uiState.loanRequestAmount.toDouble() > 0
                         )
@@ -328,7 +345,7 @@ fun SubTabActiveLoan(
 ) {
     if (uiState.isLoadingActiveLoan) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(color = ToFocusBorderColor)
+            CircularProgressIndicator(color = BrandPurple)
         }
     } else if (uiState.activeLoanError != null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -369,8 +386,8 @@ fun SubTabActiveLoan(
                     // Loan Card details
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = ToFocusBorderColor.copy(alpha = 0.08f),
-                        border = BorderStroke(1.dp, ToFocusBorderColor.copy(alpha = 0.3f)),
+                        color = BrandPurple.copy(alpha = 0.08f),
+                        border = BorderStroke(1.dp, BrandPurple.copy(alpha = 0.3f)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -384,7 +401,7 @@ fun SubTabActiveLoan(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 13.sp,
-                                    color = ToFocusBorderColor
+                                    color = BrandPurple
                                 )
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
@@ -403,15 +420,15 @@ fun SubTabActiveLoan(
 
                             HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
-                            RecapRow("Principal :", "${String.format("%.2f", loan.principalAmount ?: loan.amount)} ${loan.currency}")
-                            RecapRow("Total à rembourser :", "${String.format("%.2f", loan.totalRepayment ?: loan.amount)} ${loan.currency}")
-                            RecapRow("Remboursé à ce jour :", "${String.format("%.2f", loan.repaidAmount)} ${loan.currency}")
-                            RecapRow("Reste à payer :", "${String.format("%.2f", loan.remainingBalance)} ${loan.currency}", isBold = true, customColor = ToFocusBorderColor)
+                            LoanDetailRow("Principal :", "${formatLoanMoney(loan.principalAmount ?: loan.amount, loan.currency)}")
+                            LoanDetailRow("Total à rembourser :", "${formatLoanMoney(loan.totalRepayment ?: loan.amount, loan.currency)}")
+                            LoanDetailRow("Remboursé à ce jour :", "${formatLoanMoney(loan.repaidAmount, loan.currency)}")
+                            LoanDetailRow("Reste à payer :", "${formatLoanMoney(loan.remainingBalance, loan.currency)}", isBold = true, customColor = BrandPurple)
 
                             HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
-                            RecapRow("Date de début :", loan.startDate ?: "-")
-                            RecapRow("Date de fin :", loan.endDate ?: "-")
+                            LoanDetailRow("Approuvé le", formatLoanCalendarDateTime(loan.approvalDate ?: loan.startDate))
+                            LoanDetailRow("Dernière échéance", formatLoanCalendarDateTime(loan.endDate))
                         }
                     }
                 }
@@ -440,9 +457,9 @@ fun SubTabActiveLoan(
                             }
                             ToofanButton(
                                 title = "Payer",
-                                onClick = { viewModel.submitLoanRepayment(loan.id) },
+                                onClick = { viewModel.reviewLoanRepayment(loan.id) },
                                 isLoading = uiState.isRepayingLoan,
-                                enabled = uiState.loanRepayAmount.toDoubleOrNull() != null && uiState.loanRepayAmount.toDouble() > 0,
+                                enabled = !uiState.isRepayingLoan && !uiState.isRepayInstallmentLoading && (uiState.loanRepayAmount.toDoubleOrNull()?.let { it.isFinite() && it > 0 && it <= loan.remainingBalance } == true),
                                 modifier = Modifier.width(90.dp)
                             )
                         }
@@ -484,12 +501,12 @@ fun SubTabActiveLoan(
                                         }
                                     }
                                     Column {
-                                        Text(text = "Remboursement", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ToofanMainDark)
-                                        Text(text = rep.date ?: "-", fontSize = 10.sp, color = ToofanBodyText)
+                                        Text(text = if(rep.type=="penalty") "Pénalité" else "Remboursement", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = ToofanMainDark)
+                                        Text(text = formatLoanCalendarDate(rep.date), fontSize = 12.sp, color = ToofanBodyText)
                                     }
                                 }
                                 Text(
-                                    text = "- ${String.format("%.2f", rep.amount)} ${loan.currency}",
+                                    text = "- ${formatLoanMoney(rep.amount, loan.currency)}",
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
@@ -527,16 +544,16 @@ fun SubTabActiveLoan(
                             ) {
                                 Column {
                                     Text(
-                                        text = "Échéance #${inst.number} — ${String.format("%.2f", inst.amount)} ${loan.currency}",
+                                        text = "Échéance #${inst.number} — reste ${formatLoanMoney(inst.remainingAmount, loan.currency)}",
                                         fontFamily = MulishFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 11.sp,
                                         color = ToofanMainDark
                                     )
                                     Text(
-                                        text = "Date limite: ${inst.dueDate ?: "-"}",
+                                        text = "Jour de remboursement : ${formatLoanCalendarDateTime(inst.dueDate)}\nDéjà payé : ${formatLoanMoney(inst.paidAmount, loan.currency)} · pénalités incluses : ${formatLoanMoney(inst.penalty, loan.currency)}",
                                         fontSize = 10.sp,
-                                        color = ToFocusBorderColor
+                                        color = BrandPurple
                                     )
                                 }
 
@@ -557,10 +574,10 @@ fun SubTabActiveLoan(
                                         )
                                     }
 
-                                    if (!isPaid) {
+                                    if (!isPaid && inst.remainingAmount > 0) {
                                         ToofanButton(
                                             title = "Rembourser",
-                                            onClick = { viewModel.submitInstallmentRepayment(loan.id, inst.id) },
+                                            onClick = { viewModel.reviewLoanRepayment(loan.id, inst.id) },
                                             isLoading = uiState.isRepayInstallmentLoading,
                                             modifier = Modifier
                                                 .height(28.dp)
@@ -642,7 +659,7 @@ fun SubTabLoanHistory(
                     val isSelected = selectedFilter == key
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (isSelected) ToofanGreen else ToofanGrey1.copy(alpha = 0.15f),
+                        color = if (isSelected) BrandPurple else ToofanGrey1.copy(alpha = 0.15f),
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(8.dp))
@@ -679,7 +696,7 @@ fun SubTabLoanHistory(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Prêt #${item.id} — ${String.format("%.2f", item.amount)} ${item.currency}",
+                                    text = "Prêt #${item.id} — ${formatLoanMoney(item.amount, item.currency)}",
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp,
@@ -691,11 +708,11 @@ fun SubTabLoanHistory(
                                         "approved", "active", "en_cours" -> ToofanGreen.copy(alpha = 0.15f)
                                         "repaid", "remboursé" -> ToofanBlue.copy(alpha = 0.15f)
                                         "rejected", "rejeté" -> Color(0xFFFFECEF)
-                                        else -> ToFocusBorderColor.copy(alpha = 0.15f)
+                                        else -> BrandPurple.copy(alpha = 0.15f)
                                     }
                                 ) {
                                     Text(
-                                        text = (item.status ?: "REQUESTED").uppercase(),
+                                        text = when(item.status?.lowercase()) { "pending" -> "En attente d’approbation"; "approved" -> "Approuvé"; "repaid" -> "Remboursé"; "rejected" -> "Rejeté"; else -> (item.status ?: "DEMANDE").uppercase() },
                                         fontFamily = MulishFontFamily,
                                         fontSize = 8.sp,
                                         fontWeight = FontWeight.Bold,
@@ -703,21 +720,23 @@ fun SubTabLoanHistory(
                                             "approved", "active", "en_cours" -> ToofanGreen
                                             "repaid", "remboursé" -> ToofanBlue
                                             "rejected", "rejeté" -> Color(0xFFFF4868)
-                                            else -> ToFocusBorderColor
+                                            else -> BrandPurple
                                         },
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                     )
                                 }
                             }
                             Text(
-                                text = "Restant : ${String.format("%.2f", item.remainingBalance)} ${item.currency} • Déjà remboursé : ${String.format("%.2f", item.repaidAmount)} ${item.currency}",
+                                text = "Restant : ${formatLoanMoney(item.remainingBalance, item.currency)} • Déjà remboursé : ${formatLoanMoney(item.repaidAmount, item.currency)}",
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = ToFocusBorderColor
+                                color = BrandPurple
                             )
                             Text(
-                                text = "Date de demande: ${item.startDate ?: "-"} • Échéance: ${item.endDate ?: "-"}",
-                                fontSize = 9.sp,
+                                text = if (item.status?.lowercase() in listOf("pending", "rejected", "cancelled"))
+                                    "Demande : ${formatLoanCalendarDateTime(item.requestDate)}\n${if (item.status?.lowercase() == "pending") "Échéancier après approbation" else "Aucun échéancier actif"}"
+                                else "Approbation : ${formatLoanCalendarDateTime(item.approvalDate ?: item.startDate)}\nDernière échéance : ${formatLoanCalendarDateTime(item.endDate)}",
+                                fontSize = 12.sp,
                                 color = ToofanBodyText
                             )
                         }
@@ -725,5 +744,17 @@ fun SubTabLoanHistory(
                 }
             }
         }
+    }
+}
+
+
+@Composable
+private fun LoanDetailRow(label: String, valText: String, isBold: Boolean = false, customColor: Color = ToofanMainDark) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(label, modifier = Modifier.weight(1f), color = ToofanBodyText, fontSize = 13.sp)
+        Text(valText, modifier = Modifier.weight(1f), color = customColor,
+            fontSize = if (isBold) 17.sp else 14.sp,
+            fontWeight = if (isBold) FontWeight.Bold else FontWeight.SemiBold,
+            textAlign = TextAlign.End)
     }
 }

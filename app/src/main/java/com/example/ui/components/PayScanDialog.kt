@@ -95,7 +95,6 @@ fun PayScanDialog(
     var lastScannedTime by remember { mutableLongStateOf(0L) }
     var showManualInputDialog by remember { mutableStateOf(false) }
     var manualBarcodeValue by remember { mutableStateOf("") }
-    var enteredPin by remember { mutableStateOf("") }
 
     val coroutineScope = rememberCoroutineScope()
     val photoPickerLauncher = rememberLauncherForActivityResult(
@@ -119,9 +118,7 @@ fun PayScanDialog(
 
                     var sampleSize = 1
                     val maxDim = maxOf(boundsOptions.outWidth, boundsOptions.outHeight)
-                    if (maxDim > 2200) {
-                        sampleSize = 2
-                    }
+                    while (maxDim / sampleSize > 2048) sampleSize *= 2
 
                     val decodeOptions = BitmapFactory.Options().apply {
                         inSampleSize = sampleSize
@@ -182,7 +179,7 @@ fun PayScanDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFF0A0F1D))
+                .background(Color(0xFF190A28))
         ) {
             Column(
                 modifier = Modifier
@@ -201,7 +198,7 @@ fun PayScanDialog(
                         onClick = onDismissRequest,
                         modifier = Modifier
                             .size(40.dp)
-                            .background(Color(0xFF1E293B), CircleShape)
+                            .background(Color(0xFF190A28), CircleShape)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
@@ -231,7 +228,7 @@ fun PayScanDialog(
                             onClick = { photoPickerLauncher.launch("image/*") },
                             modifier = Modifier
                                 .size(40.dp)
-                                .background(Color(0xFF1E293B), CircleShape)
+                                .background(Color(0xFF190A28), CircleShape)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Image,
@@ -244,7 +241,7 @@ fun PayScanDialog(
                             onClick = { showManualInputDialog = true },
                             modifier = Modifier
                                 .size(40.dp)
-                                .background(Color(0xFF1E293B), CircleShape)
+                                .background(Color(0xFF190A28), CircleShape)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Edit,
@@ -260,7 +257,7 @@ fun PayScanDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 6.dp)
-                        .background(Color(0xFF162032), RoundedCornerShape(14.dp))
+                        .background(Color(0xFF190A28), RoundedCornerShape(14.dp))
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -535,8 +532,8 @@ fun PayScanDialog(
                         .fillMaxWidth()
                         .padding(16.dp),
                     shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFF131D31),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF26354D))
+                    color = Color(0xFF190A28),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF59158D))
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Row(
@@ -561,7 +558,7 @@ fun PayScanDialog(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(8.dp))
-                                            .background(if (isCurrSelected) ToofanGreen else Color(0xFF1E293B))
+                                            .background(if (isCurrSelected) ToofanGreen else Color(0xFF190A28))
                                             .clickable { dashboardViewModel.setPayScanCurrency(curr) }
                                             .padding(horizontal = 8.dp, vertical = 4.dp)
                                     ) {
@@ -591,7 +588,7 @@ fun PayScanDialog(
                                     color = Color.LightGray
                                 )
                                 Text(
-                                    text = String.format(java.util.Locale.US, "%.2f %s", basketTotalInSelected, paymentCurrency),
+                                    text = if(basketTotalInSelected.isFinite()) String.format(java.util.Locale.US, "%.2f %s", basketTotalInSelected, paymentCurrency) else "Devis serveur requis",
                                     fontSize = 22.sp,
                                     fontWeight = FontWeight.ExtraBold,
                                     color = ToofanGreen
@@ -606,7 +603,7 @@ fun PayScanDialog(
                                     color = Color.Gray
                                 )
                                 Text(
-                                    text = if (paymentCurrency == "USD") "≈ ${String.format(java.util.Locale.US, "%,.0f CDF", totalCdf)}"
+                                    text = if (!totalCdf.isFinite() || !totalUsd.isFinite()) "Taux indisponible" else if (paymentCurrency == "USD") "≈ ${String.format(java.util.Locale.US, "%,.0f CDF", totalCdf)}"
                                            else "≈ ${String.format(java.util.Locale.US, "%.2f USD", totalUsd)}",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -627,7 +624,7 @@ fun PayScanDialog(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
                             ) {
                                 Icon(Icons.Default.ReceiptLong, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
@@ -668,8 +665,8 @@ fun PayScanDialog(
             Surface(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF0F172A)),
-                color = Color(0xFF0F172A)
+                    .background(Color(0xFF190A28)),
+                color = Color(0xFF190A28)
             ) {
                 Column(
                     modifier = Modifier
@@ -724,7 +721,7 @@ fun PayScanDialog(
                                 Surface(
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(12.dp),
-                                    color = Color(0xFF1E293B)
+                                    color = Color(0xFF190A28)
                                 ) {
                                     Row(
                                         modifier = Modifier.padding(12.dp),
@@ -766,7 +763,7 @@ fun PayScanDialog(
                                                     ) {
                                                         Text(
                                                             text = "👗 Taille ${item.size ?: "M"}",
-                                                            color = Color(0xFFC4B5FD),
+                                                            color = Color(0xFFD8C3ED),
                                                             fontSize = 10.sp,
                                                             fontWeight = FontWeight.Bold,
                                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -815,7 +812,7 @@ fun PayScanDialog(
                                                 onClick = { dashboardViewModel.updateBasketItemQuantity(item.id, item.quantity - 1) },
                                                 modifier = Modifier
                                                     .size(32.dp)
-                                                    .background(Color(0xFF334155), CircleShape)
+                                                    .background(Color(0xFF4A2B62), CircleShape)
                                             ) {
                                                 Icon(Icons.Default.Remove, contentDescription = "Moins", tint = Color.White, modifier = Modifier.size(16.dp))
                                             }
@@ -846,7 +843,7 @@ fun PayScanDialog(
                     val basketTotal = dashboardViewModel.calculateBasketTotalInCurrency(paymentCurrency)
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = Color(0xFF131D31),
+                        color = Color(0xFF190A28),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -856,7 +853,7 @@ fun PayScanDialog(
                             ) {
                                 Text("Total Panier :", color = Color.LightGray, fontSize = 14.sp)
                                 Text(
-                                    text = String.format(java.util.Locale.US, "%.2f %s", basketTotal, paymentCurrency),
+                                    text = if(basketTotal.isFinite()) String.format(java.util.Locale.US, "%.2f %s", basketTotal, paymentCurrency) else "Devis serveur requis",
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 18.sp,
                                     color = ToofanGreen
@@ -882,160 +879,9 @@ fun PayScanDialog(
         }
     }
 
-    // Modal: Confirmation du paiement POS avec saisie sécurisée du Code PIN (4 chiffres)
+    // Obtain and display the authoritative server quote before requesting a PIN.
     if (payscanState.showConfirmPaymentDialog) {
-        val sale = payscanState.currentPosSaleData ?: dashboardViewModel.buildPosSaleDataFromBasket()
-        Dialog(
-            onDismissRequest = {
-                if (!payscanState.isProcessingPayment) {
-                    enteredPin = ""
-                    dashboardViewModel.closeConfirmPosPayment()
-                }
-            },
-            properties = DialogProperties(usePlatformDefaultWidth = false)
-        ) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color(0xFF0A0F1D)),
-                color = Color(0xFF0A0F1D)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp)
-                        .systemBarsPadding(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Start
-                    ) {
-                        IconButton(
-                            onClick = {
-                                enteredPin = ""
-                                dashboardViewModel.closeConfirmPosPayment()
-                            },
-                            enabled = !payscanState.isProcessingPayment
-                        ) {
-                            Icon(Icons.Default.Close, contentDescription = "Fermer", tint = Color.White)
-                        }
-                    }
-
-                    Text(
-                        text = "Confirmation Paiement POS",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        fontFamily = MulishFontFamily
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = "Vérifiez les détails et saisissez votre PIN CashPay",
-                        fontSize = 12.sp,
-                        color = Color.LightGray
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Sale Summary Card
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = Color(0xFF162032),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF26354D))
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text("Boutique / Vendeur :", color = Color.Gray, fontSize = 12.sp)
-                                Text(sale.boutiqueName ?: "Commerce CashPay", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 13.sp)
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text("Portefeuille Vendeur :", color = Color.Gray, fontSize = 12.sp)
-                                Text(sale.sellerWalletId, fontWeight = FontWeight.SemiBold, color = ToofanGreen, fontSize = 13.sp)
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text("Articles :", color = Color.Gray, fontSize = 12.sp)
-                                Text("${sale.items.size} référence(s)", color = Color.White, fontSize = 13.sp)
-                            }
-
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFF26354D))
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text("Montant Total Débité :", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp)
-                                Text(
-                                    text = String.format(java.util.Locale.US, "%.2f %s", sale.amount, sale.paymentCurrency),
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = ToofanGreen,
-                                    fontSize = 20.sp
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // PIN Dots
-                    Text(
-                        text = "Code PIN de Sécurité (4 chiffres)",
-                        color = Color.LightGray,
-                        fontSize = 13.sp
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    PinDots(
-                        pinLength = enteredPin.length,
-                        maxDigits = 4,
-                        isDark = true,
-                        isError = payscanState.scanError != null
-                    )
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Custom 4-digit PIN Keypad
-                    CustomKeypad(
-                        isDark = true,
-                        isBiometricEnabled = false,
-                        isPinLocked = payscanState.isProcessingPayment,
-                        onDigitClick = { digit ->
-                            if (enteredPin.length < 4 && !payscanState.isProcessingPayment) {
-                                enteredPin += digit
-                                if (enteredPin.length == 4) {
-                                    dashboardViewModel.executePosPayment(enteredPin)
-                                }
-                            }
-                        },
-                        onBackspaceClick = {
-                            if (enteredPin.isNotEmpty() && !payscanState.isProcessingPayment) {
-                                enteredPin = enteredPin.dropLast(1)
-                            }
-                        }
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    if (payscanState.isProcessingPayment) {
-                        CircularProgressIndicator(color = ToofanGreen, modifier = Modifier.size(24.dp))
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text("Traitement sécurisé de la transaction POS...", color = Color.Gray, fontSize = 11.sp)
-                    }
-                }
-            }
-        }
+        LaunchedEffect(Unit) { dashboardViewModel.reviewPosPayment() }
     }
 
     // Modal: Reçu de succès après paiement POS réel
@@ -1051,8 +897,8 @@ fun PayScanDialog(
             Surface(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xFF070B14)),
-                color = Color(0xFF070B14)
+                    .background(Color(0xFF190A28)),
+                color = Color(0xFF190A28)
             ) {
                 Column(
                     modifier = Modifier
@@ -1098,8 +944,8 @@ fun PayScanDialog(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
-                        color = Color(0xFF131D31),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF26354D))
+                        color = Color(0xFF190A28),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF59158D))
                     ) {
                         Column(modifier = Modifier.padding(18.dp)) {
                             Row(
@@ -1134,7 +980,7 @@ fun PayScanDialog(
                                 Text(trans?.createdAt ?: "Instantané", color = Color.White, fontSize = 12.sp)
                             }
 
-                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFF26354D))
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color(0xFF59158D))
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -1178,8 +1024,8 @@ fun PayScanDialog(
                     .fillMaxWidth()
                     .padding(16.dp),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF131D31),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF26354D))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF59158D))
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
@@ -1205,7 +1051,7 @@ fun PayScanDialog(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedBorderColor = ToofanGreen,
-                            unfocusedBorderColor = Color(0xFF334155)
+                            unfocusedBorderColor = Color(0xFF4A2B62)
                         )
                     )
                     Spacer(modifier = Modifier.height(16.dp))
@@ -1281,8 +1127,8 @@ fun ApparelTreatmentDialog(
                 .fillMaxWidth(0.92f)
                 .wrapContentHeight(),
             shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF0F172A),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+            color = Color(0xFF190A28),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
         ) {
             Column(
                 modifier = Modifier
@@ -1335,7 +1181,7 @@ fun ApparelTreatmentDialog(
                 // Item info card
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -1391,8 +1237,8 @@ fun ApparelTreatmentDialog(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSel) ToofanGreen else Color(0xFF1E293B))
-                                .border(1.dp, if (isSel) ToofanGreen else Color(0xFF334155), RoundedCornerShape(8.dp))
+                                .background(if (isSel) ToofanGreen else Color(0xFF190A28))
+                                .border(1.dp, if (isSel) ToofanGreen else Color(0xFF4A2B62), RoundedCornerShape(8.dp))
                                 .clickable { selectedSize = sz }
                                 .padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
@@ -1417,8 +1263,8 @@ fun ApparelTreatmentDialog(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSel) ToofanGreen else Color(0xFF1E293B))
-                                .border(1.dp, if (isSel) ToofanGreen else Color(0xFF334155), RoundedCornerShape(8.dp))
+                                .background(if (isSel) ToofanGreen else Color(0xFF190A28))
+                                .border(1.dp, if (isSel) ToofanGreen else Color(0xFF4A2B62), RoundedCornerShape(8.dp))
                                 .clickable { selectedSize = sz }
                                 .padding(vertical = 8.dp),
                             contentAlignment = Alignment.Center
@@ -1438,7 +1284,7 @@ fun ApparelTreatmentDialog(
                 // Caisse & Anti-theft Treatment
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
@@ -1469,7 +1315,7 @@ fun ApparelTreatmentDialog(
                         }
 
                         Spacer(modifier = Modifier.height(8.dp))
-                        HorizontalDivider(color = Color(0xFF334155))
+                        HorizontalDivider(color = Color(0xFF4A2B62))
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Row(

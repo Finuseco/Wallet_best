@@ -85,10 +85,10 @@ import java.text.NumberFormat
 import java.util.Locale
 
 // Custom modern colors for Claims Module matching CashPay theme
-private val ClaimsDarkBg = Color(0xFF0F172A)
-private val ClaimsCardBg = Color(0xFF1E293B)
+private val ClaimsDarkBg = Color(0xFF190A28)
+private val ClaimsCardBg = Color(0xFF190A28)
 private val ClaimsPrimary = Color(0xFF00E676)
-private val ClaimsBlue = Color(0xFF38BDF8)
+private val ClaimsBlue = Color(0xFFA66BE0)
 private val ClaimsPurple = Color(0xFFA855F7)
 private val ClaimsYellow = Color(0xFFF59E0B)
 private val ClaimsRed = Color(0xFFEF4444)
@@ -191,7 +191,7 @@ fun InternationalClaimsScreen(
                             modifier = Modifier
                                 .size(36.dp)
                                 .clip(CircleShape)
-                                .background(Color(0xFF334155))
+                                .background(Color(0xFF4A2B62))
                                 .testTag("claims_refresh_button")
                         ) {
                             if (isLoading) {
@@ -347,13 +347,13 @@ fun InternationalClaimsScreen(
                         modifier = Modifier
                             .size(72.dp)
                             .clip(CircleShape)
-                            .background(Color(0xFF1E293B)),
+                            .background(Color(0xFF190A28)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = Color(0xFF64748B),
+                            tint = Color(0xFF7B42AD),
                             modifier = Modifier.size(36.dp)
                         )
                     }
@@ -410,20 +410,20 @@ fun ClaimItemCard(
     claim: InternationalTransferClaimDto,
     onClick: () -> Unit
 ) {
-    val statusColor = when ((claim.status ?: "").lowercase().trim()) {
+    val statusColor = when (claim.effectiveStatus) {
         "pending" -> ClaimsYellow
-        "processing" -> ClaimsBlue
+        "reserved", "processing" -> ClaimsBlue
         "approved" -> Color(0xFF06B6D4)
         "processing_payment" -> ClaimsPurple
         "completed" -> ClaimsPrimary
-        "rejected", "failed" -> ClaimsRed
+        "disputed", "rejected", "failed" -> ClaimsRed
         else -> Color(0xFF94A3B8)
     }
 
     Surface(
         color = ClaimsCardBg,
         shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, Color(0xFF334155)),
+        border = BorderStroke(1.dp, Color(0xFF4A2B62)),
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
@@ -446,7 +446,7 @@ fun ClaimItemCard(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF334155)),
+                            .background(Color(0xFF4A2B62)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -503,7 +503,7 @@ fun ClaimItemCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(Color(0xFF334155).copy(alpha = 0.5f))
+                    .background(Color(0xFF4A2B62).copy(alpha = 0.5f))
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -661,9 +661,9 @@ fun NewClaimDialog(
 
                 // Important Legal / Functional Notice
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155))
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62))
                 ) {
                     Row(
                         modifier = Modifier.padding(12.dp),
@@ -691,7 +691,7 @@ fun NewClaimDialog(
                 // 1. Choix du fournisseur
                 Text(
                     text = "Fournisseur du transfert *",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = MulishFontFamily
@@ -704,11 +704,11 @@ fun NewClaimDialog(
                     providers.forEach { (code, label) ->
                         val isSelected = selectedProvider == code
                         Surface(
-                            color = if (isSelected) ClaimsPrimary.copy(alpha = 0.15f) else Color(0xFF1E293B),
+                            color = if (isSelected) ClaimsPrimary.copy(alpha = 0.15f) else Color(0xFF190A28),
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(
                                 1.5.dp,
-                                if (isSelected) ClaimsPrimary else Color(0xFF334155)
+                                if (isSelected) ClaimsPrimary else Color(0xFF4A2B62)
                             ),
                             modifier = Modifier
                                 .weight(1f)
@@ -737,7 +737,7 @@ fun NewClaimDialog(
                 // 2. Numéro de référence (Tracking Number / MTCN)
                 Text(
                     text = "Numéro de référence / Code de suivi *",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = MulishFontFamily
@@ -752,7 +752,7 @@ fun NewClaimDialog(
                     placeholder = {
                         Text(
                             text = if (selectedProvider == "western_union") "Ex: 1234567890 (MTCN 10 chiffres)" else "Ex: Numéro de référence",
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF7B42AD),
                             fontSize = 13.sp
                         )
                     },
@@ -762,11 +762,11 @@ fun NewClaimDialog(
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = ClaimsPrimary,
-                        unfocusedBorderColor = Color(0xFF334155),
+                        unfocusedBorderColor = Color(0xFF4A2B62),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B)
+                        focusedContainerColor = Color(0xFF190A28),
+                        unfocusedContainerColor = Color(0xFF190A28)
                     ),
                     singleLine = true
                 )
@@ -776,7 +776,7 @@ fun NewClaimDialog(
                 // 3. Montant attendu & Devise
                 Text(
                     text = "Montant attendu & Devise du transfert *",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = MulishFontFamily
@@ -792,7 +792,7 @@ fun NewClaimDialog(
                             expectedAmount = it.filter { ch -> ch.isDigit() || ch == '.' }
                             localValidationErr = null
                         },
-                        placeholder = { Text("0.00", color = Color(0xFF64748B), fontSize = 13.sp) },
+                        placeholder = { Text("0.00", color = Color(0xFF7B42AD), fontSize = 13.sp) },
                         modifier = Modifier
                             .weight(1.8f)
                             .testTag("claim_amount_input"),
@@ -800,11 +800,11 @@ fun NewClaimDialog(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = ClaimsPrimary,
-                            unfocusedBorderColor = Color(0xFF334155),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
-                            focusedContainerColor = Color(0xFF1E293B),
-                            unfocusedContainerColor = Color(0xFF1E293B)
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         singleLine = true
                     )
@@ -817,9 +817,9 @@ fun NewClaimDialog(
                         currencies.forEach { cur ->
                             val isSel = expectedCurrency == cur
                             Surface(
-                                color = if (isSel) ClaimsPrimary else Color(0xFF1E293B),
+                                color = if (isSel) ClaimsPrimary else Color(0xFF190A28),
                                 shape = RoundedCornerShape(10.dp),
-                                border = BorderStroke(1.dp, if (isSel) ClaimsPrimary else Color(0xFF334155)),
+                                border = BorderStroke(1.dp, if (isSel) ClaimsPrimary else Color(0xFF4A2B62)),
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(54.dp)
@@ -843,7 +843,7 @@ fun NewClaimDialog(
                 // 4. Pays d'origine
                 Text(
                     text = "Pays d'origine de l'envoi *",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = MulishFontFamily
@@ -851,9 +851,9 @@ fun NewClaimDialog(
                 Spacer(modifier = Modifier.height(6.dp))
                 var countryExpanded by remember { mutableStateOf(false) }
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { countryExpanded = !countryExpanded }
@@ -882,9 +882,9 @@ fun NewClaimDialog(
                 if (countryExpanded) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Surface(
-                        color = Color(0xFF162032),
+                        color = Color(0xFF190A28),
                         shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, Color(0xFF334155)),
+                        border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(160.dp)
@@ -918,7 +918,7 @@ fun NewClaimDialog(
                 // 5. Devise de réception souhaitée
                 Text(
                     text = "Devise souhaitée pour la réception des fonds *",
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = MulishFontFamily
@@ -931,9 +931,9 @@ fun NewClaimDialog(
                     currencies.forEach { cur ->
                         val isSel = receiveInCurrency == cur
                         Surface(
-                            color = if (isSel) ClaimsBlue.copy(alpha = 0.2f) else Color(0xFF1E293B),
+                            color = if (isSel) ClaimsBlue.copy(alpha = 0.2f) else Color(0xFF190A28),
                             shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.5.dp, if (isSel) ClaimsBlue else Color(0xFF334155)),
+                            border = BorderStroke(1.5.dp, if (isSel) ClaimsBlue else Color(0xFF4A2B62)),
                             modifier = Modifier
                                 .weight(1f)
                                 .height(46.dp)
@@ -1101,6 +1101,8 @@ fun ClaimDetailDialog(
     isOpen: Boolean,
     claim: InternationalTransferClaimDto?,
     isLoading: Boolean,
+    errorMessage: String? = null,
+    onRetry: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     if (!isOpen || claim == null) return
@@ -1108,13 +1110,13 @@ fun ClaimDetailDialog(
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
 
-    val statusColor = when ((claim.status ?: "").lowercase().trim()) {
+    val statusColor = when (claim.effectiveStatus) {
         "pending" -> ClaimsYellow
-        "processing" -> ClaimsBlue
+        "reserved", "processing" -> ClaimsBlue
         "approved" -> Color(0xFF06B6D4)
         "processing_payment" -> ClaimsPurple
         "completed" -> ClaimsPrimary
-        "rejected", "failed" -> ClaimsRed
+        "disputed", "rejected", "failed" -> ClaimsRed
         else -> Color(0xFF94A3B8)
     }
 
@@ -1134,6 +1136,14 @@ fun ClaimDetailDialog(
                     .padding(20.dp)
                     .verticalScroll(rememberScrollState())
             ) {
+                if (isLoading) {
+                    CircularProgressIndicator(color = ClaimsPrimary)
+                    Text("Actualisation du statut…", color = Color.White)
+                }
+                errorMessage?.let { message ->
+                    Text(message, color = ClaimsRed)
+                    onRetry?.let { retry -> TextButton(onClick = retry) { Text("Réessayer") } }
+                }
                 // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1220,7 +1230,7 @@ fun ClaimDetailDialog(
                 Surface(
                     color = ClaimsCardBg,
                     shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -1316,26 +1326,18 @@ fun ClaimDetailDialog(
                                 Text("Date de soumission :", color = Color(0xFF94A3B8), fontSize = 12.5.sp, fontFamily = MulishFontFamily)
                                 Text(
                                     text = claim.createdAt.take(10),
-                                    color = Color(0xFFE2E8F0),
+                                    color = Color(0xFFE6DCF0),
                                     fontSize = 12.5.sp,
                                     fontFamily = MulishFontFamily
                                 )
                             }
                         }
 
+                        claim.netAmount?.let { Text("Montant net : ${formatMoney(it)} ${claim.receiveInCurrency}", color = Color.White) }
                         if (!claim.rejectionReason.isNullOrBlank()) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text("Motif :", color = ClaimsRed, fontSize = 12.5.sp, fontFamily = MulishFontFamily)
-                                Text(
-                                    text = claim.rejectionReason,
-                                    color = ClaimsRed,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 12.5.sp,
-                                    fontFamily = MulishFontFamily
-                                )
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Motif et consignes de l’agence", color = ClaimsRed, fontWeight = FontWeight.Bold)
+                                Text(claim.rejectionReason, color = Color.White, fontSize = 13.sp)
                             }
                         }
                     }
@@ -1345,9 +1347,9 @@ fun ClaimDetailDialog(
 
                 // Functional Stage Explanation
                 Surface(
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, Color(0xFF334155))
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62))
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Text(
@@ -1359,8 +1361,10 @@ fun ClaimDetailDialog(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = when ((claim.status ?: "").lowercase().trim()) {
+                            text = when (claim.effectiveStatus) {
                                 "pending" -> "Votre demande est actuellement en attente de prise en charge par l'équipe back-office CashPay All."
+                                "reserved" -> "Un agent a réservé les fonds et vérifie votre identité et la référence du transfert."
+                                "disputed" -> "Le dossier est en litige et les fonds restent réservés. Consultez le motif détaillé de l’agence."
                                 "processing" -> "Votre réclamation est en cours d'examen et de vérification auprès de l'opérateur international."
                                 "approved" -> "Votre réclamation a été approuvée par le back-office. Le traitement financier va être initié."
                                 "processing_payment" -> "Le virement des fonds vers votre portefeuille CashPay All est en cours d'exécution financière."
@@ -1384,7 +1388,7 @@ fun ClaimDetailDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(44.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF334155)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4A2B62)),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Fermer", color = Color.White, fontWeight = FontWeight.Bold)

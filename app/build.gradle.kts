@@ -13,8 +13,8 @@ android {
     applicationId = "com.aistudio.cashpay.auth"
     minSdk = 24
     targetSdk = 36
-    versionCode = 121
-    versionName = "12.1"
+    versionCode = 128
+    versionName = "12.8"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

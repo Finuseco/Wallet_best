@@ -168,8 +168,8 @@ fun SendBtcDialog(
                 .wrapContentHeight()
                 .padding(16.dp),
             shape = RoundedCornerShape(22.dp),
-            color = Color(0xFF101827),
-            border = BorderStroke(1.dp, Color(0xFF334155)),
+            color = Color(0xFF190A28),
+            border = BorderStroke(1.dp, Color(0xFF4A2B62)),
             shadowElevation = 24.dp
         ) {
             Column(
@@ -238,8 +238,8 @@ fun SendBtcDialog(
                 // Rate & Balance Header Info (Compact & Straight)
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = Color(0xFF1E293B),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    color = Color(0xFF190A28),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -289,7 +289,7 @@ fun SendBtcDialog(
                     text = "Adresse de destination",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -298,16 +298,16 @@ fun SendBtcDialog(
                     onValueChange = {
                         addressInput = it.trim().removePrefix("bitcoin:").substringBefore("?")
                     },
-                    placeholder = { Text("bc1q... ou 1...", color = Color(0xFF64748B), fontSize = 12.sp) },
+                    placeholder = { Text("bc1q... ou 1...", color = Color(0xFF7B42AD), fontSize = 12.sp) },
                     shape = RoundedCornerShape(12.dp),
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
                         focusedBorderColor = Color(0xFFF59E0B),
-                        unfocusedBorderColor = Color(0xFF334155),
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B)
+                        unfocusedBorderColor = Color(0xFF4A2B62),
+                        focusedContainerColor = Color(0xFF190A28),
+                        unfocusedContainerColor = Color(0xFF190A28)
                     ),
                     trailingIcon = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -331,7 +331,7 @@ fun SendBtcDialog(
                                 Icon(
                                     imageVector = Icons.Default.QrCodeScanner,
                                     contentDescription = "Scanner",
-                                    tint = Color(0xFF00E5FF),
+                                    tint = Color(0xFFA66BE0),
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -347,7 +347,7 @@ fun SendBtcDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFF1E293B))
+                        .background(Color(0xFF190A28))
                         .padding(3.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -401,7 +401,7 @@ fun SendBtcDialog(
                             } else ""
                         },
                         label = { Text("Montant USD ($)", color = Color(0xFF94A3B8), fontSize = 11.5.sp) },
-                        placeholder = { Text("Ex: 25", color = Color(0xFF64748B), fontSize = 12.sp) },
+                        placeholder = { Text("Ex: 25", color = Color(0xFF7B42AD), fontSize = 12.sp) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
@@ -409,9 +409,9 @@ fun SendBtcDialog(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedBorderColor = Color(0xFFF59E0B),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF1E293B),
-                            unfocusedContainerColor = Color(0xFF1E293B)
+                            unfocusedBorderColor = Color(0xFF4A2B62),
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         trailingIcon = {
                             TextButton(onClick = {
@@ -428,7 +428,7 @@ fun SendBtcDialog(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "≈ $btcAmountInput BTC",
-                            color = Color(0xFF38BDF8),
+                            color = Color(0xFFA66BE0),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.fillMaxWidth()
@@ -446,7 +446,7 @@ fun SendBtcDialog(
                             } else ""
                         },
                         label = { Text("Montant BTC (₿)", color = Color(0xFF94A3B8), fontSize = 11.5.sp) },
-                        placeholder = { Text("Ex: 0.0005", color = Color(0xFF64748B), fontSize = 12.sp) },
+                        placeholder = { Text("Ex: 0.0005", color = Color(0xFF7B42AD), fontSize = 12.sp) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         shape = RoundedCornerShape(12.dp),
                         singleLine = true,
@@ -454,9 +454,9 @@ fun SendBtcDialog(
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedBorderColor = Color(0xFFF59E0B),
-                            unfocusedBorderColor = Color(0xFF334155),
-                            focusedContainerColor = Color(0xFF1E293B),
-                            unfocusedContainerColor = Color(0xFF1E293B)
+                            unfocusedBorderColor = Color(0xFF4A2B62),
+                            focusedContainerColor = Color(0xFF190A28),
+                            unfocusedContainerColor = Color(0xFF190A28)
                         ),
                         trailingIcon = {
                             TextButton(onClick = {
@@ -472,7 +472,7 @@ fun SendBtcDialog(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = "≈ $ $usdAmountInput USD",
-                            color = Color(0xFF38BDF8),
+                            color = Color(0xFFA66BE0),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             modifier = Modifier.fillMaxWidth()
@@ -487,7 +487,7 @@ fun SendBtcDialog(
                     text = "Code PIN (4 chiffres)",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFFE2E8F0),
+                    color = Color(0xFFE6DCF0),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(4.dp))
@@ -496,7 +496,7 @@ fun SendBtcDialog(
                     onValueChange = {
                         pinInput = it.filter { ch -> ch.isDigit() }.take(4)
                     },
-                    placeholder = { Text("••••", color = Color(0xFF64748B)) },
+                    placeholder = { Text("••••", color = Color(0xFF7B42AD)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     visualTransformation = if (isPinVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     shape = RoundedCornerShape(12.dp),
@@ -505,9 +505,9 @@ fun SendBtcDialog(
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
                         focusedBorderColor = Color(0xFFF59E0B),
-                        unfocusedBorderColor = Color(0xFF334155),
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B)
+                        unfocusedBorderColor = Color(0xFF4A2B62),
+                        focusedContainerColor = Color(0xFF190A28),
+                        unfocusedContainerColor = Color(0xFF190A28)
                     ),
                     trailingIcon = {
                         IconButton(onClick = { isPinVisible = !isPinVisible }) {
@@ -561,7 +561,7 @@ fun SendBtcDialog(
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFF59E0B),
-                        disabledContainerColor = Color(0xFF475569)
+                        disabledContainerColor = Color(0xFF6C527D)
                     ),
                     modifier = Modifier
                         .fillMaxWidth()

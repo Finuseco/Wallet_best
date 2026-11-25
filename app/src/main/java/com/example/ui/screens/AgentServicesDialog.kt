@@ -164,7 +164,7 @@ fun AgentServicesDialog(
 
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false)
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -200,7 +200,7 @@ fun AgentServicesDialog(
                                 .padding(horizontal = 16.dp),
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            val colors = listOf(Color(0xFF0F172A), Color(0xFF312E81), Color(0xFF1E3A8A), Color(0xFF065F46))
+                            val colors = listOf(Color(0xFF190A28), Color(0xFF190A28), Color(0xFF190A28), Color(0xFF065F46))
                             var cIdx = 0
                             commMap.forEach { (curr, amt) ->
                                 AgentCommissionCard(
@@ -242,7 +242,7 @@ fun AgentServicesDialog(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 18.sp,
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFF190A28),
                         modifier = Modifier.padding(horizontal = 20.dp).padding(top = 20.dp)
                     )
                 }
@@ -256,32 +256,32 @@ fun AgentServicesDialog(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         // Group: Opérations
-                        Text("Opérations Client", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF64748B), fontSize = 14.sp)
+                        Text("Opérations Client", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF7B42AD), fontSize = 14.sp)
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             AgentActionSquare("Dépôt", "Espèces", Icons.Default.ArrowDownward, Color(0xFF059669), Modifier.weight(1f)) { activeModal = "deposit" }
-                            AgentActionSquare("Retrait", "Espèces", Icons.Default.ArrowUpward, Color(0xFFFF6600), Modifier.weight(1f)) { activeModal = "withdraw" }
+                            AgentActionSquare("Retrait", "Espèces", Icons.Default.ArrowUpward, Color(0xFF7A22D4), Modifier.weight(1f)) { activeModal = "withdraw" }
                         }
                         
                         // Group: Services
-                        Text("Gestion & Services", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF64748B), fontSize = 14.sp)
+                        Text("Gestion & Services", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF7B42AD), fontSize = 14.sp)
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            AgentActionSquare("Scanner", "QR Code", Icons.Default.QrCodeScanner, Color(0xFF000E38), Modifier.weight(1f)) { onOpenQrScanner("agent_withdraw") }
+                            AgentActionSquare("Scanner", "QR Code", Icons.Default.QrCodeScanner, Color(0xFF190A28), Modifier.weight(1f)) { onOpenQrScanner("agent_withdraw") }
                             AgentActionSquare("Prêt", "Loan Me", Icons.Default.Payments, Color(0xFF7C3AED), Modifier.weight(1f)) { activeModal = "loan" }
-                            AgentActionSquare("Starlink", "Manager", Icons.Default.Public, Color(0xFF0284C7), Modifier.weight(1f)) { onOpenStarlink() }
+                            AgentActionSquare("Starlink", "Manager", Icons.Default.Public, Color(0xFF7A22D4), Modifier.weight(1f)) { onOpenStarlink() }
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            AgentActionSquare("Historique", "Opérations", Icons.Default.Receipt, Color(0xFF0066FF), Modifier.weight(1f)) { activeModal = "history" }
+                            AgentActionSquare("Historique", "Opérations", Icons.Default.Receipt, Color(0xFF7A22D4), Modifier.weight(1f)) { activeModal = "history" }
                             AgentActionSquare("Virement", "Comm.", Icons.Default.SwapHoriz, Color(0xFF00B386), Modifier.weight(1f)) { onOpenSweepDialog("USD") }
                         }
 
                         // Group: Clients
-                        Text("Clients & Shopping", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF64748B), fontSize = 14.sp)
+                        Text("Clients & Shopping", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF7B42AD), fontSize = 14.sp)
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             AgentActionSquare("KYC", "Client", Icons.Default.PersonAdd, Color(0xFF10B981), Modifier.weight(1f)) { onOpenRegisterCustomer() }
-                            AgentActionSquare("Mes Clients", "Parrainés", Icons.Default.Person, Color(0xFF6366F1), Modifier.weight(1f)) { onOpenCustomerList() }
+                            AgentActionSquare("Mes Clients", "Parrainés", Icons.Default.Person, Color(0xFF7A22D4), Modifier.weight(1f)) { onOpenCustomerList() }
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            AgentActionSquare("Shopping", "Boutiques", Icons.Default.Store, Color(0xFFFF6600), Modifier.weight(1f)) { onOpenShopping(0) }
+                            AgentActionSquare("Shopping", "Boutiques", Icons.Default.Store, Color(0xFF7A22D4), Modifier.weight(1f)) { onOpenShopping(0) }
                             AgentActionSquare("Catalogue", "Public", Icons.Default.ShoppingBag, Color(0xFF8B5CF6), Modifier.weight(1f)) { onOpenShopping(3) }
                         }
                     }
@@ -452,7 +452,7 @@ private fun AgentActionSquare(
         shape = RoundedCornerShape(8.dp),
         color = Color.White,
         shadowElevation = 1.dp,
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE6DCF0))
     ) {
         Row(
             modifier = Modifier
@@ -481,13 +481,13 @@ private fun AgentActionSquare(
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
                     lineHeight = 14.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
                 Text(
                     text = subtitle,
                     fontFamily = MulishFontFamily,
                     fontSize = 10.sp,
-                    color = Color(0xFF64748B)
+                    color = Color(0xFF7B42AD)
                 )
             }
         }
@@ -543,7 +543,7 @@ private fun AgentDepositModal(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
-                        color = Color(0xFF0F172A)
+                        color = Color(0xFF190A28)
                     )
                     Text(
                         text = when (step) {
@@ -585,7 +585,7 @@ private fun AgentDepositModal(
                                 .height(4.dp)
                                 .clip(RoundedCornerShape(2.dp))
                                 .background(
-                                    if (i <= stepIndex) Color(0xFF059669) else Color(0xFFE2E8F0)
+                                    if (i <= stepIndex) Color(0xFF059669) else Color(0xFFE6DCF0)
                                 )
                         )
                     }
@@ -644,7 +644,7 @@ private fun AgentDepositModal(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(8.dp),
                             color = Color.White,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE6DCF0))
                         ) {
                             Column(
                                 modifier = Modifier.padding(14.dp),
@@ -654,12 +654,12 @@ private fun AgentDepositModal(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("N° Transaction", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                    Text("N° Transaction", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                     Text(
                                         text = "TX-${detail?.transactionId ?: res?.transactionId ?: (System.currentTimeMillis() % 100000)}",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF0F172A),
+                                        color = Color(0xFF190A28),
                                         fontFamily = MulishFontFamily
                                     )
                                 }
@@ -667,12 +667,12 @@ private fun AgentDepositModal(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Client Bénéficiaire", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                    Text("Client Bénéficiaire", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                     Text(
                                         text = detail?.clientName ?: uiState.agentDepositFoundClient?.fullName ?: "Client CashPay",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF0F172A),
+                                        color = Color(0xFF190A28),
                                         fontFamily = MulishFontFamily
                                     )
                                 }
@@ -680,7 +680,7 @@ private fun AgentDepositModal(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Montant Déposé", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                    Text("Montant Déposé", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                     Text(
                                         text = "${detail?.depositedAmount ?: detail?.depositAmount ?: uiState.agentDepositAmount} ${detail?.currency ?: uiState.agentDepositCurrency}",
                                         fontSize = 13.sp,
@@ -693,7 +693,7 @@ private fun AgentDepositModal(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Frais d'opération", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                    Text("Frais d'opération", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                     Text(
                                         text = "0.00 ${detail?.currency ?: uiState.agentDepositCurrency} (Gratuit)",
                                         fontSize = 12.sp,
@@ -706,12 +706,12 @@ private fun AgentDepositModal(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Text("Total Débité Agent", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                    Text("Total Débité Agent", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                     Text(
                                         text = "${detail?.totalDebited ?: detail?.totalDebitAgent ?: uiState.agentDepositAmount} ${detail?.currency ?: uiState.agentDepositCurrency}",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF0F172A),
+                                        color = Color(0xFF190A28),
                                         fontFamily = MulishFontFamily
                                     )
                                 }
@@ -720,12 +720,12 @@ private fun AgentDepositModal(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
-                                        Text("Nouveau solde agent", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                        Text("Nouveau solde agent", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                         Text(
                                             text = "${String.format(java.util.Locale.US, "%,.2f", detail.agentRemainingBalance)} ${detail.currency}",
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
-                                            color = Color(0xFF0F172A),
+                                            color = Color(0xFF190A28),
                                             fontFamily = MulishFontFamily
                                         )
                                     }
@@ -747,11 +747,11 @@ private fun AgentDepositModal(
                             }
                             Button(
                                 onClick = onClose,
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6DCF0)),
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier.weight(1f).height(46.dp)
                             ) {
-                                Text("Fermer", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF1E293B))
+                                Text("Fermer", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF190A28))
                             }
                         }
                     }
@@ -766,7 +766,7 @@ private fun AgentDepositModal(
                     text = "Veuillez identifier le compte du client souhaitant déposer des espèces.",
                     fontFamily = MulishFontFamily,
                     fontSize = 13.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF6C527D)
                 )
 
                 Row(
@@ -779,7 +779,7 @@ private fun AgentDepositModal(
                         label = { Text("Numéro de téléphone ou Wallet ID") },
                         placeholder = { Text("Ex: 0820000000 ou WALLET-XXXX") },
                         leadingIcon = {
-                            Icon(imageVector = Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B))
+                            Icon(imageVector = Icons.Default.Search, contentDescription = null, tint = Color(0xFF7B42AD))
                         },
                         trailingIcon = {
                             if (uiState.agentDepositClientRef.isNotBlank()) {
@@ -797,7 +797,7 @@ private fun AgentDepositModal(
                         onClick = onOpenQrScanner,
                         modifier = Modifier
                             .size(54.dp)
-                            .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                     ) {
                         Icon(
                             imageVector = Icons.Default.QrCodeScanner,
@@ -871,7 +871,7 @@ private fun AgentDepositModal(
                             Box(
                                 modifier = Modifier
                                     .size(50.dp)
-                                    .background(Color(0xFF0F172A), CircleShape),
+                                    .background(Color(0xFF190A28), CircleShape),
                                 contentAlignment = Alignment.Center
                             ) {
                                 val initials = (client?.fullName ?: client?.firstName ?: "C")
@@ -894,13 +894,13 @@ private fun AgentDepositModal(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 16.sp,
-                                    color = Color(0xFF0F172A)
+                                    color = Color(0xFF190A28)
                                 )
                                 Text(
                                     text = client?.phone ?: "-",
                                     fontFamily = MulishFontFamily,
                                     fontSize = 13.sp,
-                                    color = Color(0xFF64748B)
+                                    color = Color(0xFF7B42AD)
                                 )
                                 Surface(
                                     shape = RoundedCornerShape(6.dp),
@@ -934,7 +934,7 @@ private fun AgentDepositModal(
                                     text = "Compte client vérifié et actif pour dépôt d'espèces.",
                                     fontFamily = MulishFontFamily,
                                     fontSize = 11.sp,
-                                    color = Color(0xFF334155)
+                                    color = Color(0xFF4A2B62)
                                 )
                             }
                         }
@@ -956,11 +956,11 @@ private fun AgentDepositModal(
                 ) {
                     Button(
                         onClick = onReset,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6DCF0)),
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f).height(48.dp)
                     ) {
-                        Text("Modifier", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF334155))
+                        Text("Modifier", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF4A2B62))
                     }
 
                     Button(
@@ -1002,14 +1002,14 @@ private fun AgentDepositModal(
                         modifier = Modifier.padding(10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(imageVector = Icons.Default.Person, contentDescription = null, tint = Color(0xFF0F172A), modifier = Modifier.size(16.dp))
+                        Icon(imageVector = Icons.Default.Person, contentDescription = null, tint = Color(0xFF190A28), modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "Bénéficiaire : ${client?.fullName ?: client?.firstName ?: uiState.agentDepositClientRef}",
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = Color(0xFF0F172A)
+                            color = Color(0xFF190A28)
                         )
                     }
                 }
@@ -1018,7 +1018,7 @@ private fun AgentDepositModal(
                     text = "Choisissez la devise selon les disponibilités de votre portefeuille :",
                     fontFamily = MulishFontFamily,
                     fontSize = 12.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF6C527D)
                 )
 
                 // Currency selector showing agent's actual balance in each currency
@@ -1048,13 +1048,13 @@ private fun AgentDepositModal(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.ExtraBold,
                                     fontSize = 13.sp,
-                                    color = if (isSelected) Color.White else Color(0xFF0F172A)
+                                    color = if (isSelected) Color.White else Color(0xFF190A28)
                                 )
                                 Text(
                                     text = "Solde: ${String.format(java.util.Locale.US, "%,.0f", bal)}",
                                     fontFamily = MulishFontFamily,
                                     fontSize = 10.sp,
-                                    color = if (isSelected) Color.White.copy(alpha = 0.85f) else Color(0xFF64748B)
+                                    color = if (isSelected) Color.White.copy(alpha = 0.85f) else Color(0xFF7B42AD)
                                 )
                             }
                         }
@@ -1095,7 +1095,7 @@ private fun AgentDepositModal(
                         Surface(
                             shape = RoundedCornerShape(8.dp),
                             color = Color(0xFFF1F5F9),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE6DCF0)),
                             modifier = Modifier.clickable { onAmountChange(amt) }
                         ) {
                             Text(
@@ -1103,7 +1103,7 @@ private fun AgentDepositModal(
                                 fontFamily = MulishFontFamily,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF334155),
+                                color = Color(0xFF4A2B62),
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                             )
                         }
@@ -1139,11 +1139,11 @@ private fun AgentDepositModal(
                 ) {
                     Button(
                         onClick = onReset,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6DCF0)),
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f).height(48.dp)
                     ) {
-                        Text("Retour", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF334155))
+                        Text("Retour", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF4A2B62))
                     }
 
                     Button(
@@ -1184,20 +1184,20 @@ private fun AgentDepositModal(
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 12.sp,
-                            color = Color(0xFF0F172A)
+                            color = Color(0xFF190A28)
                         )
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Bénéficiaire", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                            Text("Bénéficiaire", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                             Text(
                                 text = detail?.clientName ?: uiState.agentDepositFoundClient?.fullName ?: "Client",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color(0xFF0F172A),
+                                color = Color(0xFF190A28),
                                 fontFamily = MulishFontFamily
                             )
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Montant du dépôt", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                            Text("Montant du dépôt", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                             Text(
                                 text = "${detail?.depositAmount ?: uiState.agentDepositAmount} ${detail?.currency ?: uiState.agentDepositCurrency}",
                                 fontSize = 12.sp,
@@ -1207,7 +1207,7 @@ private fun AgentDepositModal(
                             )
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Frais agent", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                            Text("Frais agent", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                             Text(
                                 text = "0.00 ${detail?.currency ?: uiState.agentDepositCurrency}",
                                 fontSize = 12.sp,
@@ -1216,23 +1216,23 @@ private fun AgentDepositModal(
                             )
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Total débité agent", fontSize = 12.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                            Text("Total débité agent", fontSize = 12.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                             Text(
                                 text = "${detail?.totalDebitAgent ?: uiState.agentDepositAmount} ${detail?.currency ?: uiState.agentDepositCurrency}",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = Color(0xFF0F172A),
+                                color = Color(0xFF190A28),
                                 fontFamily = MulishFontFamily
                             )
                         }
                         if (detail?.agentBalanceBefore != null && detail.agentBalanceAfter != null) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Votre solde (Avant → Après)", fontSize = 11.sp, color = Color(0xFF64748B), fontFamily = MulishFontFamily)
+                                Text("Votre solde (Avant → Après)", fontSize = 11.sp, color = Color(0xFF7B42AD), fontFamily = MulishFontFamily)
                                 Text(
                                     text = "${String.format(java.util.Locale.US, "%,.2f", detail.agentBalanceBefore)} → ${String.format(java.util.Locale.US, "%,.2f", detail.agentBalanceAfter)} ${detail.currency}",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF334155),
+                                    color = Color(0xFF4A2B62),
                                     fontFamily = MulishFontFamily
                                 )
                             }
@@ -1247,7 +1247,7 @@ private fun AgentDepositModal(
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     leadingIcon = {
-                        Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = Color(0xFF64748B))
+                        Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = Color(0xFF7B42AD))
                     },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(8.dp)
@@ -1268,11 +1268,11 @@ private fun AgentDepositModal(
                 ) {
                     Button(
                         onClick = onReset,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE2E8F0)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE6DCF0)),
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f).height(48.dp)
                     ) {
-                        Text("Annuler", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF334155))
+                        Text("Annuler", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF4A2B62))
                     }
 
                     Button(
@@ -1340,7 +1340,7 @@ private fun AgentWithdrawModal(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
                 IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) {
                     Icon(imageVector = Icons.Default.Close, contentDescription = "Fermer")
@@ -1384,7 +1384,7 @@ private fun AgentWithdrawModal(
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp,
-                            color = Color(0xFF0F172A)
+                            color = Color(0xFF190A28)
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         Button(
@@ -1402,7 +1402,7 @@ private fun AgentWithdrawModal(
                     text = "Identifiez d'abord le compte client à débiter.",
                     fontFamily = MulishFontFamily,
                     fontSize = 12.sp,
-                    color = Color(0xFF64748B)
+                    color = Color(0xFF7B42AD)
                 )
 
                 Row(
@@ -1425,7 +1425,7 @@ private fun AgentWithdrawModal(
                         onClick = onOpenQrScanner,
                         modifier = Modifier
                             .size(54.dp)
-                            .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                     ) {
                         Icon(
                             imageVector = Icons.Default.QrCodeScanner,
@@ -1472,7 +1472,7 @@ private fun AgentWithdrawModal(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(text = client?.fullName ?: "Client CashPay", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                            Text(text = "Wallet ID: ${client?.walletId ?: uiState.agentWithdrawClientRef}", fontSize = 11.sp, color = Color(0xFF64748B))
+                            Text(text = "Wallet ID: ${client?.walletId ?: uiState.agentWithdrawClientRef}", fontSize = 11.sp, color = Color(0xFF7B42AD))
                         }
                     }
                 }
@@ -1490,7 +1490,7 @@ private fun AgentWithdrawModal(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
-                                color = if (selected) Color.White else Color(0xFF334155),
+                                color = if (selected) Color.White else Color(0xFF4A2B62),
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                             )
                         }
@@ -1535,27 +1535,28 @@ private fun AgentWithdrawModal(
                     }
                 }
             } else if (uiState.agentWithdrawStep == 3) {
+                uiState.agentWithdrawPreview?.let { quote -> Text("Montant : ${quote.amount} ${quote.currency} · Frais : ${quote.fee} · Total débité du client : ${quote.totalDebit}") }
                 // Étape 3 : Choix du Canal
                 Text(
                     text = "Choisissez le canal pour envoyer l'OTP au client :",
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
-                    color = Color(0xFF475569)
+                    color = Color(0xFF6C527D)
                 )
 
-                val channels = uiState.agentWithdrawOtpChannels.ifEmpty { listOf("sms", "whatsapp", "app") }
+                val channels = uiState.agentWithdrawOtpChannels.ifEmpty { listOf("sms", "whatsapp", "email") }
                 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     channels.forEach { code ->
                         val selected = uiState.agentWithdrawChannel == code
                         Surface(
                             shape = RoundedCornerShape(8.dp),
-                            color = if (selected) Color(0xFF0F172A) else Color(0xFFF1F5F9),
+                            color = if (selected) Color(0xFF190A28) else Color(0xFFF1F5F9),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { onChannelChange(code) },
-                            border = BorderStroke(1.dp, if (selected) Color(0xFF0F172A) else Color(0xFFE2E8F0))
+                            border = BorderStroke(1.dp, if (selected) Color(0xFF190A28) else Color(0xFFE6DCF0))
                         ) {
                             Row(
                                 modifier = Modifier.padding(14.dp),
@@ -1564,7 +1565,7 @@ private fun AgentWithdrawModal(
                                 Icon(
                                     imageVector = if (code == "whatsapp") Icons.Default.Chat else if (code == "sms") Icons.Default.Sms else Icons.Default.Smartphone,
                                     contentDescription = null,
-                                    tint = if (selected) Color.White else Color(0xFF64748B),
+                                    tint = if (selected) Color.White else Color(0xFF7B42AD),
                                     modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
@@ -1578,7 +1579,7 @@ private fun AgentWithdrawModal(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
-                                    color = if (selected) Color.White else Color(0xFF334155)
+                                    color = if (selected) Color.White else Color(0xFF4A2B62)
                                 )
                                 Spacer(modifier = Modifier.weight(1f))
                                 if (selected) {
@@ -1723,7 +1724,7 @@ private fun AgentLoanModal(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
                 IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) {
                     Icon(imageVector = Icons.Default.Close, contentDescription = "Fermer")
@@ -1788,7 +1789,7 @@ private fun AgentLoanModal(
                         onClick = onOpenQrScanner,
                         modifier = Modifier
                             .size(54.dp)
-                            .background(Color(0xFF0F172A), RoundedCornerShape(8.dp))
+                            .background(Color(0xFF190A28), RoundedCornerShape(8.dp))
                     ) {
                         Icon(
                             imageVector = Icons.Default.QrCodeScanner,
@@ -1837,14 +1838,14 @@ private fun AgentLoanModal(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 14.sp,
-                                color = Color(0xFF0F172A)
+                                color = Color(0xFF190A28)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = "Ce client n'a aucun prêt en cours ou aucune dette à rembourser.",
                                 fontFamily = MulishFontFamily,
                                 fontSize = 12.5.sp,
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF7B42AD),
                                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
                             Spacer(modifier = Modifier.height(12.dp))
@@ -1854,7 +1855,7 @@ private fun AgentLoanModal(
                                     onClose()
                                 },
                                 shape = RoundedCornerShape(8.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF64748B))
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7B42AD))
                             ) {
                                 Text("Fermer", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold)
                             }
@@ -1895,6 +1896,7 @@ private fun AgentLoanModal(
                         shape = RoundedCornerShape(8.dp)
                     )
 
+                    uiState.agentLoanFee?.let { fee -> Text("Frais : $fee ${uiState.agentLoanCurrency} · Débit agent : ${uiState.agentLoanTotalDebit} ${uiState.agentLoanCurrency}") }
                     OutlinedTextField(
                         value = uiState.agentLoanPin,
                         onValueChange = { if (it.length <= 4) onPinChange(it) },
@@ -1926,7 +1928,7 @@ private fun AgentLoanModal(
                         if (uiState.isAgentLoanRepayLoading) {
                             CircularProgressIndicator(color = Color.White, modifier = Modifier.size(20.dp))
                         } else {
-                            Text("Confirmer le Remboursement", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold)
+                            Text(if(uiState.agentLoanFee==null) "Vérifier le montant et les frais" else "Confirmer le Remboursement", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -1941,7 +1943,7 @@ private fun AgentLoanModal(
                         .height(48.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Annuler / Sortir", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF64748B))
+                    Text("Annuler / Sortir", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, color = Color(0xFF7B42AD))
                 }
             }
         }
@@ -1983,7 +1985,7 @@ private fun AgentHistoryModal(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
                 IconButton(onClick = onClose, modifier = Modifier.size(32.dp)) {
                     Icon(imageVector = Icons.Default.Close, contentDescription = "Fermer")
@@ -2008,7 +2010,7 @@ private fun AgentHistoryModal(
                         Text(
                             text = "Aucune opération agent enregistrée",
                             fontFamily = MulishFontFamily,
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF7B42AD),
                             fontSize = 13.sp
                         )
                     }
@@ -2023,7 +2025,7 @@ private fun AgentHistoryModal(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(8.dp),
                             color = Color.White,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE2E8F0))
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE6DCF0))
                         ) {
                             Row(
                                 modifier = Modifier
@@ -2038,13 +2040,13 @@ private fun AgentHistoryModal(
                                         fontFamily = MulishFontFamily,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
-                                        color = Color(0xFF0F172A)
+                                        color = Color(0xFF190A28)
                                     )
                                     Text(
                                         text = if (!op.clientRef.isNullOrBlank()) "${op.clientRef} • ${op.date}" else op.date,
                                         fontFamily = MulishFontFamily,
                                         fontSize = 11.sp,
-                                        color = Color(0xFF64748B)
+                                        color = Color(0xFF7B42AD)
                                     )
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
@@ -2053,7 +2055,7 @@ private fun AgentHistoryModal(
                                         fontFamily = MulishFontFamily,
                                         fontWeight = FontWeight.ExtraBold,
                                         fontSize = 13.sp,
-                                        color = Color(0xFF0F172A)
+                                        color = Color(0xFF190A28)
                                     )
                                     if (op.commission > 0.0) {
                                         Text(
@@ -2134,7 +2136,7 @@ private fun SweepCommissionModalDialog(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
-                        color = Color(0xFF0F172A)
+                        color = Color(0xFF190A28)
                     )
                 }
 
@@ -2148,7 +2150,7 @@ private fun SweepCommissionModalDialog(
                 fontFamily = MulishFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
-                color = Color(0xFF475569)
+                color = Color(0xFF6C527D)
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2161,7 +2163,7 @@ private fun SweepCommissionModalDialog(
                     }
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (selected) Color(0xFF0F172A) else Color(0xFFF1F5F9),
+                        color = if (selected) Color(0xFF190A28) else Color(0xFFF1F5F9),
                         modifier = Modifier
                             .weight(1f)
                             .clickable { onCurrencyChange(curr) }
@@ -2175,13 +2177,13 @@ private fun SweepCommissionModalDialog(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp,
-                                color = if (selected) Color.White else Color(0xFF0F172A)
+                                color = if (selected) Color.White else Color(0xFF190A28)
                             )
                             Text(
                                 text = "${String.format(java.util.Locale.US, "%.1f", currAvailable)}",
                                 fontFamily = MulishFontFamily,
                                 fontSize = 10.sp,
-                                color = if (selected) Color(0xFF00C48C) else Color(0xFF64748B)
+                                color = if (selected) Color(0xFF00C48C) else Color(0xFF7B42AD)
                             )
                         }
                     }
@@ -2221,7 +2223,7 @@ private fun SweepCommissionModalDialog(
             ) {
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = if (uiState.sweepIsAll) Color(0xFF00C48C) else Color(0xFFE2E8F0),
+                    color = if (uiState.sweepIsAll) Color(0xFF00C48C) else Color(0xFFE6DCF0),
                     modifier = Modifier
                         .weight(1f)
                         .clickable { onIsAllChange(true) }
@@ -2231,7 +2233,7 @@ private fun SweepCommissionModalDialog(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        color = if (uiState.sweepIsAll) Color.White else Color(0xFF334155),
+                        color = if (uiState.sweepIsAll) Color.White else Color(0xFF4A2B62),
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(vertical = 10.dp)
                     )
@@ -2239,7 +2241,7 @@ private fun SweepCommissionModalDialog(
 
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = if (!uiState.sweepIsAll) Color(0xFF00C48C) else Color(0xFFE2E8F0),
+                    color = if (!uiState.sweepIsAll) Color(0xFF00C48C) else Color(0xFFE6DCF0),
                     modifier = Modifier
                         .weight(1f)
                         .clickable { onIsAllChange(false) }
@@ -2249,7 +2251,7 @@ private fun SweepCommissionModalDialog(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp,
-                        color = if (!uiState.sweepIsAll) Color.White else Color(0xFF334155),
+                        color = if (!uiState.sweepIsAll) Color.White else Color(0xFF4A2B62),
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(vertical = 10.dp)
                     )
