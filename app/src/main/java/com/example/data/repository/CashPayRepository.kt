@@ -1888,10 +1888,12 @@ class CashPayRepository(
         method: String,
         amount: Double,
         currency: String,
-        operator: String? = null
+        operator: String? = null,
+        countryCode: String? = null
     ): Result<com.example.data.model.WithdrawalPreviewResponse> {
         return try {
-            val response = apiService.previewWithdrawal(method, amount, currency, operator)
+            ensureSessionToken()
+            val response = apiService.previewWithdrawal(method, amount, currency, operator, countryCode)
             if (response.isSuccessful && response.body() != null) {
                 Result.success(response.body()!!)
             } else {
@@ -1908,17 +1910,25 @@ class CashPayRepository(
         agent: String,
         amount: Double,
         currency: String,
-        pin: String
+        pin: String,
+        country: String? = null,
+        operator: String? = null,
+        phone: String? = null,
+        requestId: String? = null
     ): Result<com.example.data.model.WithdrawalConfirmResponse> {
         return try {
+            ensureSessionToken()
             val req = com.example.data.model.WithdrawalConfirmRequest(
                 method = method,
                 agent = agent,
                 amount = amount,
                 currency = currency,
-                pin = pin
+                pin = pin,
+                country = country,
+                operator = operator,
+                phone = phone
             )
-            val response = apiService.confirmWithdrawal(req)
+            val response = apiService.confirmWithdrawal(req, requestId)
             if (response.isSuccessful && response.body() != null) {
                 Result.success(response.body()!!)
             } else {
@@ -1927,6 +1937,19 @@ class CashPayRepository(
             }
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    suspend fun getMobilePaymentStatus(reference: String, withdrawal: Boolean): com.example.data.model.DepositMobileMoneyResponse? {
+        return try {
+            ensureSessionToken()
+            val response = if (withdrawal) apiService.getMobileWithdrawalStatus(reference)
+                else apiService.getMobileDepositStatus(reference)
+            if (response.isSuccessful) response.body() else null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -2556,7 +2579,8 @@ class CashPayRepository(
         currency: String = "USD",
         operator: String,
         phoneNumber: String,
-        countryCode: String = "CD"
+        countryCode: String = "CD",
+        requestId: String? = null
     ): Result<com.example.data.model.DepositMobileMoneyResponse> {
         return try {
             ensureSessionToken()
@@ -2568,7 +2592,7 @@ class CashPayRepository(
                 phoneNumber = phoneNumber,
                 countryCode = countryCode
             )
-            val response = apiService.depositMobileMoney(req)
+            val response = apiService.depositMobileMoney(req, requestId)
             if (response.isSuccessful && response.body() != null) {
                 val body = response.body()!!
                 if (body.success) {

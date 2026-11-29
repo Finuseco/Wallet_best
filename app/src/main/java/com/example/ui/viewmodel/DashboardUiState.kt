@@ -155,6 +155,9 @@ data class WithdrawalUiState(
     val isWithdrawalConfirmLoading: Boolean = false,
     val withdrawalConfirmError: String? = null,
     val withdrawalSuccess: Boolean = false,
+    val withdrawalPaymentStatus: String? = null,
+    val withdrawalPaymentMessage: String? = null,
+    val withdrawalPaymentReference: String? = null,
     val withdrawalStep: Int = 1,
     val searchedAgentProfile: PublicProfileDto? = null,
     val isSearchingAgent: Boolean = false,
@@ -516,6 +519,7 @@ data class DepositUiState(
     val depositError: String? = null,
     val depositSuccessMessage: String? = null,
     val depositPendingReference: String? = null,
+    val depositPaymentStatus: String? = null,
     val depositPaymentUrl: String? = null,
     val isDepositWebViewOpen: Boolean = false
 )
@@ -718,6 +722,9 @@ data class DashboardUiState(
     val isWithdrawalConfirmLoading: Boolean = withdrawal.isWithdrawalConfirmLoading
     val withdrawalConfirmError: String? = withdrawal.withdrawalConfirmError
     val withdrawalSuccess: Boolean = withdrawal.withdrawalSuccess
+    val withdrawalPaymentStatus: String? = withdrawal.withdrawalPaymentStatus
+    val withdrawalPaymentMessage: String? = withdrawal.withdrawalPaymentMessage
+    val withdrawalPaymentReference: String? = withdrawal.withdrawalPaymentReference
     val withdrawalStep: Int = withdrawal.withdrawalStep
     val searchedAgentProfile: PublicProfileDto? = withdrawal.searchedAgentProfile
     val isSearchingAgent: Boolean = withdrawal.isSearchingAgent
@@ -866,6 +873,7 @@ data class DashboardUiState(
     val depositError: String? = deposit.depositError
     val depositSuccessMessage: String? = deposit.depositSuccessMessage
     val depositPendingReference: String? = deposit.depositPendingReference
+    val depositPaymentStatus: String? = deposit.depositPaymentStatus
     val depositPaymentUrl: String? = deposit.depositPaymentUrl
     val isDepositWebViewOpen: Boolean = deposit.isDepositWebViewOpen
 

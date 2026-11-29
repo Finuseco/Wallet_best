@@ -28,6 +28,7 @@ import com.example.data.model.CryptoExchangeResponse
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -202,13 +203,25 @@ interface CashPayApiService {
         @Query("method") method: String,
         @Query("amount") amount: Double,
         @Query("currency") currency: String,
-        @Query("operator") operator: String? = null
+        @Query("operator") operator: String? = null,
+        @Query("countryCode") countryCode: String? = null
     ): Response<com.example.data.model.WithdrawalPreviewResponse>
 
     @POST("api/v1/withdrawals")
     suspend fun confirmWithdrawal(
-        @Body request: com.example.data.model.WithdrawalConfirmRequest
+        @Body request: com.example.data.model.WithdrawalConfirmRequest,
+        @Header("Idempotency-Key") requestId: String? = null
     ): Response<com.example.data.model.WithdrawalConfirmResponse>
+
+    @GET("api/v1/withdrawals")
+    suspend fun getMobileWithdrawalStatus(
+        @Query("reference") reference: String
+    ): Response<com.example.data.model.DepositMobileMoneyResponse>
+
+    @GET("api/v1/deposit")
+    suspend fun getMobileDepositStatus(
+        @Query("reference") reference: String
+    ): Response<com.example.data.model.DepositMobileMoneyResponse>
 
     // --- LOANS API ---
     @GET("api/v1/loans/offer")
@@ -377,7 +390,8 @@ interface CashPayApiService {
     // --- DEPOSIT API (MaxiCash Gateway) ---
     @POST("api/v1/deposit")
     suspend fun depositMobileMoney(
-        @Body request: com.example.data.model.DepositMobileMoneyRequest
+        @Body request: com.example.data.model.DepositMobileMoneyRequest,
+        @Header("Idempotency-Key") requestId: String? = null
     ): Response<com.example.data.model.DepositMobileMoneyResponse>
 
     @POST("api/v1/deposit/card")

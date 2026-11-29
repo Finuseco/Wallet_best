@@ -1470,6 +1470,9 @@ main = it.main.copy(
                 isWithdrawalConfirmLoading = false,
                 withdrawalConfirmError = null,
                 withdrawalSuccess = false,
+                withdrawalPaymentStatus = null,
+                withdrawalPaymentMessage = null,
+                withdrawalPaymentReference = null,
                 withdrawalStep = 1,
                 searchedAgentProfile = null,
                 isSearchingAgent = false,
@@ -1501,6 +1504,9 @@ main = it.main.copy(
             isWithdrawalConfirmLoading = false,
             withdrawalConfirmError = null,
             withdrawalSuccess = false,
+                withdrawalPaymentStatus = null,
+                withdrawalPaymentMessage = null,
+                withdrawalPaymentReference = null,
             withdrawalStep = 1,
             searchedAgentProfile = null,
             isSearchingAgent = false,
@@ -1710,7 +1716,8 @@ main = it.main.copy(
                 method = state.withdrawalType,
                 amount = amount,
                 currency = state.withdrawalCurrency,
-                operator = if (isMm) state.withdrawalOperator else null
+                operator = if (isMm) state.withdrawalOperator else null,
+                countryCode = if (isMm) state.withdrawalCountryCode else null
             ).onSuccess { response ->
                 if(response.success && response.preview!=null) updateWithdrawal{copy(isWithdrawalPreviewLoading=false,withdrawalPreview=response.preview,withdrawalStep=3)}
                 else updateWithdrawal{copy(isWithdrawalPreviewLoading=false,withdrawalPreview=null,withdrawalPreviewError=response.error ?: "Devis de retrait non confirmé.")}
@@ -1724,63 +1731,109 @@ main = it.main.copy(
         updateWithdrawal { copy(withdrawalStep = 4, withdrawalConfirmError = null) }
     }
 
+    private var depositRequest: Pair<List<Any?>, String>? = null
+    private var withdrawalRequest: Pair<List<Any?>, String>? = null
+
+    private suspend fun followMobilePayment(reference: String, withdrawal: Boolean, userId: Long?) {
+        while (_uiState.value.let {
+            if (withdrawal) it.isWithdrawalDialogOpen && it.withdrawalPaymentReference == reference
+            else it.isDepositDialogOpen && it.depositPendingReference == reference
+        }) {
+            kotlinx.coroutines.delay(3000)
+            val result = repository.getMobilePaymentStatus(reference, withdrawal) ?: continue
+            val current = _uiState.value
+            if (withdrawal && (!current.isWithdrawalDialogOpen || current.withdrawalPaymentReference != reference)) return
+            if (!withdrawal && (!current.isDepositDialogOpen || current.depositPendingReference != reference)) return
+            val status = result.status?.lowercase()
+            val completed = status == "completed" && result.success
+            val failed = status in setOf("failed", "reversed")
+            if (withdrawal) {
+                updateWithdrawal { copy(
+                    withdrawalPaymentStatus = status ?: "pending",
+                    withdrawalPaymentMessage = result.error ?: result.message,
+                    withdrawalSuccess = completed
+                ) }
+            } else {
+                updateDeposit { copy(
+                    depositPaymentStatus = status ?: "pending",
+                    depositError = if (failed) result.error ?: result.message ?: "Le dépôt n’a pas abouti." else null,
+                    depositSuccessMessage = if (completed) "Dépôt confirmé. Ton portefeuille a été crédité." else result.message ?: "Confirmation du dépôt en cours."
+                ) }
+            }
+            if (completed || failed) {
+                fetchWallet(userId)
+                loadTransactions(userId)
+                return
+            }
+        }
+    }
+
     fun confirmWithdrawal(userId: Long? = null, pin: String) {
         val effectiveUserId = getEffectiveUserId(userId)
         val state = _uiState.value
+        if (state.isWithdrawalConfirmLoading) return
         val amount = state.withdrawalAmount.toDoubleOrNull() ?: 0.0
         if (amount <= 0.0 || pin.length != 4) {
             updateWithdrawal { copy(withdrawalConfirmError = "Code PIN de 4 chiffres requis.") }
             return
         }
+        val mobile = state.withdrawalType == "mobile_money"
+        val recipient = state.withdrawalRecipient.trim()
+        if (mobile && recipient.count { it.isDigit() } < 9) {
+            updateWithdrawal { copy(withdrawalConfirmError = "Saisis le numéro Mobile Money du bénéficiaire.") }
+            return
+        }
+        val key = listOf(effectiveUserId, state.withdrawalCountryCode, state.withdrawalOperator,
+            recipient, amount, state.withdrawalCurrency)
+        if (mobile && withdrawalRequest?.first != key) {
+            withdrawalRequest = key to java.util.UUID.randomUUID().toString()
+        }
 
         updateWithdrawal { copy(isWithdrawalConfirmLoading = true, withdrawalConfirmError = null) }
         viewModelScope.launch {
-            val agentId = if (state.withdrawalType == "mobile_money") {
-                state.withdrawalOperator ?: ""
-            } else {
-                state.searchedAgentProfile?.walletId ?: state.withdrawalRecipient
-            }
-
             repository.confirmWithdrawal(
                 method = state.withdrawalType,
-                agent = agentId,
+                agent = if (mobile) "" else state.searchedAgentProfile?.walletId ?: recipient,
                 amount = amount,
                 currency = state.withdrawalCurrency,
-                pin = pin
+                pin = pin,
+                country = if (mobile) state.withdrawalCountryCode else null,
+                operator = if (mobile) state.withdrawalOperator else null,
+                phone = if (mobile) recipient else null,
+                requestId = if (mobile) withdrawalRequest?.second else null
             ).onSuccess { resp ->
-                if (resp.success) {
+                if (!resp.success) {
                     updateWithdrawal { copy(
                         isWithdrawalConfirmLoading = false,
-                        withdrawalSuccess = true,
+                        withdrawalConfirmError = resp.error ?: "Le retrait n’a pas abouti."
+                    ) }
+                } else if (mobile) {
+                    val reference = resp.reference
+                    if (reference != null) withdrawalRequest = null
+                    val completed = resp.status.equals("Completed", ignoreCase = true)
+                    updateWithdrawal { copy(
+                        isWithdrawalConfirmLoading = false,
+                        withdrawalSuccess = completed,
+                        withdrawalPaymentStatus = if (completed) "completed" else "pending",
+                        withdrawalPaymentMessage = resp.message,
+                        withdrawalPaymentReference = reference,
                         withdrawalStep = 5
                     ) }
-                    fetchWallet(effectiveUserId) // Update local balance
-                } else if (state.withdrawalType == "mobile_money") {
-                    // Transparent maintenance message as required by user
-                    updateWithdrawal { copy(
-                        isWithdrawalConfirmLoading = false,
-                        withdrawalSuccess = false,
-                        withdrawalConfirmError = "Service en cours de maintenance technique : Le reversement Mobile Money vers les opérateurs locaux est en cours de configuration. Veuillez réessayer plus tard ou utiliser le retrait Agent CashPay."
-                    ) }
+                    if (completed) {
+                        fetchWallet(effectiveUserId)
+                        loadTransactions(effectiveUserId)
+                    } else if (reference != null) {
+                        followMobilePayment(reference, true, effectiveUserId)
+                    }
                 } else {
-                    updateWithdrawal { copy(
-                        isWithdrawalConfirmLoading = false,
-                        withdrawalConfirmError = resp.error ?: "Une erreur s'est produite lors du retrait."
-                    ) }
+                    updateWithdrawal { copy(isWithdrawalConfirmLoading = false, withdrawalSuccess = true, withdrawalStep = 5) }
+                    fetchWallet(effectiveUserId)
                 }
             }.onFailure { err ->
-                if (state.withdrawalType == "mobile_money") {
-                    updateWithdrawal { copy(
-                        isWithdrawalConfirmLoading = false,
-                        withdrawalSuccess = false,
-                        withdrawalConfirmError = "Service en cours de maintenance : Le service de payout Mobile Money est temporairement indisponible. Veuillez réessayer plus tard."
-                    ) }
-                } else {
-                    updateWithdrawal { copy(
-                        isWithdrawalConfirmLoading = false,
-                        withdrawalConfirmError = err.message ?: "PIN incorrect ou solde insuffisant."
-                    ) }
-                }
+                updateWithdrawal { copy(
+                    isWithdrawalConfirmLoading = false,
+                    withdrawalConfirmError = err.message ?: "Impossible de confirmer le retrait."
+                ) }
             }
         }
     }
@@ -3837,6 +3890,7 @@ agent = it.agent.copy(
                 depositError = null,
                 depositSuccessMessage = null,
                 depositPendingReference = null,
+                depositPaymentStatus = null,
                 depositPaymentUrl = null,
                 isDepositWebViewOpen = false
             )
@@ -3848,6 +3902,7 @@ agent = it.agent.copy(
                 depositError = null,
                 depositSuccessMessage = null,
                 depositPendingReference = null,
+                depositPaymentStatus = null,
                 depositPaymentUrl = null) }
     }
 
@@ -3884,6 +3939,7 @@ agent = it.agent.copy(
 
     fun submitDeposit() {
         val state = _uiState.value
+        if (state.isDepositLoading) return
         val amount = state.depositAmount.trim().toDoubleOrNull()
         if (amount == null || amount <= 0.0) {
             updateDeposit { copy(depositError = "Veuillez entrer un montant valide supérieur à 0.") }
@@ -3893,7 +3949,8 @@ agent = it.agent.copy(
         updateDeposit { copy(isDepositLoading = true,
                 depositError = null,
                 depositSuccessMessage = null,
-                depositPendingReference = null) }
+                depositPendingReference = null,
+                depositPaymentStatus = null) }
 
         viewModelScope.launch {
             when (state.depositMethod) {
@@ -3903,21 +3960,36 @@ agent = it.agent.copy(
                                 depositError = "Veuillez saisir votre numéro de téléphone Mobile Money.") }
                         return@launch
                     }
+                    val key = listOf(getEffectiveUserId(), state.depositCountryCode, state.depositOperator,
+                        state.depositPhoneNumber.trim(), amount, state.depositCurrency)
+                    if (depositRequest?.first != key) depositRequest = key to java.util.UUID.randomUUID().toString()
                     val result = repository.depositMobileMoney(
                         amount = amount,
                         currency = state.depositCurrency,
                         operator = state.depositOperator,
                         phoneNumber = state.depositPhoneNumber.trim(),
-                        countryCode = state.depositCountryCode
+                        countryCode = state.depositCountryCode,
+                        requestId = depositRequest?.second
                     )
                     result.onSuccess { resp ->
-                        updateDeposit { copy(isDepositLoading = false,
-                                depositPendingReference = resp.reference,
-                                depositSuccessMessage = resp.message ?: "Demande de dépôt envoyée. Veuillez confirmer le paiement sur votre téléphone.",
-                                depositError = null) }
+                        val reference = resp.reference
+                        if (reference != null) depositRequest = null
+                        val completed = resp.status.equals("Completed", ignoreCase = true)
+                        updateDeposit { copy(
+                            isDepositLoading = false,
+                            depositPendingReference = reference,
+                            depositPaymentStatus = if (completed) "completed" else "pending",
+                            depositSuccessMessage = if (completed) "Dépôt confirmé. Ton portefeuille a été crédité."
+                                else resp.message ?: "Confirmation du dépôt en cours.",
+                            depositError = null
+                        ) }
                         val effectiveUserId = getEffectiveUserId()
-                        fetchWallet(effectiveUserId)
-                        loadTransactions(effectiveUserId)
+                        if (completed) {
+                            fetchWallet(effectiveUserId)
+                            loadTransactions(effectiveUserId)
+                        } else if (reference != null && state.depositCountryCode.equals("CD", ignoreCase = true)) {
+                            followMobilePayment(reference, false, effectiveUserId)
+                        }
                     }.onFailure { err ->
                         updateDeposit { copy(isDepositLoading = false,
                                 depositError = err.message ?: "Échec de la demande de dépôt Mobile Money.") }

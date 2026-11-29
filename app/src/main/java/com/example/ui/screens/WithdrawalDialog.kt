@@ -968,6 +968,9 @@ fun StepWithdrawalSuccess(
     onDismiss: () -> Unit
 ) {
     val isExpress = uiState.withdrawalType == "mobile_money"
+    val status = uiState.withdrawalPaymentStatus
+    val pending = isExpress && status != "completed" && status !in setOf("failed", "reversed")
+    val failed = isExpress && status in setOf("failed", "reversed")
     val country = ExpressMobileMoneyData.getCountry(uiState.withdrawalCountryCode)
 
     Column(
@@ -977,7 +980,7 @@ fun StepWithdrawalSuccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Icon(
+        if (pending) androidx.compose.material3.CircularProgressIndicator(color = Color(0xFFFBBF24)) else if (!failed) Icon(
             imageVector = Icons.Default.CheckCircle,
             contentDescription = null,
             tint = if (isExpress) Color(0xFF7A22D4) else ToFocusBorderColor,
@@ -985,7 +988,7 @@ fun StepWithdrawalSuccess(
         )
 
         Text(
-            text = if (isExpress) "Retrait Express Envoyé !" else "Retrait Réussi !",
+            text = when { pending -> "Retrait en cours"; failed -> "Retrait non abouti"; else -> "Retrait confirmé" },
             fontFamily = MulishFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
@@ -994,7 +997,11 @@ fun StepWithdrawalSuccess(
 
         Text(
             text = if (isExpress) {
-                "Votre demande de retrait express vers le compte Mobile Money a été enregistrée avec succès."
+                uiState.withdrawalPaymentMessage ?: when {
+                    pending -> "Confirmation du retrait en cours."
+                    failed -> "Le retrait Mobile Money n’a pas abouti."
+                    else -> "Le retrait Mobile Money est confirmé."
+                }
             } else {
                 "Votre retrait de ${uiState.withdrawalAmount} ${uiState.withdrawalCurrency} a été traité avec succès par CashPay."
             },
@@ -1015,7 +1022,7 @@ fun StepWithdrawalSuccess(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 WithdrawalRecapRow("Type d'opération :", if (isExpress) "Retrait Express (Mobile Money)" else "Retrait Agent (Cash)")
-                WithdrawalRecapRow("Montant transféré :", "${uiState.withdrawalAmount} ${uiState.withdrawalCurrency}")
+                WithdrawalRecapRow(if (pending || failed) "Montant demandé :" else "Montant transféré :", "${uiState.withdrawalAmount} ${uiState.withdrawalCurrency}")
                 if (isExpress) {
                     WithdrawalRecapRow("Destination :", "${country.flagEmoji} ${country.name}")
                     WithdrawalRecapRow("Opérateur :", uiState.withdrawalOperator ?: "")
@@ -1023,7 +1030,7 @@ fun StepWithdrawalSuccess(
                 } else {
                     WithdrawalRecapRow("Point de retrait :", uiState.searchedAgentProfile?.fullName ?: "")
                 }
-                WithdrawalRecapRow("Statut :", "SUCCÈS", isBold = true, customColor = if (isExpress) Color(0xFF7A22D4) else ToofanGreen)
+                WithdrawalRecapRow("Statut :", when { pending -> "En cours"; failed -> "Non abouti"; else -> "Confirmé" }, isBold = true, customColor = if (isExpress) Color(0xFF7A22D4) else ToofanGreen)
             }
         }
     }

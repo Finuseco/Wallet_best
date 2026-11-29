@@ -602,6 +602,8 @@ fun DepositDialog(
 
     // 2. LARGE SUCCESS POPUP CARD UPON SUCCESS OR WEBHOOK NOTIFICATION
     if (!uiState.isDepositLoading && (uiState.depositSuccessMessage != null || uiState.depositPendingReference != null) && uiState.depositError == null) {
+        val confirmed = uiState.depositPaymentStatus == "completed"
+        val resultColor = if (confirmed) Color(0xFF10B981) else Color(0xFFFBBF24)
         Dialog(
             onDismissRequest = onDismiss,
             properties = DialogProperties(dismissOnBackPress = true, dismissOnClickOutside = true)
@@ -612,7 +614,7 @@ fun DepositDialog(
                     .clip(RoundedCornerShape(24.dp)),
                 color = Color(0xFF190A28),
                 shadowElevation = 24.dp,
-                border = androidx.compose.foundation.BorderStroke(1.5.dp, Color(0xFF10B981))
+                border = androidx.compose.foundation.BorderStroke(1.5.dp, resultColor)
             ) {
                 Column(
                     modifier = Modifier
@@ -623,21 +625,21 @@ fun DepositDialog(
                     Box(
                         modifier = Modifier
                             .size(64.dp)
-                            .background(Color(0xFF10B981).copy(alpha = 0.2f), CircleShape),
+                            .background(resultColor.copy(alpha = 0.2f), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
+                        if (confirmed) Icon(
                             imageVector = Icons.Default.CheckCircle,
                             contentDescription = "Succès",
-                            tint = Color(0xFF10B981),
+                            tint = resultColor,
                             modifier = Modifier.size(42.dp)
-                        )
+                        ) else androidx.compose.material3.CircularProgressIndicator(color = resultColor, modifier = Modifier.size(32.dp))
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
 
                     Text(
-                        text = "Dépôt Initié avec Succès !",
+                        text = if (confirmed) "Dépôt confirmé" else "Dépôt en cours",
                         color = Color.White,
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
@@ -658,7 +660,7 @@ fun DepositDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Référence : ${uiState.depositPendingReference}",
+                                    text = "Référence : ${uiState.depositPendingReference.orEmpty().replace(Regex("^(CP-MM|WONYA)-(C2B|B2C)-"), "CP-MM-")}",
                                     color = Color(0xFF00E676),
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
@@ -700,7 +702,7 @@ fun DepositDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF10B981)),
+                        colors = ButtonDefaults.buttonColors(containerColor = resultColor),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(
