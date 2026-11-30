@@ -28,12 +28,17 @@ data class WithdrawalConfirmRequest(
     @Json(name = "agent") val agent: String, // Wallet ID or operator name
     @Json(name = "amount") val amount: Double,
     @Json(name = "currency") val currency: String,
-    @Json(name = "pin") val pin: String
+    @Json(name = "pin") val pin: String,
+    @Json(name = "country") val country: String? = null,
+    @Json(name = "operator") val operator: String? = null,
+    @Json(name = "phone") val phone: String? = null
 )
 
 @JsonClass(generateAdapter = true)
 data class WithdrawalConfirmResponse(
     @Json(name = "success") val success: Boolean,
+    @Json(name = "reference") val reference: String? = null,
+    @Json(name = "status") val status: String? = null,
     @Json(name = "message") val message: String? = null,
     @Json(name = "error") val error: String? = null
 )
