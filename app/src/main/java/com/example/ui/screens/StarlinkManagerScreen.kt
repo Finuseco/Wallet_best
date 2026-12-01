@@ -68,7 +68,7 @@ fun StarlinkManagerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF070B14))
+            .background(Color(0xFF190A28))
     ) {
         Column(
             modifier = Modifier
@@ -77,7 +77,7 @@ fun StarlinkManagerScreen(
             // TOP BAR COMPACTE EN PLEIN ÉCRAN (Bande haute touchant le réseau/status bar, en BLEU PRIMAIRE SANS BANDE NOIRE)
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                color = Color(0xFF000E38),
+                color = Color(0xFF190A28),
                 shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp),
                 shadowElevation = 8.dp
             ) {
@@ -87,8 +87,8 @@ fun StarlinkManagerScreen(
                         .background(
                             Brush.verticalGradient(
                                 colors = listOf(
-                                    Color(0xFF0A1E5C),
-                                    Color(0xFF000E38)
+                                    Color(0xFF2A0E42),
+                                    Color(0xFF190A28)
                                 )
                             )
                         )
@@ -121,14 +121,14 @@ fun StarlinkManagerScreen(
 
                             Surface(
                                 shape = CircleShape,
-                                color = Color(0xFF0284C7).copy(alpha = 0.2f),
+                                color = Color(0xFF7A22D4).copy(alpha = 0.2f),
                                 modifier = Modifier.size(38.dp)
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         imageVector = Icons.Default.SatelliteAlt,
                                         contentDescription = null,
-                                        tint = Color(0xFF38BDF8),
+                                        tint = Color(0xFFA66BE0),
                                         modifier = Modifier.size(20.dp)
                                     )
                                 }
@@ -177,7 +177,7 @@ fun StarlinkManagerScreen(
                                 Icon(
                                     imageVector = Icons.Default.AddLink,
                                     contentDescription = "Associer Kit",
-                                    tint = Color(0xFF38BDF8)
+                                    tint = Color(0xFFA66BE0)
                                 )
                             }
                             if (connectedTerminal != null) {
@@ -206,7 +206,7 @@ fun StarlinkManagerScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color(0xFF070B14))
+                        .background(Color(0xFF190A28))
                 ) {
                     // Error banner
                     if (starlinkState.error != null) {
@@ -311,9 +311,9 @@ fun StarlinkManagerScreen(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
-                color = Color(0xFF000E38),
+                color = Color(0xFF190A28),
                 shadowElevation = 10.dp,
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E2A44))
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
             ) {
                 Row(
                     modifier = Modifier
@@ -392,7 +392,7 @@ fun StarlinkManagerScreen(
                     Text("Annuler", color = Color.LightGray)
                 }
             },
-            containerColor = Color(0xFF0F172A),
+            containerColor = Color(0xFF7A22D4),
             textContentColor = Color.White
         )
     }
@@ -409,8 +409,8 @@ fun StarlinkManagerScreen(
                     .fillMaxWidth(0.9f)
                     .wrapContentHeight(),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(
                     modifier = Modifier
@@ -429,7 +429,7 @@ fun StarlinkManagerScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Forfait : ${plan.name} (${plan.price} ${plan.currency})",
-                        color = Color(0xFF38BDF8),
+                        color = Color(0xFFA66BE0),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -492,8 +492,8 @@ fun StarlinkManagerScreen(
                     .fillMaxWidth(0.9f)
                     .wrapContentHeight(),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(
                     modifier = Modifier
@@ -501,7 +501,7 @@ fun StarlinkManagerScreen(
                         .padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(Icons.Default.SatelliteAlt, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(38.dp))
+                    Icon(Icons.Default.SatelliteAlt, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(38.dp))
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
                         text = "Associer un Kit Starlink",
@@ -545,7 +545,7 @@ fun StarlinkManagerScreen(
                             enabled = starlinkState.linkKitSerialNumberInput.isNotBlank() && !starlinkState.isLoading,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4))
                         ) {
                             if (starlinkState.isLoading) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), color = Color.White)
@@ -564,9 +564,9 @@ fun StarlinkManagerScreen(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth(),
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
-            color = Color(0xFF000E38),
+            color = Color(0xFF190A28),
             shadowElevation = 10.dp,
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E2A44))
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
         ) {
             Row(
                 modifier = Modifier
@@ -645,7 +645,7 @@ fun StarlinkManagerScreen(
                     Text("Annuler", color = Color.LightGray)
                 }
             },
-            containerColor = Color(0xFF0F172A),
+            containerColor = Color(0xFF7A22D4),
             textContentColor = Color.White
         )
     }
@@ -662,8 +662,8 @@ fun StarlinkManagerScreen(
                     .fillMaxWidth(0.9f)
                     .wrapContentHeight(),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(
                     modifier = Modifier
@@ -682,7 +682,7 @@ fun StarlinkManagerScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Forfait : ${plan.name} (${plan.price} ${plan.currency})",
-                        color = Color(0xFF38BDF8),
+                        color = Color(0xFFA66BE0),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -745,8 +745,8 @@ fun StarlinkManagerScreen(
                     .fillMaxWidth(0.9f)
                     .wrapContentHeight(),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFF0F172A),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Column(
                     modifier = Modifier
@@ -754,7 +754,7 @@ fun StarlinkManagerScreen(
                         .padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(Icons.Default.SatelliteAlt, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(38.dp))
+                    Icon(Icons.Default.SatelliteAlt, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(38.dp))
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
                         text = "Associer un Kit Starlink",
@@ -798,7 +798,7 @@ fun StarlinkManagerScreen(
                             enabled = starlinkState.linkKitSerialNumberInput.isNotBlank() && !starlinkState.isLoading,
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4))
                         ) {
                             if (starlinkState.isLoading) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), color = Color.White)
@@ -845,14 +845,14 @@ private fun ScreenFooterTabItem(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(if (isSelected) Color(0xFF38BDF8).copy(alpha = 0.18f) else Color.Transparent)
+                .background(if (isSelected) Color(0xFFA66BE0).copy(alpha = 0.18f) else Color.Transparent)
                 .padding(horizontal = 14.dp, vertical = 4.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
-                tint = if (isSelected) Color(0xFF38BDF8) else Color(0xFF94A3B8),
+                tint = if (isSelected) Color(0xFFA66BE0) else Color(0xFF94A3B8),
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -900,8 +900,8 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFF131D31),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E293B))
+                    color = Color(0xFF190A28),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
                 ) {
                     Column(
                         modifier = Modifier.padding(24.dp),
@@ -909,14 +909,14 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = Color(0xFF0284C7).copy(alpha = 0.15f),
+                            color = Color(0xFF7A22D4).copy(alpha = 0.15f),
                             modifier = Modifier.size(64.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = Icons.Default.SatelliteAlt,
                                     contentDescription = null,
-                                    tint = Color(0xFF38BDF8),
+                                    tint = Color(0xFFA66BE0),
                                     modifier = Modifier.size(32.dp)
                                 )
                             }
@@ -940,7 +940,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                         Spacer(modifier = Modifier.height(20.dp))
                         Button(
                             onClick = onOpenLinkKit,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -950,13 +950,13 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                         }
 
                         Spacer(modifier = Modifier.height(18.dp))
-                        HorizontalDivider(color = Color(0xFF1E293B))
+                        HorizontalDivider(color = Color(0xFF190A28))
                         Spacer(modifier = Modifier.height(14.dp))
 
                         Text(
                             text = "Ou saisir l'identifiant de votre antenne",
                             fontSize = 12.sp,
-                            color = Color(0xFF64748B),
+                            color = Color(0xFF7B42AD),
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(8.dp))
@@ -976,10 +976,10 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                                 onClick = onQuickConnect,
                                 enabled = quickInput.isNotBlank() && !isLoading,
                                 shape = RoundedCornerShape(10.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B)),
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                                 modifier = Modifier.align(Alignment.CenterVertically)
                             ) {
-                                Text("Connecter", color = Color(0xFF38BDF8), fontWeight = FontWeight.Bold)
+                                Text("Connecter", color = Color(0xFFA66BE0), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -991,8 +991,8 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    color = Color(0xFF131D31),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E293B))
+                    color = Color(0xFF190A28),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
                         // Header: Terminal Identity & Status Badge
@@ -1007,11 +1007,11 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                             ) {
                                 Surface(
                                     shape = CircleShape,
-                                    color = Color(0xFF0284C7).copy(alpha = 0.2f),
+                                    color = Color(0xFF7A22D4).copy(alpha = 0.2f),
                                     modifier = Modifier.size(42.dp)
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
-                                        Icon(Icons.Default.Router, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(22.dp))
+                                        Icon(Icons.Default.Router, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(22.dp))
                                     }
                                 }
                                 Column {
@@ -1099,7 +1099,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                             Surface(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFF0F172A)
+                                color = Color(0xFF190A28)
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text("Signal Satellite", fontSize = 11.sp, color = Color(0xFF94A3B8))
@@ -1108,7 +1108,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                                         text = liveStatus?.displaySignalQuality ?: "--",
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp,
-                                        color = Color(0xFF38BDF8)
+                                        color = Color(0xFFA66BE0)
                                     )
                                     Text(
                                         text = if (isLoading) "Mesure..." else "Signal direct",
@@ -1122,7 +1122,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                             Surface(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFF0F172A)
+                                color = Color(0xFF190A28)
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text("Capacité Débit", fontSize = 11.sp, color = Color(0xFF94A3B8))
@@ -1145,7 +1145,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                             Surface(
                                 modifier = Modifier.weight(1f),
                                 shape = RoundedCornerShape(12.dp),
-                                color = Color(0xFF0F172A)
+                                color = Color(0xFF190A28)
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Text("Latence Ping", fontSize = 11.sp, color = Color(0xFF94A3B8))
@@ -1171,7 +1171,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(10.dp),
-                            color = Color(0xFF0F172A)
+                            color = Color(0xFF190A28)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -1181,7 +1181,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Icon(Icons.Default.CloudQueue, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(16.dp))
+                                    Icon(Icons.Default.CloudQueue, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(16.dp))
                                     Text(
                                         text = "Obstruction : ${liveStatus?.formattedObstruction ?: "--"}",
                                         fontSize = 11.sp,
@@ -1191,7 +1191,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                                 Text(
                                     text = "Montant : ${liveStatus?.formattedUploadMbps ?: "--"}",
                                     fontSize = 11.sp,
-                                    color = Color(0xFF38BDF8),
+                                    color = Color(0xFFA66BE0),
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
@@ -1265,18 +1265,18 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                             .height(48.dp),
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF0284C7))
+                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7A22D4))
                     ) {
                         if (isLoading) {
-                            CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color(0xFF38BDF8))
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color(0xFFA66BE0))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Mesure des signaux en cours...", color = Color(0xFF38BDF8), fontWeight = FontWeight.Bold)
+                            Text("Mesure des signaux en cours...", color = Color(0xFFA66BE0), fontWeight = FontWeight.Bold)
                         } else {
-                            Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Refresh, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = "Mesurer la Capacité & Signaux en Temps Réel",
-                                color = Color(0xFF38BDF8),
+                                color = Color(0xFFA66BE0),
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp
                             )
@@ -1307,7 +1307,7 @@ private fun StarlinkRealtimeSignalsAndControlsTab(
                                 .weight(1f)
                                 .height(46.dp),
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B))
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4))
                         ) {
                             Icon(Icons.Default.Share, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
@@ -1356,8 +1356,8 @@ private fun StarlinkPlansTab(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
-                color = Color(0xFF131D31),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E293B))
+                color = Color(0xFF190A28),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(
@@ -1367,7 +1367,7 @@ private fun StarlinkPlansTab(
                     ) {
                         Column {
                             Text(text = plan.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
-                            Text(text = "Débit estimé : ${plan.speed}", fontSize = 11.sp, color = Color(0xFF38BDF8))
+                            Text(text = "Débit estimé : ${plan.speed}", fontSize = 11.sp, color = Color(0xFFA66BE0))
                         }
                         Text(
                             text = "${plan.price.toInt()} ${plan.currency} / mois",
@@ -1434,7 +1434,7 @@ private fun StarlinkSubCustomersClientTab(
                 }
                 Button(
                     onClick = onOpenAdd,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(Icons.Default.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp), tint = Color.White)
@@ -1449,11 +1449,11 @@ private fun StarlinkSubCustomersClientTab(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFF131D31),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E293B))
+                    color = Color(0xFF190A28),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
                 ) {
                     Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(Icons.Default.Group, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(44.dp))
+                        Icon(Icons.Default.Group, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(44.dp))
                         Spacer(modifier = Modifier.height(10.dp))
                         Text("Aucun partage actif", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp)
                         Spacer(modifier = Modifier.height(4.dp))
@@ -1471,8 +1471,8 @@ private fun StarlinkSubCustomersClientTab(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
-                    color = Color(0xFF131D31),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF1E293B))
+                    color = Color(0xFF190A28),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF190A28))
                 ) {
                     Row(
                         modifier = Modifier
@@ -1483,17 +1483,17 @@ private fun StarlinkSubCustomersClientTab(
                     ) {
                         Surface(
                             shape = CircleShape,
-                            color = Color(0xFF0284C7).copy(alpha = 0.2f),
+                            color = Color(0xFF7A22D4).copy(alpha = 0.2f),
                             modifier = Modifier.size(38.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
-                                Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(20.dp))
                             }
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(text = sub.name, fontWeight = FontWeight.Bold, color = Color.White, fontSize = 14.sp)
                             Text(text = "Wallet: ${sub.walletId} • MAC: ${sub.macAddress}", color = Color(0xFF94A3B8), fontSize = 11.sp)
-                            Text(text = "Expire le : ${sub.expiryDate}", color = Color(0xFF64748B), fontSize = 10.sp)
+                            Text(text = "Expire le : ${sub.expiryDate}", color = Color(0xFF7B42AD), fontSize = 10.sp)
                         }
                         Surface(
                             shape = RoundedCornerShape(8.dp),
@@ -1539,8 +1539,8 @@ fun StarlinkAddSubCustomerDialog(
                 .fillMaxWidth(0.92f)
                 .wrapContentHeight(),
             shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF0F172A),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF334155))
+            color = Color(0xFF190A28),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF4A2B62))
         ) {
             Column(
                 modifier = Modifier
@@ -1637,7 +1637,7 @@ fun StarlinkAddSubCustomerDialog(
                     enabled = name.isNotBlank() && walletId.isNotBlank() && !isLoading,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0284C7))
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4))
                 ) {
                     if (isLoading) {
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), color = Color.White)

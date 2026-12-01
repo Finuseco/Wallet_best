@@ -51,7 +51,7 @@ fun WithdrawalDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF0F172A),
+        containerColor = Color(0xFF7A22D4),
         shape = RoundedCornerShape(20.dp),
         title = {
             Row(
@@ -60,14 +60,14 @@ fun WithdrawalDialog(
             ) {
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = if (isExpress) Color(0xFFFF6600).copy(alpha = 0.15f) else ToofanGreen.copy(alpha = 0.15f),
+                    color = if (isExpress) Color(0xFF7A22D4).copy(alpha = 0.15f) else ToofanGreen.copy(alpha = 0.15f),
                     modifier = Modifier.size(36.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (isExpress) Icons.Default.PhoneAndroid else Icons.Default.Storefront,
                             contentDescription = null,
-                            tint = if (isExpress) Color(0xFFFF6600) else ToofanGreen,
+                            tint = if (isExpress) Color(0xFF7A22D4) else ToofanGreen,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -107,7 +107,7 @@ fun WithdrawalDialog(
                             text = "Étape ${uiState.withdrawalStep}/4",
                             fontFamily = MulishFontFamily,
                             fontSize = 11.sp,
-                            color = if (isExpress) Color(0xFFFF6600) else ToofanGreen,
+                            color = if (isExpress) Color(0xFF7A22D4) else ToofanGreen,
                             fontWeight = FontWeight.Bold
                         )
                         LinearProgressBar(
@@ -230,7 +230,7 @@ fun StepSelectTypeAndRecipient(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF1E293B), RoundedCornerShape(10.dp))
+                .background(Color(0xFF190A28), RoundedCornerShape(10.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -239,7 +239,7 @@ fun StepSelectTypeAndRecipient(
                     .weight(1f)
                     .height(36.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(if (uiState.withdrawalType == "mobile_money") Color(0xFFFF6600) else Color.Transparent)
+                    .background(if (uiState.withdrawalType == "mobile_money") Color(0xFF7A22D4) else Color.Transparent)
                     .clickable { viewModel.setWithdrawalType("mobile_money") },
                 contentAlignment = Alignment.Center
             ) {
@@ -343,7 +343,7 @@ fun StepSelectTypeAndRecipient(
                         Text(
                             text = "Le portefeuille de ${uiState.searchedAgentProfile?.fullName ?: "l'utilisateur"} possède le rôle 'Client'. Un portefeuille client ne peut pas effectuer de retrait agent.",
                             fontSize = 11.sp,
-                            color = Color(0xFFE2E8F0)
+                            color = Color(0xFFE6DCF0)
                         )
 
                         Button(
@@ -398,9 +398,9 @@ fun StepSelectTypeAndRecipient(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
-                    .border(1.dp, Color(0xFF334155), RoundedCornerShape(10.dp))
+                    .border(1.dp, Color(0xFF4A2B62), RoundedCornerShape(10.dp))
                     .clickable { showCountryDialog = true },
-                color = Color(0xFF1E293B)
+                color = Color(0xFF190A28)
             ) {
                 Row(
                     modifier = Modifier
@@ -433,7 +433,7 @@ fun StepSelectTypeAndRecipient(
 
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = Color(0xFFFF6600).copy(alpha = 0.18f)
+                        color = Color(0xFF7A22D4).copy(alpha = 0.18f)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -444,12 +444,12 @@ fun StepSelectTypeAndRecipient(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
-                                color = Color(0xFFFF6600)
+                                color = Color(0xFF7A22D4)
                             )
                             Icon(
                                 imageVector = Icons.Default.ArrowDropDown,
                                 contentDescription = null,
-                                tint = Color(0xFFFF6600),
+                                tint = Color(0xFF7A22D4),
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -485,12 +485,12 @@ fun StepSelectTypeAndRecipient(
                                     .weight(1f)
                                     .border(
                                         width = if (isSelected) 2.dp else 1.dp,
-                                        color = if (isSelected) Color(0xFFFF6600) else Color(0xFF334155),
+                                        color = if (isSelected) Color(0xFF7A22D4) else Color(0xFF4A2B62),
                                         shape = RoundedCornerShape(8.dp)
                                     )
                                     .clip(RoundedCornerShape(8.dp))
                                     .clickable { viewModel.setWithdrawalOperator(op.code) },
-                                color = if (isSelected) Color(0xFFFF6600).copy(alpha = 0.15f) else Color(0xFF1E293B)
+                                color = if (isSelected) Color(0xFF7A22D4).copy(alpha = 0.15f) else Color(0xFF190A28)
                             ) {
                                 Column(
                                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
@@ -527,7 +527,7 @@ fun StepSelectTypeAndRecipient(
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
-                                        color = if (isSelected) Color(0xFFFF6600) else Color.White,
+                                        color = if (isSelected) Color(0xFF7A22D4) else Color.White,
                                         textAlign = TextAlign.Center
                                     )
                                 }
@@ -590,8 +590,8 @@ fun StepEnterAmount(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
-                    border = BorderStroke(1.dp, Color(0xFF334155))
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62))
                 ) {
                     Row(
                         modifier = Modifier.padding(12.dp),
@@ -630,8 +630,8 @@ fun StepEnterAmount(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1E293B)),
-                border = BorderStroke(1.dp, Color(0xFF334155))
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
+                border = BorderStroke(1.dp, Color(0xFF4A2B62))
             ) {
                 Row(
                     modifier = Modifier.padding(10.dp),
@@ -640,7 +640,7 @@ fun StepEnterAmount(
                 ) {
                     Surface(
                         shape = CircleShape,
-                        color = Color(0xFFFF6600).copy(alpha = 0.18f),
+                        color = Color(0xFF7A22D4).copy(alpha = 0.18f),
                         modifier = Modifier.size(38.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
@@ -689,8 +689,8 @@ fun StepEnterAmount(
             chips.forEach { chipVal ->
                 Surface(
                     shape = RoundedCornerShape(6.dp),
-                    color = Color(0xFF1E293B),
-                    border = BorderStroke(1.dp, Color(0xFF334155)),
+                    color = Color(0xFF190A28),
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                     modifier = Modifier
                         .weight(1f)
                         .clickable { viewModel.setWithdrawalAmount(chipVal) }
@@ -732,12 +732,12 @@ fun StepEnterAmount(
                         .height(42.dp)
                         .border(
                             width = if (isSelected) 2.dp else 1.dp,
-                            color = if (isSelected) Color(0xFFFF6600) else Color(0xFF334155),
+                            color = if (isSelected) Color(0xFF7A22D4) else Color(0xFF4A2B62),
                             shape = RoundedCornerShape(10.dp)
                         )
                         .clip(RoundedCornerShape(10.dp))
                         .clickable { viewModel.setWithdrawalCurrency(curr) },
-                    color = if (isSelected) Color(0xFFFF6600).copy(alpha = 0.15f) else Color(0xFF1E293B)
+                    color = if (isSelected) Color(0xFF7A22D4).copy(alpha = 0.15f) else Color(0xFF190A28)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
@@ -745,7 +745,7 @@ fun StepEnterAmount(
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.Bold,
                             fontSize = 13.sp,
-                            color = if (isSelected) Color(0xFFFF6600) else Color.White
+                            color = if (isSelected) Color(0xFF7A22D4) else Color.White
                         )
                     }
                 }
@@ -755,8 +755,8 @@ fun StepEnterAmount(
         // Informative guidance note based on country & currency
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = if (country.isLocalDrc) ToofanGreen.copy(alpha = 0.12f) else Color(0xFF0284C7).copy(alpha = 0.12f),
-            border = BorderStroke(1.dp, if (country.isLocalDrc) ToofanGreen.copy(alpha = 0.3f) else Color(0xFF0284C7).copy(alpha = 0.3f)),
+            color = if (country.isLocalDrc) ToofanGreen.copy(alpha = 0.12f) else Color(0xFF7A22D4).copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, if (country.isLocalDrc) ToofanGreen.copy(alpha = 0.3f) else Color(0xFF7A22D4).copy(alpha = 0.3f)),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(
@@ -767,7 +767,7 @@ fun StepEnterAmount(
                 Icon(
                     imageVector = Icons.Default.Info,
                     contentDescription = null,
-                    tint = if (country.isLocalDrc) ToofanGreen else Color(0xFF38BDF8),
+                    tint = if (country.isLocalDrc) ToofanGreen else Color(0xFFA66BE0),
                     modifier = Modifier.size(14.dp)
                 )
                 Text(
@@ -778,7 +778,7 @@ fun StepEnterAmount(
                     },
                     fontFamily = MulishFontFamily,
                     fontSize = 10.sp,
-                    color = if (country.isLocalDrc) ToofanGreen else Color(0xFF38BDF8)
+                    color = if (country.isLocalDrc) ToofanGreen else Color(0xFFA66BE0)
                 )
             }
         }
@@ -815,8 +815,8 @@ fun StepPreviewWithdrawal(
         preview?.let { p ->
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFF1E293B),
-                border = BorderStroke(1.dp, Color(0xFF334155)),
+                color = Color(0xFF190A28),
+                border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -832,13 +832,13 @@ fun StepPreviewWithdrawal(
                         WithdrawalRecapRow("Agent agréé :", uiState.searchedAgentProfile?.fullName ?: uiState.withdrawalRecipient)
                     }
 
-                    HorizontalDivider(color = Color(0xFF334155), thickness = 1.dp)
+                    HorizontalDivider(color = Color(0xFF4A2B62), thickness = 1.dp)
 
                     WithdrawalRecapRow("Montant demandé :", "${String.format("%.2f", p.amount)} ${p.currency}")
                     WithdrawalRecapRow("Frais estimés :", "${String.format("%.2f", p.fee)} ${p.currency}")
-                    WithdrawalRecapRow("Total à débiter :", "${String.format("%.2f", p.total)} ${p.currency}", isBold = true, customColor = if (isExpress) Color(0xFFFF6600) else ToofanGreen)
+                    WithdrawalRecapRow("Total à débiter :", "${String.format("%.2f", p.total)} ${p.currency}", isBold = true, customColor = if (isExpress) Color(0xFF7A22D4) else ToofanGreen)
 
-                    HorizontalDivider(color = Color(0xFF334155), thickness = 1.dp)
+                    HorizontalDivider(color = Color(0xFF4A2B62), thickness = 1.dp)
 
                     WithdrawalRecapRow("Délai de réception :", "Instantané (Temps réel)")
                 }
@@ -849,8 +849,8 @@ fun StepPreviewWithdrawal(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(8.dp),
-                colors = CardDefaults.cardColors(containerColor = if (isExpress) Color(0xFFFF6600).copy(alpha = 0.08f) else ToofanGreen.copy(alpha = 0.08f)),
-                border = BorderStroke(1.dp, if (isExpress) Color(0xFFFF6600).copy(alpha = 0.3f) else ToofanGreen.copy(alpha = 0.3f))
+                colors = CardDefaults.cardColors(containerColor = if (isExpress) Color(0xFF7A22D4).copy(alpha = 0.08f) else ToofanGreen.copy(alpha = 0.08f)),
+                border = BorderStroke(1.dp, if (isExpress) Color(0xFF7A22D4).copy(alpha = 0.3f) else ToofanGreen.copy(alpha = 0.3f))
             ) {
                 Row(
                     modifier = Modifier.padding(10.dp),
@@ -860,7 +860,7 @@ fun StepPreviewWithdrawal(
                     Icon(
                         Icons.Default.CheckCircle,
                         contentDescription = null,
-                        tint = if (isExpress) Color(0xFFFF6600) else ToofanGreen,
+                        tint = if (isExpress) Color(0xFF7A22D4) else ToofanGreen,
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
@@ -868,7 +868,7 @@ fun StepPreviewWithdrawal(
                         fontFamily = MulishFontFamily,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isExpress) Color(0xFFFF6600) else ToofanGreen
+                        color = if (isExpress) Color(0xFF7A22D4) else ToofanGreen
                     )
                 }
             }
@@ -968,6 +968,9 @@ fun StepWithdrawalSuccess(
     onDismiss: () -> Unit
 ) {
     val isExpress = uiState.withdrawalType == "mobile_money"
+    val status = uiState.withdrawalPaymentStatus
+    val pending = isExpress && status != "completed" && status !in setOf("failed", "reversed")
+    val failed = isExpress && status in setOf("failed", "reversed")
     val country = ExpressMobileMoneyData.getCountry(uiState.withdrawalCountryCode)
 
     Column(
@@ -977,15 +980,15 @@ fun StepWithdrawalSuccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Icon(
+        if (pending) androidx.compose.material3.CircularProgressIndicator(color = Color(0xFFFBBF24)) else if (!failed) Icon(
             imageVector = Icons.Default.CheckCircle,
             contentDescription = null,
-            tint = if (isExpress) Color(0xFFFF6600) else ToFocusBorderColor,
+            tint = if (isExpress) Color(0xFF7A22D4) else ToFocusBorderColor,
             modifier = Modifier.size(60.dp)
         )
 
         Text(
-            text = if (isExpress) "Retrait Express Envoyé !" else "Retrait Réussi !",
+            text = when { pending -> "Retrait en cours"; failed -> "Retrait non abouti"; else -> "Retrait confirmé" },
             fontFamily = MulishFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
@@ -994,7 +997,11 @@ fun StepWithdrawalSuccess(
 
         Text(
             text = if (isExpress) {
-                "Votre demande de retrait express vers le compte Mobile Money a été enregistrée avec succès."
+                uiState.withdrawalPaymentMessage ?: when {
+                    pending -> "Confirmation du retrait en cours."
+                    failed -> "Le retrait Mobile Money n’a pas abouti."
+                    else -> "Le retrait Mobile Money est confirmé."
+                }
             } else {
                 "Votre retrait de ${uiState.withdrawalAmount} ${uiState.withdrawalCurrency} a été traité avec succès par CashPay."
             },
@@ -1006,8 +1013,8 @@ fun StepWithdrawalSuccess(
 
         Surface(
             shape = RoundedCornerShape(10.dp),
-            color = Color(0xFF1E293B),
-            border = BorderStroke(1.dp, Color(0xFF334155)),
+            color = Color(0xFF190A28),
+            border = BorderStroke(1.dp, Color(0xFF4A2B62)),
             modifier = Modifier.fillMaxWidth(0.95f)
         ) {
             Column(
@@ -1015,7 +1022,7 @@ fun StepWithdrawalSuccess(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 WithdrawalRecapRow("Type d'opération :", if (isExpress) "Retrait Express (Mobile Money)" else "Retrait Agent (Cash)")
-                WithdrawalRecapRow("Montant transféré :", "${uiState.withdrawalAmount} ${uiState.withdrawalCurrency}")
+                WithdrawalRecapRow(if (pending || failed) "Montant demandé :" else "Montant transféré :", "${uiState.withdrawalAmount} ${uiState.withdrawalCurrency}")
                 if (isExpress) {
                     WithdrawalRecapRow("Destination :", "${country.flagEmoji} ${country.name}")
                     WithdrawalRecapRow("Opérateur :", uiState.withdrawalOperator ?: "")
@@ -1023,7 +1030,7 @@ fun StepWithdrawalSuccess(
                 } else {
                     WithdrawalRecapRow("Point de retrait :", uiState.searchedAgentProfile?.fullName ?: "")
                 }
-                WithdrawalRecapRow("Statut :", "SUCCÈS", isBold = true, customColor = if (isExpress) Color(0xFFFF6600) else ToofanGreen)
+                WithdrawalRecapRow("Statut :", when { pending -> "En cours"; failed -> "Non abouti"; else -> "Confirmé" }, isBold = true, customColor = if (isExpress) Color(0xFF7A22D4) else ToofanGreen)
             }
         }
     }
@@ -1061,9 +1068,9 @@ fun CountrySelectionDialog(
                 .fillMaxWidth(0.92f)
                 .fillMaxHeight(0.8f)
                 .clip(RoundedCornerShape(18.dp)),
-            color = Color(0xFF0F172A),
+            color = Color(0xFF190A28),
             shadowElevation = 16.dp,
-            border = BorderStroke(1.dp, Color(0xFF334155))
+            border = BorderStroke(1.dp, Color(0xFF4A2B62))
         ) {
             Column(
                 modifier = Modifier
@@ -1084,7 +1091,7 @@ fun CountrySelectionDialog(
                         Icon(
                             imageVector = Icons.Default.Public,
                             contentDescription = null,
-                            tint = Color(0xFFFF6600),
+                            tint = Color(0xFF7A22D4),
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
@@ -1109,11 +1116,11 @@ fun CountrySelectionDialog(
                             text = "Rechercher pays ou indicatif (+243, +225...)",
                             fontFamily = MulishFontFamily,
                             fontSize = 12.sp,
-                            color = Color(0xFF64748B)
+                            color = Color(0xFF7B42AD)
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B))
+                        Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF7B42AD))
                     },
                     trailingIcon = {
                         if (searchQuery.isNotBlank()) {
@@ -1126,12 +1133,12 @@ fun CountrySelectionDialog(
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Color(0xFFFF6600),
-                        unfocusedBorderColor = Color(0xFF334155),
+                        focusedBorderColor = Color(0xFF7A22D4),
+                        unfocusedBorderColor = Color(0xFF4A2B62),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B)
+                        focusedContainerColor = Color(0xFF190A28),
+                        unfocusedContainerColor = Color(0xFF190A28)
                     )
                 )
 
@@ -1155,11 +1162,11 @@ fun CountrySelectionDialog(
                                 .clip(RoundedCornerShape(8.dp))
                                 .border(
                                     width = if (isSelected) 1.5.dp else 1.dp,
-                                    color = if (isSelected) Color(0xFFFF6600) else Color(0xFF334155),
+                                    color = if (isSelected) Color(0xFF7A22D4) else Color(0xFF4A2B62),
                                     shape = RoundedCornerShape(8.dp)
                                 )
                                 .clickable { onCountrySelected(country) },
-                            color = if (isSelected) Color(0xFFFF6600).copy(alpha = 0.15f) else Color(0xFF1E293B)
+                            color = if (isSelected) Color(0xFF7A22D4).copy(alpha = 0.15f) else Color(0xFF190A28)
                         ) {
                             Row(
                                 modifier = Modifier
@@ -1196,7 +1203,7 @@ fun CountrySelectionDialog(
                                     Icon(
                                         imageVector = Icons.Default.Check,
                                         contentDescription = null,
-                                        tint = Color(0xFFFF6600),
+                                        tint = Color(0xFF7A22D4),
                                         modifier = Modifier.size(18.dp)
                                     )
                                 }
@@ -1221,14 +1228,14 @@ private fun LinearProgressBar(
         modifier = modifier
             .height(6.dp)
             .clip(RoundedCornerShape(3.dp))
-            .background(Color(0xFF334155))
+            .background(Color(0xFF4A2B62))
     ) {
         Box(
             modifier = Modifier
                 .fillMaxHeight()
                 .fillMaxWidth(progress)
                 .clip(RoundedCornerShape(3.dp))
-                .background(if (isOrange) Color(0xFFFF6600) else ToofanGreen)
+                .background(if (isOrange) Color(0xFF7A22D4) else ToofanGreen)
         )
     }
 }

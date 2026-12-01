@@ -213,7 +213,7 @@ fun DashboardScreen(
 
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
-            containerColor = Color(0xFF000E38),
+            containerColor = Color(0xFF7A22D4),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             FloatingCapsuleBottomBar(
@@ -614,12 +614,12 @@ fun DashboardScreen(
                     Text(
                         "Bientôt disponible sur CashPay All :",
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFF190A28),
                         fontSize = 14.sp
                     )
                     Text(
                         "Les abonnements Netflix, Spotify, Apple Music, PlayStation et autres services digitaux seront disponibles très prochainement avec règlement direct depuis vos portefeuilles.",
-                        color = Color(0xFF64748B),
+                        color = Color(0xFF7B42AD),
                         fontSize = 13.sp,
                         lineHeight = 18.sp
                     )
@@ -628,7 +628,7 @@ fun DashboardScreen(
             confirmButton = {
                 Button(
                     onClick = { showDigitalServicesComingSoonDialog = false },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     border = BorderStroke(1.2.dp, Color.White),
                     shape = RoundedCornerShape(8.dp)
                 ) {
@@ -1064,7 +1064,7 @@ fun DashboardScreen(
                             showQrDialog = false
                             dashboardViewModel.openPayScan(PayScanMode.AUTO)
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0F1E38)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -1236,7 +1236,7 @@ fun DashboardScreen(
                                     onClick = { dashboardViewModel.clearPrefilledTransfer() },
                                     contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
                                 ) {
-                                    Text("Changer", fontFamily = MulishFontFamily, fontSize = 11.sp, color = Color(0xFF0066FF))
+                                    Text("Changer", fontFamily = MulishFontFamily, fontSize = 11.sp, color = Color(0xFF7A22D4))
                                 }
                             }
                         }
@@ -1388,7 +1388,7 @@ fun DashboardScreen(
                                             .weight(1f)
                                             .height(34.dp)
                                             .clip(RoundedCornerShape(6.dp))
-                                            .background(if (isWallet) Color(0xFF000E38) else Color.Transparent)
+                                            .background(if (isWallet) Color(0xFF190A28) else Color.Transparent)
                                             .clickable { dashboardViewModel.setTransferSearchMode("wallet") },
                                         contentAlignment = Alignment.Center
                                     ) {
@@ -1399,10 +1399,10 @@ fun DashboardScreen(
                                             Icon(
                                                 imageVector = Icons.Default.AccountBalanceWallet,
                                                 contentDescription = null,
-                                                tint = if (isWallet) Color.White else Color(0xFF475569),
+                                                tint = if (isWallet) Color.White else Color(0xFF6C527D),
                                                 modifier = Modifier.size(15.dp)
                                             )
-                                            Text("ID Wallet", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = if (isWallet) Color.White else Color(0xFF475569))
+                                            Text("ID Wallet", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = if (isWallet) Color.White else Color(0xFF6C527D))
                                         }
                                     }
                                     Box(
@@ -1410,7 +1410,7 @@ fun DashboardScreen(
                                             .weight(1f)
                                             .height(34.dp)
                                             .clip(RoundedCornerShape(6.dp))
-                                            .background(if (!isWallet) Color(0xFF000E38) else Color.Transparent)
+                                            .background(if (!isWallet) Color(0xFF190A28) else Color.Transparent)
                                             .clickable { dashboardViewModel.setTransferSearchMode("phone") },
                                         contentAlignment = Alignment.Center
                                     ) {
@@ -1421,10 +1421,10 @@ fun DashboardScreen(
                                             Icon(
                                                 imageVector = Icons.Default.PhoneAndroid,
                                                 contentDescription = null,
-                                                tint = if (!isWallet) Color.White else Color(0xFF475569),
+                                                tint = if (!isWallet) Color.White else Color(0xFF6C527D),
                                                 modifier = Modifier.size(15.dp)
                                             )
-                                            Text("N° Téléphone", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = if (!isWallet) Color.White else Color(0xFF475569))
+                                            Text("N° Téléphone", fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = if (!isWallet) Color.White else Color(0xFF6C527D))
                                         }
                                     }
                                 }
@@ -1451,7 +1451,7 @@ fun DashboardScreen(
                                         onClick = { dashboardViewModel.searchTransferRecipient() },
                                         enabled = !uiState.isSearchingTransferRecipient && uiState.transferRecipient.isNotBlank(),
                                         shape = RoundedCornerShape(8.dp),
-                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                                         modifier = Modifier.height(52.dp)
                                     ) {
                                         if (uiState.isSearchingTransferRecipient) {
@@ -1558,20 +1558,27 @@ fun CashPayTopHeader(
         .background(
             Brush.verticalGradient(
                 colors = listOf(
-                    Color(0xFF0A1E5C),
-                    Color(0xFF000E38)
+                    Color(0xFF2A0E42),
+                    Color(0xFF190A28)
                 )
             )
         )
 
     Box(modifier = boxModifier) {
+        val cover = userProfile?.coverPhotoUrl?.takeIf { it.isNotBlank() }
+            ?: userProfile?.coverPhoto?.takeIf { it.isNotBlank() }
+        if (cover != null) {
+            AsyncImage(model = resolveAvatarUrl(cover), contentDescription = "Photo de couverture",
+                modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+            Box(Modifier.matchParentSize().background(Color(0xFF190A28).copy(alpha = .45f)))
+        }
         // Subtle ambient blue/cyan highlights
         Box(
             modifier = Modifier
                 .size(190.dp)
                 .offset(x = (-30).dp, y = (-20).dp + statusBarHeight)
                 .clip(CircleShape)
-                .background(Color(0xFF00E5FF).copy(alpha = 0.15f))
+                .background(Color(0xFFA66BE0).copy(alpha = 0.15f))
         )
         Box(
             modifier = Modifier
@@ -1579,7 +1586,7 @@ fun CashPayTopHeader(
                 .align(Alignment.TopEnd)
                 .offset(x = 60.dp, y = (-30).dp + statusBarHeight)
                 .clip(CircleShape)
-                .background(Color(0xFF38BDF8).copy(alpha = 0.15f))
+                .background(Color(0xFFA66BE0).copy(alpha = 0.15f))
         )
 
         Column(
@@ -1626,7 +1633,7 @@ fun CashPayTopHeader(
                                 .border(1.5.dp, Color.White.copy(alpha = 0.8f), CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            if (!userProfile?.profilePhotoUrl.isNullOrBlank()) {
+                            if (!userProfile?.profilePhotoUrl.isNullOrBlank() || !userProfile?.profilePhoto.isNullOrBlank()) {
                                 AsyncImage(
                                     model = userProfile?.profilePhotoUrl,
                                     contentDescription = "Avatar",
@@ -1964,9 +1971,9 @@ private fun BalanceCardsCarousel(
                                 .background(
                                     Brush.linearGradient(
                                         listOf(
-                                            Color(0xFF0284C7),
-                                            Color(0xFF0369A1),
-                                            Color(0xFF082F49)
+                                            Color(0xFF7A22D4),
+                                            Color(0xFF7A22D4),
+                                            Color(0xFF190A28)
                                         )
                                     )
                                 )
@@ -2087,9 +2094,9 @@ private fun BalanceCardsCarousel(
                                 .background(
                                     Brush.linearGradient(
                                         listOf(
-                                            Color(0xFF6366F1),
-                                            Color(0xFF4338CA),
-                                            Color(0xFF1E1B4B)
+                                            Color(0xFF7A22D4),
+                                            Color(0xFF7A22D4),
+                                            Color(0xFF190A28)
                                         )
                                     )
                                 )
@@ -2201,7 +2208,7 @@ private fun BalanceCardsCarousel(
                             .padding(horizontal = 16.dp)
                             .height(180.dp),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF181B24)),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
                         border = BorderStroke(1.2.dp, Color(0xFFF59E0B).copy(alpha = 0.65f)),
                         elevation = CardDefaults.cardElevation(4.dp)
                     ) {
@@ -2261,7 +2268,7 @@ private fun BalanceCardsCarousel(
 
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
-                                        color = Color(0xFF1E293B)
+                                        color = Color(0xFF190A28)
                                     ) {
                                         Text(
                                             text = "Mini Blockchain",
@@ -2355,7 +2362,7 @@ private fun BalanceCardsCarousel(
                             .padding(horizontal = 16.dp)
                             .height(188.dp),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A)),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
                         border = BorderStroke(1.2.dp, Color(0xFF26A17B).copy(alpha = 0.75f)),
                         elevation = CardDefaults.cardElevation(4.dp)
                     ) {
@@ -2676,7 +2683,7 @@ private fun ToofanDashboardTab(
                         .padding(horizontal = 20.dp)
                         .clickable { dashboardViewModel.openAgentServicesScreen() },
                     shape = RoundedCornerShape(14.dp),
-                    color = Color(0xFF000E38),
+                    color = Color(0xFF190A28),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
                     shadowElevation = 2.dp
                 ) {
@@ -2728,7 +2735,7 @@ private fun ToofanDashboardTab(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp,
-                                color = Color(0xFF000E38),
+                                color = Color(0xFF190A28),
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
@@ -2747,7 +2754,7 @@ private fun ToofanDashboardTab(
             if (!isWidgetConfigured && !widgetBannerDismissed) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = Color(0xFF000E38),
+                    color = Color(0xFF190A28),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp, vertical = 6.dp)
@@ -2768,13 +2775,13 @@ private fun ToofanDashboardTab(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFFFF6600).copy(alpha = 0.2f)),
+                                    .background(Color(0xFF7A22D4).copy(alpha = 0.2f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Notifications,
                                     contentDescription = "Widget",
-                                    tint = Color(0xFFFF6600),
+                                    tint = Color(0xFF7A22D4),
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -2814,7 +2821,7 @@ private fun ToofanDashboardTab(
                                 }
                             },
                             shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF6600)),
+                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                         ) {
                             Text(
@@ -2848,7 +2855,7 @@ private fun ToofanDashboardTab(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
-                        color = Color(0xFF0F172A)
+                        color = Color(0xFF190A28)
                     )
                     Text(
                         text = "Voir tout",
@@ -2904,7 +2911,7 @@ private fun ToofanDashboardTab(
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 11.sp,
-                            color = Color(0xFF0F172A),
+                            color = Color(0xFF190A28),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -2919,7 +2926,7 @@ private fun ToofanDashboardTab(
                         Surface(
                             modifier = Modifier.size(52.dp),
                             shape = CircleShape,
-                            color = Color(0xFF000E38),
+                            color = Color(0xFF190A28),
                             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -2937,7 +2944,7 @@ private fun ToofanDashboardTab(
                             fontFamily = MulishFontFamily,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 11.sp,
-                            color = Color(0xFF0F172A),
+                            color = Color(0xFF190A28),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -3047,14 +3054,14 @@ private fun ToofanDashboardTab(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
-                        color = Color(0xFF0F172A)
+                        color = Color(0xFF190A28)
                     )
                     Text(
                         text = "Voir tout",
                         fontFamily = MulishFontFamily,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF000E38),
+                        color = Color(0xFF190A28),
                         modifier = Modifier.clickable { dashboardViewModel.setSelectedTab(1) }
                     )
                 }
@@ -3081,7 +3088,7 @@ private fun ToofanDashboardTab(
                                     .fillMaxHeight()
                                     .clickable { dashboardViewModel.setTxDirectionFilter(code) },
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (selected) Color(0xFF000E38) else Color.Transparent
+                                color = if (selected) Color(0xFF190A28) else Color.Transparent
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
@@ -3089,7 +3096,7 @@ private fun ToofanDashboardTab(
                                         fontFamily = MulishFontFamily,
                                         fontSize = 12.sp,
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (selected) Color.White else Color(0xFF475569)
+                                        color = if (selected) Color.White else Color(0xFF6C527D)
                                     )
                                 }
                             }
@@ -3361,7 +3368,7 @@ private fun TransactionItemRow(
                             modifier = Modifier
                                 .size(44.dp)
                                 .clip(CircleShape)
-                                .border(1.5.dp, if (isCredit) SuccessGreen else Color(0xFF3B82F6), CircleShape)
+                                .border(1.5.dp, if (isCredit) SuccessGreen else Color(0xFF7A22D4), CircleShape)
                                 .background(Color(0xFFF1F5F9)),
                             contentAlignment = Alignment.Center
                         ) {
@@ -3381,7 +3388,7 @@ private fun TransactionItemRow(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
-                                    color = if (isCredit) SuccessGreen else Color(0xFF3B82F6)
+                                    color = if (isCredit) SuccessGreen else Color(0xFF7A22D4)
                                 )
                             }
                         }
@@ -3432,7 +3439,7 @@ private fun TransactionItemRow(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
-                        color = Color(0xFF0F172A),
+                        color = Color(0xFF190A28),
                         maxLines = 1,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
@@ -3450,7 +3457,7 @@ private fun TransactionItemRow(
                         text = typeText,
                         fontFamily = MulishFontFamily,
                         fontSize = 12.sp,
-                        color = if (isFailed) Color(0xFFD97706) else Color(0xFF64748B),
+                        color = if (isFailed) Color(0xFFD97706) else Color(0xFF7B42AD),
                         fontWeight = if (isFailed) FontWeight.SemiBold else FontWeight.Normal
                     )
                 }
@@ -3612,7 +3619,7 @@ private fun ToofanHistoryTab(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
 
                 ToofanInputField(
@@ -3643,7 +3650,7 @@ private fun ToofanHistoryTab(
                                     .fillMaxHeight()
                                     .clickable { dashboardViewModel.setTxDirectionFilter(code) },
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (selected) Color(0xFF000E38) else Color.Transparent
+                                color = if (selected) Color(0xFF190A28) else Color.Transparent
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
@@ -3651,7 +3658,7 @@ private fun ToofanHistoryTab(
                                         fontFamily = MulishFontFamily,
                                         fontSize = 12.sp,
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (selected) Color.White else Color(0xFF475569)
+                                        color = if (selected) Color.White else Color(0xFF6C527D)
                                     )
                                 }
                             }
@@ -3930,124 +3937,57 @@ private fun ToofanProfileTab(
             .fillMaxSize()
             .background(ToofanBgColor)
     ) {
-        CashPayTopHeader(
-            userProfile = userProfile,
-            unreadNotifCount = unreadNotifCount,
-            onNotificationClick = { dashboardViewModel.openNotificationDialog() },
-            onSettingsClick = onNavigateSecurity,
-            height = 85.dp
-        )
-
         LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
+            modifier = Modifier.fillMaxWidth().weight(1f),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(top = 10.dp, bottom = 100.dp)
+            contentPadding = PaddingValues(bottom = 100.dp)
         ) {
             item {
-                // Profile Header Card with Avatar & Edit Action
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF000E38)),
-                elevation = CardDefaults.cardElevation(4.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(80.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFF0A1E5C))
-                            .border(2.dp, Color(0xFF00E5FF), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (!userProfile?.profilePhotoUrl.isNullOrBlank()) {
-                            AsyncImage(
-                                model = userProfile?.profilePhotoUrl,
-                                contentDescription = "Avatar",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize().clip(CircleShape)
-                            )
-                        } else {
-                            val initials = (userProfile?.fullName ?: "CP")
-                                .trim()
-                                .split(" ")
-                                .mapNotNull { it.firstOrNull()?.toString() }
-                                .take(2)
-                                .joinToString("")
-                                .uppercase()
-                                .ifBlank { "CP" }
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Brush.linearGradient(
-                                            listOf(
-                                                Color(0xFF0A1E5C),
-                                                Color(0xFF00E5FF)
-                                            )
-                                        )
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = initials,
-                                    fontFamily = MulishFontFamily,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 24.sp,
-                                    color = Color.White
-                                )
+                Column(Modifier.fillMaxWidth().background(Color(0xFF190A28))) {
+                    Box(Modifier.fillMaxWidth().height(230.dp)
+                        .background(Brush.verticalGradient(listOf(Color(0xFF59158D), Color(0xFF190A28))))) {
+                        val cover = userProfile?.coverPhotoUrl?.takeIf { it.isNotBlank() }
+                            ?: userProfile?.coverPhoto?.takeIf { it.isNotBlank() }
+                        if (cover != null) AsyncImage(model = resolveAvatarUrl(cover), contentDescription = "Photo de couverture",
+                            contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(12.dp),
+                            horizontalArrangement = Arrangement.End) {
+                            IconButton(onClick = { dashboardViewModel.openNotificationDialog() },
+                                modifier = Modifier.background(Color.Black.copy(alpha = .4f), CircleShape)) {
+                                Icon(Icons.Default.Notifications, "Notifications ($unreadNotifCount)", tint = Color.White)
+                            }
+                            IconButton(onClick = onNavigateSecurity,
+                                modifier = Modifier.background(Color.Black.copy(alpha = .4f), CircleShape)) {
+                                Icon(Icons.Default.Settings, "Sécurité", tint = Color.White)
                             }
                         }
                     }
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Row(
+                    Row(Modifier.fillMaxWidth().padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = userProfile?.fullName ?: "",
-                            fontFamily = MulishFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            color = Color.White
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Image(
-                            painter = painterResource(id = R.drawable.badge_verified),
-                            contentDescription = "Compte Certifié",
-                            modifier = Modifier.size(18.dp)
-                        )
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        Box(Modifier.size(82.dp).clip(CircleShape).background(Color(0xFF59158D))
+                            .border(2.dp, Color.White, CircleShape), contentAlignment = Alignment.Center) {
+                            if (!userProfile?.profilePhotoUrl.isNullOrBlank() || !userProfile?.profilePhoto.isNullOrBlank()) {
+                                AsyncImage(model = resolveAvatarUrl(userProfile?.profilePhotoUrl ?: userProfile?.profilePhoto), contentDescription = "Avatar",
+                                    contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            } else {
+                                Text((userProfile?.fullName ?: "CP").split(" ").mapNotNull { it.firstOrNull() }
+                                    .take(2).joinToString("").uppercase(), color = Color.White, fontSize = 24.sp)
+                            }
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                            Text(userProfile?.fullName.orEmpty(), color = Color.White,
+                                fontFamily = MulishFontFamily, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                            Text(userProfile?.profession.orEmpty(), color = Color(0xFFA66BE0), fontSize = 13.sp)
+                            TextButton(onClick = onEditClick, modifier = Modifier.testTag("edit_profile_button")) {
+                                Icon(Icons.Default.Edit, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Modifier le profil", color = Color.White)
+                            }
+                        }
                     }
-
-                    Text(
-                        text = userProfile?.profession ?: "—",
-                        fontFamily = MulishFontFamily,
-                        fontSize = 13.sp,
-                        color = Color(0xFF94A3B8)
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    ToofanButton(
-                        title = "Modifier les informations (PIN)",
-                        onClick = onEditClick,
-                        modifier = Modifier.fillMaxWidth(0.85f),
-                        testTag = "edit_profile_button"
-                    )
                 }
             }
-        }
 
         // Category 1: Identité & Contact
         item {
@@ -4700,6 +4640,13 @@ fun ToofanCardsAndSecurityTab(
                             CircularProgressIndicator(color = ToofanGreen)
                         }
                     }
+                } else if (uiState.cardsError != null) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            Text("Impossible de charger vos cartes. Réessayez pour consulter les données à jour.", color = ToofanBodyText)
+                            TextButton(onClick = { dashboardViewModel.fetchUserCards() }) { Text("Réessayer") }
+                        }
+                    }
                 } else if (uiState.userCards.isEmpty()) {
                     item {
                         Column(
@@ -4709,29 +4656,10 @@ fun ToofanCardsAndSecurityTab(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            // Sample Vertical Brand Card ("tout droit, pas en paysage")
-                            CashPayCardComponent(
-                                card = com.example.data.model.CardInfoDto(
-                                    id = "preview",
-                                    brand = "visa",
-                                    cardType = "virtuelle",
-                                    currency = "USD",
-                                    last4 = "4820",
-                                    status = "active"
-                                ),
-                                onFreeze = { dashboardViewModel.openBuyCardDialog() },
-                                onUnfreeze = { dashboardViewModel.openBuyCardDialog() },
-                                onManage = { dashboardViewModel.openBuyCardDialog() }
-                            )
-
-                            Text(
-                                text = "Aperçu de votre modèle de carte CashPay Visa / Mastercard",
-                                fontFamily = MulishFontFamily,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 12.sp,
-                                color = ToofanBodyText,
-                                textAlign = TextAlign.Center
-                            )
+                            Icon(Icons.Default.CreditCard, contentDescription = null,
+                                tint = ToofanBodyText, modifier = Modifier.size(40.dp))
+                            Text("Aucune carte associée à votre compte", color = ToofanBodyText,
+                                textAlign = TextAlign.Center, fontFamily = MulishFontFamily)
 
                             ToofanButton(
                                 title = "Commander votre première carte",
@@ -4759,8 +4687,8 @@ fun ToofanCardsAndSecurityTab(
                             .fillMaxWidth()
                             .clickable { dashboardViewModel.openCpkReader() },
                         shape = RoundedCornerShape(14.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF0F172A)),
-                        border = BorderStroke(1.dp, Color(0xFF334155))
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF7A22D4)),
+                        border = BorderStroke(1.dp, Color(0xFF4A2B62))
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
@@ -4769,7 +4697,7 @@ fun ToofanCardsAndSecurityTab(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Icon(Icons.Default.Usb, contentDescription = null, tint = Color(0xFF38BDF8), modifier = Modifier.size(22.dp))
+                                    Icon(Icons.Default.Usb, contentDescription = null, tint = Color(0xFFA66BE0), modifier = Modifier.size(22.dp))
                                     Text("Clés Financières CPK (USB)", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
                                 }
                                 Surface(
@@ -4792,7 +4720,7 @@ fun ToofanCardsAndSecurityTab(
                             )
                             Button(
                                 onClick = { dashboardViewModel.openCpkReader() },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                                 border = BorderStroke(1.2.dp, Color.White),
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(8.dp)
@@ -5047,14 +4975,14 @@ fun CashPayCardComponent(
                             color = when {
                                 isPending -> Color.Gray.copy(alpha = 0.85f)
                                 isFrozen -> BrandOrange.copy(alpha = 0.9f)
-                                else -> Color(0xFF00E5FF).copy(alpha = 0.25f)
+                                else -> Color(0xFFA66BE0).copy(alpha = 0.25f)
                             },
                             border = BorderStroke(
                                 1.dp,
                                 when {
                                     isPending -> Color.White.copy(alpha = 0.4f)
                                     isFrozen -> BrandOrange
-                                    else -> Color(0xFF00E5FF).copy(alpha = 0.8f)
+                                    else -> Color(0xFFA66BE0).copy(alpha = 0.8f)
                                 }
                             )
                         ) {
@@ -5247,7 +5175,7 @@ fun BuyCardDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = Color(0xFF0F172A),
+        containerColor = Color(0xFF7A22D4),
         shape = RoundedCornerShape(20.dp),
         title = {
             Text(
@@ -5367,8 +5295,8 @@ fun BuyCardDialog(
 
                         Surface(
                             shape = RoundedCornerShape(12.dp),
-                            color = Color(0xFF1E293B),
-                            border = BorderStroke(1.dp, Color(0xFF334155)),
+                            color = Color(0xFF190A28),
+                            border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -5378,7 +5306,7 @@ fun BuyCardDialog(
                                 RecapRow("Marque :", uiState.purchaseBrand.uppercase(), valueColor = Color.White)
                                 RecapRow("Type :", uiState.purchaseType.replaceFirstChar { it.uppercase() }, valueColor = Color.White)
                                 RecapRow("Devise :", uiState.purchaseCurrency, valueColor = Color.White)
-                                HorizontalDivider(color = Color(0xFF334155), thickness = 1.dp)
+                                HorizontalDivider(color = Color(0xFF4A2B62), thickness = 1.dp)
 
                                 if (uiState.isLoadingFee) {
                                     RecapRow("Frais d'achat :", "Calcul en cours...", valueColor = Color(0xFF94A3B8))
@@ -5479,12 +5407,12 @@ fun BrandSelectBox(
         modifier = modifier
             .border(
                 width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) ToofanGreen else Color(0xFF334155),
+                color = if (isSelected) ToofanGreen else Color(0xFF4A2B62),
                 shape = RoundedCornerShape(14.dp)
             )
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
-        color = if (isSelected) Color(0xFF1E293B) else Color(0xFF0F172A)
+        color = if (isSelected) Color(0xFF190A28) else Color(0xFF190A28)
     ) {
         Column(
             modifier = Modifier.padding(vertical = 14.dp, horizontal = 12.dp),
@@ -5509,7 +5437,7 @@ fun BrandSelectBox(
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = ToofanGreen,
-                    unselectedColor = Color(0xFF64748B)
+                    unselectedColor = Color(0xFF7B42AD)
                 )
             )
         }
@@ -5529,12 +5457,12 @@ fun TypeSelectBox(
             .fillMaxWidth()
             .border(
                 width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) ToofanGreen else Color(0xFF334155),
+                color = if (isSelected) ToofanGreen else Color(0xFF4A2B62),
                 shape = RoundedCornerShape(12.dp)
             )
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
-        color = if (isSelected) Color(0xFF1E293B) else Color(0xFF0F172A)
+        color = if (isSelected) Color(0xFF190A28) else Color(0xFF190A28)
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
@@ -5546,7 +5474,7 @@ fun TypeSelectBox(
                 onClick = onClick,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = ToofanGreen,
-                    unselectedColor = Color(0xFF64748B)
+                    unselectedColor = Color(0xFF7B42AD)
                 )
             )
             Column(modifier = Modifier.weight(1f)) {
@@ -5570,12 +5498,12 @@ fun CurrencySelectPill(
         modifier = modifier
             .border(
                 width = if (isSelected) 2.dp else 1.dp,
-                color = if (isSelected) ToofanGreen else Color(0xFF334155),
+                color = if (isSelected) ToofanGreen else Color(0xFF4A2B62),
                 shape = RoundedCornerShape(12.dp)
             )
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
-        color = if (isSelected) Color(0xFF1E293B) else Color(0xFF0F172A)
+        color = if (isSelected) Color(0xFF190A28) else Color(0xFF190A28)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -5643,7 +5571,7 @@ fun ManageCardDialog(
                 // Mini Visual representation of card brand
                 Surface(
                     shape = RoundedCornerShape(10.dp),
-                    color = if (card.brand?.lowercase() == "visa") Color(0xFF1E3A8A) else Color(0xFF311045),
+                    color = if (card.brand?.lowercase() == "visa") Color(0xFF190A28) else Color(0xFF311045),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -6089,7 +6017,7 @@ private fun RecentCorrespondentItem(
             fontFamily = MulishFontFamily,
             fontWeight = FontWeight.SemiBold,
             fontSize = 11.sp,
-            color = Color(0xFF0F172A),
+            color = Color(0xFF190A28),
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
@@ -6112,7 +6040,7 @@ fun AddContactDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFF0066FF))
+                Icon(Icons.Default.Person, contentDescription = null, tint = Color(0xFF7A22D4))
                 Text(
                     text = "Ajouter un contact",
                     fontFamily = MulishFontFamily,
@@ -6130,7 +6058,7 @@ fun AddContactDialog(
                     text = "Rechercher par Numéro de téléphone ou Wallet ID :",
                     fontSize = 13.sp,
                     fontFamily = MulishFontFamily,
-                    color = Color(0xFF64748B)
+                    color = Color(0xFF7B42AD)
                 )
 
                 ToofanInputField(
@@ -6216,13 +6144,13 @@ fun AddContactDialog(
                                     fontFamily = MulishFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
-                                    color = Color(0xFF0F172A)
+                                    color = Color(0xFF190A28)
                                 )
                                 Text(
                                     text = "Wallet ID : ${profile.walletId}",
                                     fontFamily = MulishFontFamily,
                                     fontSize = 11.sp,
-                                    color = Color(0xFF64748B)
+                                    color = Color(0xFF7B42AD)
                                 )
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
@@ -6279,7 +6207,7 @@ fun AddContactDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Annuler", fontFamily = MulishFontFamily, color = Color(0xFF64748B))
+                Text("Annuler", fontFamily = MulishFontFamily, color = Color(0xFF7B42AD))
             }
         }
     )
@@ -6318,7 +6246,7 @@ fun ContactsPageDialog(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = Color(0xFF070F22)
+        color = Color(0xFF190A28)
     ) {
         Column(
             modifier = Modifier
@@ -6326,16 +6254,16 @@ fun ContactsPageDialog(
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xFF070F22),
-                            Color(0xFF0A1938),
-                            Color(0xFF030814)
+                            Color(0xFF190A28),
+                            Color(0xFF190A28),
+                            Color(0xFF190A28)
                         )
                     )
                 )
         ) {
             // Header Top Bar
             Surface(
-                color = Color(0xFF0F172A),
+                color = Color(0xFF190A28),
                 shadowElevation = 4.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -6408,7 +6336,7 @@ fun ContactsPageDialog(
                 OutlinedTextField(
                     value = uiState.searchContactQuery,
                     onValueChange = { dashboardViewModel.setContactSearchQuery(it) },
-                    placeholder = { Text("Nom, numéro ou ID Wallet...", color = Color(0xFF64748B), fontFamily = MulishFontFamily, fontSize = 13.sp) },
+                    placeholder = { Text("Nom, numéro ou ID Wallet...", color = Color(0xFF7B42AD), fontFamily = MulishFontFamily, fontSize = 13.sp) },
                     leadingIcon = {
                         Icon(Icons.Default.Search, contentDescription = null, tint = SuccessGreen, modifier = Modifier.size(20.dp))
                     },
@@ -6416,11 +6344,11 @@ fun ContactsPageDialog(
                     singleLine = true,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = SuccessGreen,
-                        unfocusedBorderColor = Color(0xFF334155),
+                        unfocusedBorderColor = Color(0xFF4A2B62),
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
-                        focusedContainerColor = Color(0xFF1E293B),
-                        unfocusedContainerColor = Color(0xFF1E293B)
+                        focusedContainerColor = Color(0xFF190A28),
+                        unfocusedContainerColor = Color(0xFF190A28)
                     ),
                     shape = RoundedCornerShape(14.dp)
                 )
@@ -6434,8 +6362,8 @@ fun ContactsPageDialog(
                 if (!hasContactPermission) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = Color(0xFF0F172A),
-                        border = BorderStroke(1.dp, Color(0xFF334155)),
+                        color = Color(0xFF190A28),
+                        border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
@@ -6476,7 +6404,7 @@ fun ContactsPageDialog(
                                     permissionLauncher.launch(android.Manifest.permission.READ_CONTACTS)
                                 },
                                 modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                                 border = BorderStroke(1.2.dp, Color.White),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -6554,7 +6482,7 @@ fun ContactsPageDialog(
                                         text = "Identifiés",
                                         fontFamily = MulishFontFamily,
                                         fontSize = 11.sp,
-                                        color = Color(0xFF38BDF8),
+                                        color = Color(0xFFA66BE0),
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 }
@@ -6605,7 +6533,7 @@ fun ContactsPageDialog(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(48.dp))
+                                        Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(48.dp))
                                         Spacer(modifier = Modifier.height(12.dp))
                                         Text(
                                             text = "Aucun contact correspondant",
@@ -6640,7 +6568,7 @@ private fun ContactItemCard(
 ) {
     Surface(
         shape = RoundedCornerShape(0.dp),
-        color = Color(0xFF0B1228),
+        color = Color(0xFF190A28),
         shadowElevation = 0.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -6662,7 +6590,7 @@ private fun ContactItemCard(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF1E293B))
+                        .background(Color(0xFF190A28))
                         .border(1.5.dp, SuccessGreen, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
@@ -6733,7 +6661,7 @@ private fun OtherContactItemCard(
     val context = LocalContext.current
     Surface(
         shape = RoundedCornerShape(0.dp),
-        color = Color(0xFF0B1228),
+        color = Color(0xFF190A28),
         shadowElevation = 1.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -6751,7 +6679,7 @@ private fun OtherContactItemCard(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFF1E293B),
+                    color = Color(0xFF190A28),
                     modifier = Modifier.size(48.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
@@ -6784,7 +6712,7 @@ private fun OtherContactItemCard(
             }
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = Color(0xFF3B82F6).copy(alpha = 0.2f),
+                color = Color(0xFF7A22D4).copy(alpha = 0.2f),
                 modifier = Modifier.clickable {
                     val invite = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                         type = "text/plain"
@@ -6795,7 +6723,7 @@ private fun OtherContactItemCard(
             ) {
                 Text(
                     text = "Inviter",
-                    color = Color(0xFF3B82F6),
+                    color = Color(0xFF7A22D4),
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
@@ -6835,17 +6763,17 @@ fun ServicesDialog(
                 Text(
                     text = "Choisissez un service ou un abonnement à régler :",
                     fontSize = 13.sp,
-                    color = Color(0xFF64748B)
+                    color = Color(0xFF7B42AD)
                 )
 
                 val services = listOf(
-                    Triple("Analytique & Marché BTC", "Graphiques temps réel, BTC & Synthèse financière", Color(0xFF00E5FF)),
+                    Triple("Analytique & Marché BTC", "Graphiques temps réel, BTC & Synthèse financière", Color(0xFFA66BE0)),
                     Triple("Réclamations internationales", "Western Union, MoneyGram, Ria", Color(0xFF00E676)),
                     Triple("Mobile Money", "M-Pesa, Orange Money, Airtel, MTN", Color(0xFFF59E0B)),
-                    Triple("Abonnements TV", "Canal+ RDC, EasyTV, BLUS", Color(0xFF2563EB)),
+                    Triple("Abonnements TV", "Canal+ RDC, EasyTV, BLUS", Color(0xFF7A22D4)),
                     Triple("Factures Publiques", "SNEL (Électricité), REGIDESO (Eau)", SuccessGreen),
-                    Triple("Starlink Manager", "Gestion des équipements Starlink", Color(0xFF1E293B)),
-                    Triple("Clés FINUSECO CPK", "Lecteur .cpk, Clés USB & Cloud Google Drive", Color(0xFF38BDF8)),
+                    Triple("Starlink Manager", "Gestion des équipements Starlink", Color(0xFF190A28)),
+                    Triple("Clés FINUSECO CPK", "Lecteur .cpk, Clés USB & Cloud Google Drive", Color(0xFFA66BE0)),
                     Triple("Services Digitaux", "Netflix, Spotify, Apple Music, PlayStation", Color(0xFF8B5CF6))
                 )
 
@@ -6856,7 +6784,7 @@ fun ServicesDialog(
                             .clickable { onServiceSelected(name) },
                         shape = RoundedCornerShape(12.dp),
                         color = Color.White,
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0))
+                        border = BorderStroke(1.dp, Color(0xFFE6DCF0))
                     ) {
                         Row(
                             modifier = Modifier.padding(12.dp),
@@ -6878,8 +6806,8 @@ fun ServicesDialog(
                                 }
                             }
                             Column {
-                                Text(name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF0F172A))
-                                Text(desc, fontSize = 11.sp, color = Color(0xFF64748B))
+                                Text(name, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFF190A28))
+                                Text(desc, fontSize = 11.sp, color = Color(0xFF7B42AD))
                             }
                         }
                     }
@@ -6888,7 +6816,7 @@ fun ServicesDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF64748B))
+                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF7B42AD))
             }
         }
     )
@@ -6987,14 +6915,14 @@ fun ActionPlusModalDialog(
                         title = "Retrait Express",
                         subtitle = "Vers M-Pesa, Orange, Afrimoney, Airtel, MTN",
                         icon = Icons.Default.PhoneAndroid,
-                        iconBg = Color(0xFFFF6600),
+                        iconBg = Color(0xFF7A22D4),
                         onClick = onWithdrawExpress
                     )
                     ActionPlusTile(
                         title = "Taux de change & Conversion",
                         subtitle = "Convertir USD, CDF, EUR, BTC instantanément",
                         icon = Icons.Default.CurrencyExchange,
-                        iconBg = Color(0xFF00E5FF),
+                        iconBg = Color(0xFFA66BE0),
                         onClick = onExchange
                     )
                     ActionPlusTile(
@@ -7011,7 +6939,7 @@ fun ActionPlusModalDialog(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = Color(0xFF38BDF8),
+                        color = Color(0xFFA66BE0),
                         modifier = Modifier.padding(top = 4.dp)
                     )
                     // Agent Actions
@@ -7026,7 +6954,7 @@ fun ActionPlusModalDialog(
                         title = "Retrait Mobile Money Direct",
                         subtitle = "Débiter la carte SIM du client (M-Pesa, Orange, etc.)",
                         icon = Icons.Default.PhoneAndroid,
-                        iconBg = Color(0xFFFF6600),
+                        iconBg = Color(0xFF7A22D4),
                         onClick = onAgentExternalMoMo
                     )
                     ActionPlusTile(
@@ -7047,21 +6975,21 @@ fun ActionPlusModalDialog(
                         title = "Historique Agent",
                         subtitle = "Voir mes opérations et commissions",
                         icon = Icons.Default.Receipt,
-                        iconBg = Color(0xFF0066FF),
+                        iconBg = Color(0xFF7A22D4),
                         onClick = onAgentHistory
                     )
                     ActionPlusTile(
                         title = "Boutiques & Shopping Agent",
                         subtitle = "Gérer mes boutiques et publier des produits",
                         icon = Icons.Default.Store,
-                        iconBg = Color(0xFFFF6600),
+                        iconBg = Color(0xFF7A22D4),
                         onClick = onAgentShopping
                     )
                     ActionPlusTile(
                         title = "Lecteur de Clés CPK",
                         subtitle = "FINUSECO • Clés USB .cpk & Google Drive",
                         icon = Icons.Default.Usb,
-                        iconBg = Color(0xFF38BDF8),
+                        iconBg = Color(0xFFA66BE0),
                         onClick = onCpkReader
                     )
                 } else {
@@ -7077,7 +7005,7 @@ fun ActionPlusModalDialog(
                         title = "Taux de change & Conversion",
                         subtitle = "Convertir USD, CDF, EUR, BTC instantanément",
                         icon = Icons.Default.CurrencyExchange,
-                        iconBg = Color(0xFF00E5FF),
+                        iconBg = Color(0xFFA66BE0),
                         onClick = onExchange
                     )
                     ActionPlusTile(
@@ -7091,7 +7019,7 @@ fun ActionPlusModalDialog(
                         title = "Retrait Express",
                         subtitle = "Vers M-Pesa, Orange, Afrimoney, Airtel, MTN",
                         icon = Icons.Default.PhoneAndroid,
-                        iconBg = Color(0xFFFF6600),
+                        iconBg = Color(0xFF7A22D4),
                         onClick = onWithdrawExpress
                     )
                     ActionPlusTile(
@@ -7126,14 +7054,14 @@ fun ActionPlusModalDialog(
                         title = "Lecteur de Clés CPK",
                         subtitle = "FINUSECO • Clés USB .cpk & Google Drive",
                         icon = Icons.Default.Usb,
-                        iconBg = Color(0xFF38BDF8),
+                        iconBg = Color(0xFFA66BE0),
                         onClick = onCpkReader
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
             }
         },
-        containerColor = Color(0xFF000E38),
+        containerColor = Color(0xFF7A22D4),
         shape = RoundedCornerShape(24.dp),
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.padding(bottom = 8.dp)) {
@@ -7195,14 +7123,14 @@ fun CashPaySettingsModal(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = Color(0xFF64748B)
+                        color = Color(0xFF7B42AD)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = Color(0xFFF8FAFC),
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -7235,19 +7163,19 @@ fun CashPaySettingsModal(
                                     Text(
                                         text = "Wallet ID: ${userProfile?.walletId ?: ""}",
                                         fontSize = 11.sp,
-                                        color = Color(0xFF64748B)
+                                        color = Color(0xFF7B42AD)
                                     )
                                 }
                                 // Removed redundant AGENT/CLIENT label per user feedback
                             }
 
-                            HorizontalDivider(color = Color(0xFFE2E8F0))
+                            HorizontalDivider(color = Color(0xFFE6DCF0))
 
                             // Programme de Parrainage
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = Color.White,
-                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
@@ -7277,21 +7205,21 @@ fun CashPaySettingsModal(
                                             Text(
                                                 text = "Suivre mes gains et réclamer mes récompenses",
                                                 fontSize = 10.sp,
-                                                color = Color(0xFF64748B)
+                                                color = Color(0xFF7B42AD)
                                             )
                                         }
                                     }
-                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(18.dp))
                                 }
                             }
 
-                            HorizontalDivider(color = Color(0xFFE2E8F0))
+                            HorizontalDivider(color = Color(0xFFE6DCF0))
 
                             // Devenir Agent Card
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = Color.White,
-                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
@@ -7318,11 +7246,11 @@ fun CashPaySettingsModal(
                                             Text(
                                                 text = "Souscription aux formules Agent (Promo / Normal)",
                                                 fontSize = 10.sp,
-                                                color = Color(0xFF64748B)
+                                                color = Color(0xFF7B42AD)
                                             )
                                         }
                                     }
-                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(18.dp))
                                 }
                             }
                         }
@@ -7336,14 +7264,14 @@ fun CashPaySettingsModal(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = Color(0xFF64748B)
+                        color = Color(0xFF7B42AD)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = Color(0xFFF8FAFC),
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -7351,7 +7279,7 @@ fun CashPaySettingsModal(
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
                                 color = Color.White,
-                                border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                                border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
@@ -7378,11 +7306,11 @@ fun CashPaySettingsModal(
                                             Text(
                                                 text = "Réinitialisation par SMS ou WhatsApp OTP",
                                                 fontSize = 10.sp,
-                                                color = Color(0xFF64748B)
+                                                color = Color(0xFF7B42AD)
                                             )
                                         }
                                     }
-                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(18.dp))
+                                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(18.dp))
                                 }
                             }
 
@@ -7410,7 +7338,7 @@ fun CashPaySettingsModal(
                                         Text(
                                             text = "Empreinte / Reconnaissance faciale",
                                             fontSize = 10.sp,
-                                            color = Color(0xFF64748B)
+                                            color = Color(0xFF7B42AD)
                                         )
                                     }
                                 }
@@ -7431,7 +7359,7 @@ fun CashPaySettingsModal(
                         fontFamily = MulishFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
-                        color = Color(0xFF64748B)
+                        color = Color(0xFF7B42AD)
                     )
                     Spacer(modifier = Modifier.height(4.dp))
 
@@ -7454,7 +7382,7 @@ fun CashPaySettingsModal(
                                     .clip(RoundedCornerShape(8.dp))
                                     .clickable { selectedLang = lang },
                                 color = if (selectedLang == lang) ToofanGreen.copy(alpha = 0.15f) else Color(0xFFF8FAFC),
-                                border = BorderStroke(1.dp, if (selectedLang == lang) ToofanGreen else Color(0xFFE2E8F0))
+                                border = BorderStroke(1.dp, if (selectedLang == lang) ToofanGreen else Color(0xFFE6DCF0))
                             ) {
                                 Text(
                                     text = lang,
@@ -7473,7 +7401,7 @@ fun CashPaySettingsModal(
                 item {
                     Button(
                         onClick = onLogout,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                         border = BorderStroke(1.2.dp, Color.White),
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -7493,7 +7421,7 @@ fun CashPaySettingsModal(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF64748B))
+                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF7B42AD))
             }
         }
     )
@@ -7522,7 +7450,7 @@ fun MiniPublicProfileDialog(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
             }
         },
@@ -7565,7 +7493,7 @@ fun MiniPublicProfileDialog(
                     fontFamily = MulishFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 17.sp,
-                    color = Color(0xFF0F172A)
+                    color = Color(0xFF190A28)
                 )
 
                 if (!profile?.profession.isNullOrBlank()) {
@@ -7573,7 +7501,7 @@ fun MiniPublicProfileDialog(
                         text = profile.profession,
                         fontFamily = MulishFontFamily,
                         fontSize = 12.sp,
-                        color = Color(0xFF64748B)
+                        color = Color(0xFF7B42AD)
                     )
                 }
 
@@ -7582,7 +7510,7 @@ fun MiniPublicProfileDialog(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = Color(0xFFF8FAFC),
-                    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                    border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
@@ -7591,7 +7519,7 @@ fun MiniPublicProfileDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column {
-                            Text("ID Wallet :", fontSize = 10.sp, color = Color(0xFF64748B))
+                            Text("ID Wallet :", fontSize = 10.sp, color = Color(0xFF7B42AD))
                             Text(walletId, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = ToofanGreen)
                         }
                         IconButton(
@@ -7611,7 +7539,7 @@ fun MiniPublicProfileDialog(
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = Color(0xFFF8FAFC),
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+                        border = BorderStroke(1.dp, Color(0xFFE6DCF0)),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
@@ -7620,7 +7548,7 @@ fun MiniPublicProfileDialog(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text("Adresse Bitcoin :", fontSize = 10.sp, color = Color(0xFF64748B))
+                                Text("Adresse Bitcoin :", fontSize = 10.sp, color = Color(0xFF7B42AD))
                                 Text(btcAddr, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, color = Color(0xFFF59E0B), maxLines = 1)
                             }
                             IconButton(
@@ -7642,11 +7570,11 @@ fun MiniPublicProfileDialog(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(Icons.Default.LocationOn, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(14.dp))
+                        Icon(Icons.Default.LocationOn, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(14.dp))
                         Text(
                             text = listOfNotNull(profile.city, profile.country).joinToString(", "),
                             fontSize = 11.sp,
-                            color = Color(0xFF64748B)
+                            color = Color(0xFF7B42AD)
                         )
                     }
                 }
@@ -7656,7 +7584,7 @@ fun MiniPublicProfileDialog(
                 // Action: Envoyer de l'argent
                 Button(
                     onClick = onSendMoney,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF000E38)),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7A22D4)),
                     border = BorderStroke(1.2.dp, Color.White),
                     shape = RoundedCornerShape(10.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -7669,7 +7597,7 @@ fun MiniPublicProfileDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF64748B))
+                Text("Fermer", fontFamily = MulishFontFamily, color = Color(0xFF7B42AD))
             }
         }
     )
@@ -7689,7 +7617,7 @@ private fun ActionPlusTile(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick),
-        color = Color(0xFF000E38),
+        color = Color(0xFF190A28),
         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
     ) {
         Row(

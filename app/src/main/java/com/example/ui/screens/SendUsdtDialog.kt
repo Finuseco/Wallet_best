@@ -37,8 +37,8 @@ import com.example.ui.theme.MulishFontFamily
 import java.util.Locale
 
 private val UsdtTeal = Color(0xFF26A17B)
-private val UsdtDarkBg = Color(0xFF0F172A)
-private val UsdtSurface = Color(0xFF1E293B)
+private val UsdtDarkBg = Color(0xFF190A28)
+private val UsdtSurface = Color(0xFF190A28)
 
 @Composable
 fun SendUsdtDialog(
@@ -232,7 +232,7 @@ fun SendUsdtDialog(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     color = UsdtSurface,
-                    border = BorderStroke(1.dp, Color(0xFF334155))
+                    border = BorderStroke(1.dp, Color(0xFF4A2B62))
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Row(
@@ -263,7 +263,7 @@ fun SendUsdtDialog(
                             Text(
                                 text = "Solde blockchain :",
                                 fontSize = 10.sp,
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF7B42AD),
                                 fontFamily = MulishFontFamily
                             )
                             Text(
@@ -297,7 +297,7 @@ fun SendUsdtDialog(
                         onValueChange = { addressInput = it },
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = {
-                            Text("T... (Adresse TRC20)", fontSize = 11.sp, color = Color(0xFF64748B))
+                            Text("T... (Adresse TRC20)", fontSize = 11.sp, color = Color(0xFF7B42AD))
                         },
                         trailingIcon = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -333,7 +333,7 @@ fun SendUsdtDialog(
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = UsdtTeal,
-                            unfocusedBorderColor = Color(0xFF334155),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedContainerColor = UsdtSurface,
@@ -374,13 +374,13 @@ fun SendUsdtDialog(
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("0.00", fontSize = 12.sp, color = Color(0xFF64748B)) },
+                        placeholder = { Text("0.00", fontSize = 12.sp, color = Color(0xFF7B42AD)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         shape = RoundedCornerShape(10.dp),
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = UsdtTeal,
-                            unfocusedBorderColor = Color(0xFF334155),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedContainerColor = UsdtSurface,
@@ -399,7 +399,7 @@ fun SendUsdtDialog(
                             Surface(
                                 shape = RoundedCornerShape(6.dp),
                                 color = UsdtSurface,
-                                border = BorderStroke(1.dp, Color(0xFF334155)),
+                                border = BorderStroke(1.dp, Color(0xFF4A2B62)),
                                 modifier = Modifier
                                     .weight(1f)
                                     .clickable {
@@ -437,7 +437,7 @@ fun SendUsdtDialog(
                         value = pinInput,
                         onValueChange = { if (it.length <= 6) pinInput = it },
                         modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("••••", fontSize = 12.sp, color = Color(0xFF64748B)) },
+                        placeholder = { Text("••••", fontSize = 12.sp, color = Color(0xFF7B42AD)) },
                         visualTransformation = if (isPinVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         trailingIcon = {
@@ -454,7 +454,7 @@ fun SendUsdtDialog(
                         singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = UsdtTeal,
-                            unfocusedBorderColor = Color(0xFF334155),
+                            unfocusedBorderColor = Color(0xFF4A2B62),
                             focusedTextColor = Color.White,
                             unfocusedTextColor = Color.White,
                             focusedContainerColor = UsdtSurface,

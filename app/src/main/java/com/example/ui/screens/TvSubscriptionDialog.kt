@@ -35,9 +35,9 @@ import com.example.ui.viewmodel.DashboardUiState
 import com.example.ui.viewmodel.DashboardViewModel
 
 private val BrandGreen = Color(0xFF00C48C)
-private val DarkCardBg = Color(0xFF1E293B)
-private val DarkBorderColor = Color(0xFF334155)
-private val AccentBlue = Color(0xFF2563EB)
+private val DarkCardBg = Color(0xFF190A28)
+private val DarkBorderColor = Color(0xFF4A2B62)
+private val AccentBlue = Color(0xFF7A22D4)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,7 +65,7 @@ fun TvSubscriptionDialog(
                 .fillMaxWidth(0.96f)
                 .fillMaxHeight(0.92f)
                 .clip(RoundedCornerShape(24.dp)),
-            color = Color(0xFF0F172A),
+            color = Color(0xFF190A28),
             shadowElevation = 24.dp,
             border = BorderStroke(1.dp, DarkBorderColor)
         ) {
@@ -93,7 +93,7 @@ fun TvSubscriptionDialog(
                             Icon(
                                 imageVector = Icons.Default.Tv,
                                 contentDescription = null,
-                                tint = Color(0xFF60A5FA),
+                                tint = Color(0xFFA66BE0),
                                 modifier = Modifier.size(24.dp)
                             )
                         }
@@ -133,7 +133,7 @@ fun TvSubscriptionDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF1E293B))
+                        .background(Color(0xFF190A28))
                         .padding(4.dp)
                 ) {
                     Box(
@@ -186,7 +186,7 @@ fun TvSubscriptionDialog(
                                 text = "1. Choisissez votre fournisseur TV :",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFE2E8F0)
+                                color = Color(0xFFE6DCF0)
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Row(
@@ -236,7 +236,7 @@ fun TvSubscriptionDialog(
                                     text = "2. Sélectionnez un forfait (${currentProviderInfo.name}) :",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFFE2E8F0)
+                                    color = Color(0xFFE6DCF0)
                                 )
                                 if (tv.isLoadingPackages) {
                                     CircularProgressIndicator(
@@ -318,7 +318,7 @@ fun TvSubscriptionDialog(
                                                     text = "${"%,d".format(pkg.effectivePrice.toLong()).replace(',', ' ')} ${pkg.effectiveCurrency}",
                                                     fontWeight = FontWeight.Bold,
                                                     fontSize = 14.sp,
-                                                    color = Color(0xFF60A5FA)
+                                                    color = Color(0xFFA66BE0)
                                                 )
                                             }
                                         }
@@ -333,7 +333,7 @@ fun TvSubscriptionDialog(
                                 text = "3. ${currentProviderInfo.smartcardLabel} :",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFE2E8F0)
+                                color = Color(0xFFE6DCF0)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             OutlinedTextField(
@@ -341,7 +341,7 @@ fun TvSubscriptionDialog(
                                 onValueChange = { viewModel.setTvSmartcardNumber(it) },
                                 modifier = Modifier.fillMaxWidth(),
                                 placeholder = {
-                                    Text(currentProviderInfo.smartcardPlaceholder, color = Color(0xFF64748B), fontSize = 12.sp)
+                                    Text(currentProviderInfo.smartcardPlaceholder, color = Color(0xFF7B42AD), fontSize = 12.sp)
                                 },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -363,7 +363,7 @@ fun TvSubscriptionDialog(
                                 text = "4. Portefeuille de débit :",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFE2E8F0)
+                                color = Color(0xFFE6DCF0)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Row(
@@ -404,7 +404,7 @@ fun TvSubscriptionDialog(
                         item {
                             Surface(
                                 modifier = Modifier.fillMaxWidth(),
-                                color = Color(0xFF1E293B),
+                                color = Color(0xFF190A28),
                                 border = BorderStroke(1.dp, DarkBorderColor),
                                 shape = RoundedCornerShape(12.dp)
                             ) {
@@ -492,14 +492,14 @@ fun TvSubscriptionDialog(
                                 text = "5. Code PIN CashPay (Validation) :",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = Color(0xFFE2E8F0)
+                                color = Color(0xFFE6DCF0)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             OutlinedTextField(
                                 value = tv.pin,
                                 onValueChange = { viewModel.setTvPin(it) },
                                 modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("Code PIN secret à 4 chiffres", color = Color(0xFF64748B), fontSize = 12.sp) },
+                                placeholder = { Text("Code PIN secret à 4 chiffres", color = Color(0xFF7B42AD), fontSize = 12.sp) },
                                 singleLine = true,
                                 visualTransformation = PasswordVisualTransformation(),
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
@@ -613,7 +613,7 @@ fun TvSubscriptionDialog(
                             Text(
                                 text = "Paiement direct sécurisé. Le montant de votre bouquet sera débité après validation.",
                                 fontSize = 11.sp,
-                                color = Color(0xFF64748B),
+                                color = Color(0xFF7B42AD),
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.fillMaxWidth()
                             )
@@ -629,11 +629,11 @@ fun TvSubscriptionDialog(
                             contentAlignment = Alignment.Center
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Icon(Icons.Outlined.History, contentDescription = null, tint = Color(0xFF64748B), modifier = Modifier.size(48.dp))
+                                Icon(Icons.Outlined.History, contentDescription = null, tint = Color(0xFF7B42AD), modifier = Modifier.size(48.dp))
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text("Aucun abonnement TV récent", color = Color(0xFF94A3B8), fontSize = 14.sp)
                                 Spacer(modifier = Modifier.height(4.dp))
-                                Text("Vos réabonnements TV apparaîtront ici avec leur statut.", color = Color(0xFF64748B), fontSize = 12.sp)
+                                Text("Vos réabonnements TV apparaîtront ici avec leur statut.", color = Color(0xFF7B42AD), fontSize = 12.sp)
                             }
                         }
                     } else {
@@ -699,14 +699,14 @@ fun TvSubscriptionDialog(
                                             Text(
                                                 text = "Débit : ${"%.2f".format(debAmt)} $debCur",
                                                 fontSize = 12.sp,
-                                                color = Color(0xFFE2E8F0),
+                                                color = Color(0xFFE6DCF0),
                                                 fontWeight = FontWeight.SemiBold
                                             )
                                             if (!sub.reference.isNullOrBlank()) {
                                                 Text(
                                                     text = "Réf: ${sub.reference}",
                                                     fontSize = 11.sp,
-                                                    color = Color(0xFF64748B)
+                                                    color = Color(0xFF7B42AD)
                                                 )
                                             }
                                         }

@@ -32,8 +32,8 @@ import com.example.data.model.UsdtDepositItem
 import com.example.ui.theme.MulishFontFamily
 
 private val UsdtTeal = Color(0xFF26A17B)
-private val UsdtDarkBg = Color(0xFF0F172A)
-private val UsdtSurface = Color(0xFF1E293B)
+private val UsdtDarkBg = Color(0xFF190A28)
+private val UsdtSurface = Color(0xFF190A28)
 
 @Composable
 fun UsdtDepositsDialog(
@@ -189,7 +189,7 @@ fun UsdtDepositsDialog(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 color = UsdtSurface,
-                                border = BorderStroke(1.dp, Color(0xFF334155))
+                                border = BorderStroke(1.dp, Color(0xFF4A2B62))
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Row(
@@ -237,7 +237,7 @@ fun UsdtDepositsDialog(
                                             Text(
                                                 text = dt.take(19).replace("T", " "),
                                                 fontSize = 10.sp,
-                                                color = Color(0xFF64748B),
+                                                color = Color(0xFF7B42AD),
                                                 fontFamily = MulishFontFamily
                                             )
                                         }
@@ -254,7 +254,7 @@ fun UsdtDepositsDialog(
                                             Text(
                                                 text = "TX: ${hash.take(10)}...${hash.takeLast(8)}",
                                                 fontSize = 10.sp,
-                                                color = Color(0xFF38BDF8),
+                                                color = Color(0xFFA66BE0),
                                                 fontFamily = MulishFontFamily
                                             )
                                             IconButton(
@@ -267,7 +267,7 @@ fun UsdtDepositsDialog(
                                                 Icon(
                                                     imageVector = Icons.Default.ContentCopy,
                                                     contentDescription = "Copier le hash",
-                                                    tint = Color(0xFF38BDF8),
+                                                    tint = Color(0xFFA66BE0),
                                                     modifier = Modifier.size(14.dp)
                                                 )
                                             }

@@ -77,7 +77,7 @@ fun LoansScreen(
                             .height(34.dp)
                             .clip(androidx.compose.foundation.shape.RoundedCornerShape(8.dp))
                             .clickable { viewModel.setLoanSelectedTab(index) },
-                        color = if (isSelected) Color(0xFF059669) else Color.Transparent
+                        color = if (isSelected) com.example.ui.theme.BrandPurple else Color.Transparent
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(
@@ -85,7 +85,7 @@ fun LoansScreen(
                                 fontFamily = MulishFontFamily,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.sp,
-                                color = if (isSelected) Color.White else Color(0xFF0F172A)
+                                color = if (isSelected) Color.White else Color(0xFF190A28)
                             )
                         }
                     }
