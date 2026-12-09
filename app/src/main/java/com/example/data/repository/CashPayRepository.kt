@@ -2671,7 +2671,8 @@ class CashPayRepository(
         return kotlinx.coroutines.withContext(Dispatchers.IO) {
             try {
                 ensureSessionToken()
-                val cCode = countryCode?.uppercase()?.trim() ?: "CD"
+                val cCode = countryCode?.uppercase()?.trim()?.takeIf { it.isNotBlank() }
+                    ?: return@withContext Result.failure(Exception("Pays inconnu : taux de change non configuré."))
 
                 // 1. Détection temps réel directement depuis la base de données via Next.js Server Action
                 val liveActionRates = fetchRatesViaServerAction(cCode)
@@ -2778,45 +2779,6 @@ class CashPayRepository(
                     )
                 }
 
-                val isBtc = from == "BTC" || to == "BTC"
-                val isUsdt = from == "USDT" || to == "USDT"
-                if (isBtc || isUsdt) {
-                    val rate: Double = if (isUsdt) {
-                        when {
-                            from == "USDT" && to == "USD" -> 1.0
-                            from == "USD" && to == "USDT" -> 1.0
-                            from == "USDT" && to == "CDF" -> 2850.0
-                            from == "CDF" && to == "USDT" -> 1.0 / 2850.0
-                            from == "USDT" && to == "EUR" -> 0.92
-                            from == "EUR" && to == "USDT" -> 1.08
-                            from == "BTC" && to == "USDT" -> 82500.0
-                            from == "USDT" && to == "BTC" -> 1.0 / 82500.0
-                            else -> 1.0
-                        }
-                    } else {
-                        when {
-                            from == "BTC" && to == "USD" -> 82500.0
-                            from == "USD" && to == "BTC" -> 1.0 / 82500.0
-                            from == "BTC" && to == "CDF" -> 82500.0 * 2850.0
-                            from == "CDF" && to == "BTC" -> 1.0 / (82500.0 * 2850.0)
-                            from == "BTC" && to == "EUR" -> 82500.0 * 0.92
-                            from == "EUR" && to == "BTC" -> 1.0 / (82500.0 * 0.92)
-                            else -> 82500.0
-                        }
-                    }
-                    val toAmt = amount * rate
-                    return@withContext Result.success(
-                        com.example.data.model.RealtimeQuoteDto(
-                            fromAmount = amount,
-                            fromCurrency = from,
-                            toAmount = toAmt,
-                            toCurrency = to,
-                            rate = rate,
-                            quoteId = "crypto-$from-$to"
-                        )
-                    )
-                }
-
                 val requestBody = "[$amount,\"$from\",\"$to\"]".toRequestBody("application/json".toMediaType())
                 val request = Request.Builder()
                     .url("https://app.cashpay-all.com/exchange")
@@ -2845,7 +2807,7 @@ class CashPayRepository(
                     )
                     Result.success(quoteDto)
                 } else {
-                    val err = jsonObject.optString("error", "Taux indisponible pour cette paire dans la base de données.")
+                    val err = jsonObject.optString("error", "Taux non configuré pour cette paire ($from → $to).")
                     Result.failure(Exception(err))
                 }
             } catch (e: Exception) {

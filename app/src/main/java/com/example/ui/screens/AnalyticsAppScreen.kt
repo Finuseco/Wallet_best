@@ -73,6 +73,27 @@ private val NeumorphTextSecondary = Color(0xFF94A3B8)
 private val NeumorphTextTertiary = Color(0xFF7B42AD)
 
 @OptIn(ExperimentalMaterial3Api::class)
+/** Convertit un montant en USD uniquement avec un taux réellement configuré ; null si aucun taux. */
+private fun toUsdOrNull(amount: Double, currency: String, rates: Map<String, Double>): Double? {
+    val c = currency.uppercase()
+    if (c == "USD" || c == "USDT") return amount
+    val direct = rates["${c}_USD"]
+    if (direct != null && direct > 0.0) return amount * direct
+    val inverse = rates["USD_${c}"]
+    if (inverse != null && inverse > 0.0) return amount / inverse
+    return null
+}
+
+private fun usdToOrNull(amountUsd: Double, currency: String, rates: Map<String, Double>): Double? {
+    val c = currency.uppercase()
+    if (c == "USD" || c == "USDT") return amountUsd
+    val direct = rates["USD_${c}"]
+    if (direct != null && direct > 0.0) return amountUsd * direct
+    val inverse = rates["${c}_USD"]
+    if (inverse != null && inverse > 0.0) return amountUsd / inverse
+    return null
+}
+
 @Composable
 fun AnalyticsAppScreen(
     isOpen: Boolean,
@@ -140,44 +161,40 @@ fun AnalyticsAppScreen(
         }
     }
 
-    val totalIncomingUsd = remember(filteredTransactions, btcTelemetry.priceUsd) {
+    val totalIncomingUsd = remember(filteredTransactions, btcTelemetry.priceUsd, uiState.exchange.exchangeRatesMap) {
         filteredTransactions.filter { it.direction.lowercase() == "incoming" }.sumOf { tx ->
             when (tx.currency.uppercase()) {
                 "BTC" -> tx.amount * btcTelemetry.priceUsd
-                "CDF" -> tx.amount / 2850.0
-                "USDT" -> tx.amount
-                else -> tx.amount
+                else -> toUsdOrNull(tx.amount, tx.currency, uiState.exchange.exchangeRatesMap) ?: 0.0
             }
         }
     }
 
-    val totalOutgoingUsd = remember(filteredTransactions, btcTelemetry.priceUsd) {
+    val totalOutgoingUsd = remember(filteredTransactions, btcTelemetry.priceUsd, uiState.exchange.exchangeRatesMap) {
         filteredTransactions.filter { it.direction.lowercase() == "outgoing" }.sumOf { tx ->
             when (tx.currency.uppercase()) {
                 "BTC" -> tx.amount * btcTelemetry.priceUsd
-                "CDF" -> tx.amount / 2850.0
-                "USDT" -> tx.amount
-                else -> tx.amount
+                else -> toUsdOrNull(tx.amount, tx.currency, uiState.exchange.exchangeRatesMap) ?: 0.0
             }
         }
     }
 
-    val totalFeesUsd = remember(filteredTransactions, btcTelemetry.priceUsd) {
+    val totalFeesUsd = remember(filteredTransactions, btcTelemetry.priceUsd, uiState.exchange.exchangeRatesMap) {
         filteredTransactions.sumOf { tx ->
             when (tx.currency.uppercase()) {
                 "BTC" -> tx.fee * btcTelemetry.priceUsd
-                "CDF" -> tx.fee / 2850.0
-                "USDT" -> tx.fee
-                else -> tx.fee
+                else -> toUsdOrNull(tx.fee, tx.currency, uiState.exchange.exchangeRatesMap) ?: 0.0
             }
         }
     }
 
-    val consolidatedTotalUsd = remember(walletResponse, btcTelemetry.priceUsd, uiState.usdtBalance) {
+    val consolidatedTotalUsd = remember(walletResponse, btcTelemetry.priceUsd, uiState.usdtBalance, uiState.exchange.exchangeRatesMap) {
         val fiatMap = walletResponse?.balances?.fiat ?: emptyMap()
         val usd = fiatMap["USD"] ?: 0.0
-        val cdf = (fiatMap["CDF"] ?: 0.0) / 2850.0
-        val eur = (fiatMap["EUR"] ?: 0.0) * 1.08
+        val others = fiatMap.entries.filter { it.key.uppercase() != "USD" && it.key.lowercase() != "national" }
+            .sumOf { toUsdOrNull(it.value, it.key, uiState.exchange.exchangeRatesMap) ?: 0.0 }
+        val cdf = 0.0
+        val eur = others
         val btcVal = (walletResponse?.bitcoin?.balance ?: 0.0) * btcTelemetry.priceUsd
         val usdtVal = uiState.usdtBalance
         usd + cdf + eur + btcVal + usdtVal
@@ -185,7 +202,8 @@ fun AnalyticsAppScreen(
 
     val userBtcBalance = walletResponse?.bitcoin?.balance ?: 0.0
     val userBtcUsdEquivalent = userBtcBalance * btcTelemetry.priceUsd
-    val userBtcCdfEquivalent = userBtcUsdEquivalent * 2850.0
+    val userNatCode = uiState.nationalCurrencyCode
+    val userBtcNatEquivalent: Double? = userNatCode?.let { usdToOrNull(userBtcUsdEquivalent, it, uiState.exchange.exchangeRatesMap) }
 
     val totalBtcSent = remember(transactions) {
         transactions.filter { it.currency.uppercase() == "BTC" && it.direction.lowercase() == "outgoing" }
@@ -871,7 +889,8 @@ fun AnalyticsAppScreen(
                             NeumorphicUserBtcPortfolioCard(
                                 btcBalance = userBtcBalance,
                                 usdEquivalent = userBtcUsdEquivalent,
-                                cdfEquivalent = userBtcCdfEquivalent,
+                                natEquivalent = userBtcNatEquivalent,
+                                natCode = userNatCode,
                                 totalBtcSent = totalBtcSent,
                                 totalBtcReceived = totalBtcReceived,
                                 liveBtcPrice = btcTelemetry.priceUsd
@@ -1350,7 +1369,7 @@ private fun NeumorphicTotalPortfolioCard(
             ) {
                 val fiat = walletResponse?.balances?.fiat ?: emptyMap()
                 PortfolioCurrencyPill(label = "USD", value = String.format(Locale.US, "$ %,.2f", fiat["USD"] ?: 0.0), color = NeumorphGreen, modifier = Modifier.weight(1f))
-                PortfolioCurrencyPill(label = "CDF", value = String.format(Locale.US, "%,.0f FC", fiat["CDF"] ?: 0.0), color = NeumorphCyan, modifier = Modifier.weight(1f))
+                uiState.nationalCurrencyCode?.let { nat -> PortfolioCurrencyPill(label = nat, value = com.example.util.Currencies.format(fiat[nat] ?: 0.0, nat), color = NeumorphCyan, modifier = Modifier.weight(1f)) }
                 PortfolioCurrencyPill(label = "BTC", value = String.format(Locale.US, "%.5f ₿", walletResponse?.bitcoin?.balance ?: 0.0), color = NeumorphBlue, modifier = Modifier.weight(1f))
                 PortfolioCurrencyPill(label = "USDT", value = String.format(Locale.US, "%,.2f ₮", usdtBalance), color = Color(0xFF26A17B), modifier = Modifier.weight(1f))
             }
@@ -1530,7 +1549,7 @@ private fun NeumorphicVirtualWalletBadge(
 
                     Column(horizontalAlignment = Alignment.End) {
                         Text("Devises actives", fontSize = 9.5.sp, color = NeumorphTextTertiary)
-                        Text("USD • CDF • BTC", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = NeumorphCyan)
+                        Text("USD • EUR • BTC", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = NeumorphCyan)
                     }
                 }
             }
@@ -1676,8 +1695,7 @@ private fun NeumorphicFinancialCurveCard(
             val pts = transactions.take(12).reversed().map { tx ->
                 val base = when (tx.currency.uppercase()) {
                     "BTC" -> tx.amount * btcRate
-                    "CDF" -> tx.amount / 2850.0
-                    else -> tx.amount
+                        else -> tx.amount
                 }.toFloat()
                 if (tx.direction.lowercase() == "outgoing") -base else base
             }
@@ -2190,7 +2208,8 @@ private fun NeumorphicBtcMarketChartCard(
 private fun NeumorphicUserBtcPortfolioCard(
     btcBalance: Double,
     usdEquivalent: Double,
-    cdfEquivalent: Double,
+    natEquivalent: Double?,
+    natCode: String?,
     totalBtcSent: Double,
     totalBtcReceived: Double,
     liveBtcPrice: Double
@@ -2227,7 +2246,7 @@ private fun NeumorphicUserBtcPortfolioCard(
             )
 
             Text(
-                text = "≈ ${String.format(Locale.US, "$ %,.2f USD", usdEquivalent)} • ${String.format(Locale.US, "%,.0f FC", cdfEquivalent)}",
+                text = "≈ ${String.format(Locale.US, "$ %,.2f USD", usdEquivalent)} • ${if (natEquivalent != null && natCode != null) com.example.util.Currencies.format(natEquivalent, natCode) + " " + natCode else "taux non configuré"}",
                 fontFamily = MulishFontFamily,
                 fontSize = 11.5.sp,
                 color = NeumorphCyan,
@@ -2442,17 +2461,14 @@ private fun BtcMarketCalculatorDialog(
 
     val btcResult = when (inputCurrency) {
         "USD" -> if (liveBtcPrice > 0) inputVal / liveBtcPrice else 0.0
-        "CDF" -> if (liveBtcPrice > 0) (inputVal / 2850.0) / liveBtcPrice else 0.0
         else -> inputVal
     }
 
     val usdResult = when (inputCurrency) {
         "BTC" -> inputVal * liveBtcPrice
-        "CDF" -> inputVal / 2850.0
         else -> inputVal
     }
 
-    val cdfResult = usdResult * 2850.0
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -2504,7 +2520,7 @@ private fun BtcMarketCalculatorDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf("USD", "BTC", "CDF").forEach { cur ->
+                    listOf("USD", "BTC").forEach { cur ->
                         val active = inputCurrency == cur
                         Surface(
                             modifier = Modifier
@@ -2567,10 +2583,6 @@ private fun BtcMarketCalculatorDialog(
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("En Dollars (USD) :", fontSize = 12.sp, color = NeumorphTextSecondary)
                             Text(String.format(Locale.US, "$ %,.2f", usdResult), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = NeumorphGreen)
-                        }
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("En Francs Congolais :", fontSize = 12.sp, color = NeumorphTextSecondary)
-                            Text(String.format(Locale.US, "%,.0f CDF", cdfResult), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         }
                     }
                 }

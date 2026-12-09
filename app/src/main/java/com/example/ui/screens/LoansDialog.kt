@@ -128,7 +128,7 @@ fun SubTabLoanOffer(
     viewModel: DashboardViewModel
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf("USD","EUR","CDF").forEach { currency ->
+        uiState.userCurrencies.forEach { currency ->
             FilterChip(selected=uiState.loanCurrency==currency,onClick={viewModel.setLoanCurrency(currency)},label={Text(currency)}, colors=FilterChipDefaults.filterChipColors(selectedContainerColor=BrandPurple,selectedLabelColor=Color.White),enabled=!uiState.isRequestingLoan)
         }
     }
@@ -220,7 +220,7 @@ fun SubTabLoanOffer(
                 }
 
                 item {
-                    Text(if (offer.currency == "CDF") "Franc congolais (CDF)" else if (offer.currency == "EUR") "Euro (EUR)" else "Dollar américain (USD)", color = BrandPurple, fontWeight = FontWeight.Bold)
+                    Text(when (offer.currency) { "EUR" -> "Euro (EUR)"; "USD" -> "Dollar américain (USD)"; else -> "Devise nationale (${offer.currency})" }, color = BrandPurple, fontWeight = FontWeight.Bold)
                 }
                 item {
                     // Parameters Display
@@ -249,7 +249,7 @@ fun SubTabLoanOffer(
                         ToofanInputField(
                             value = uiState.loanRequestAmount,
                             onValueChange = { viewModel.setLoanRequestAmount(it) },
-                            placeholder = if (offer.currency == "CDF") "Ex. 50 000 CDF" else "Ex. 50,00 ${offer.currency}"
+                            placeholder = "Ex. ${if (com.example.util.Currencies.decimals(offer.currency) == 0) "50 000" else "50,00"} ${offer.currency}"
                         )
                     }
 

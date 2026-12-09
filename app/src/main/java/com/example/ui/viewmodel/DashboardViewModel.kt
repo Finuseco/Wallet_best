@@ -1,5 +1,6 @@
 package com.example.ui.viewmodel
 
+import com.example.util.Currencies
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -769,11 +770,12 @@ class DashboardViewModel(
     fun openTransferDialog(userId: Long? = null) {
         val effectiveUserId = getEffectiveUserId(userId)
         val fiatBalances = _uiState.value.walletResponse?.balances?.fiat ?: emptyMap()
+        val nationalCur = _uiState.value.nationalCurrencyCode
         val defaultCurrency = when {
-            (fiatBalances["CDF"] ?: 0.0) > 0.0 -> "CDF"
+            nationalCur != null && (fiatBalances[nationalCur] ?: 0.0) > 0.0 -> nationalCur
             (fiatBalances["USD"] ?: 0.0) > 0.0 -> "USD"
             (fiatBalances["EUR"] ?: 0.0) > 0.0 -> "EUR"
-            else -> _uiState.value.transferCurrency
+            else -> nationalCur ?: "USD"
         }
         updateMain { copy(isQuickTransferOpen = true,
                 transferRecipient = "",
@@ -1519,7 +1521,10 @@ main = it.main.copy(
         val defaultOperator = matched.operators.firstOrNull()?.code ?: "MPESA"
         val currentCurrency = _uiState.value.withdrawalCurrency
         // If not DRC and currently CDF, switch to USD as requested by user
-        val newCurrency = if (countryCode != "CD" && currentCurrency == "CDF") "USD" else currentCurrency
+        val userCountry = _uiState.value.walletResponse?.nationalCurrency?.countryCode
+        val sameCountry = userCountry != null && countryCode.equals(userCountry, ignoreCase = true)
+        // Une devise nationale ne sort pas de son pays : hors pays de l'utilisateur -> USD
+        val newCurrency = if (!sameCountry && !Currencies.isInternational(currentCurrency)) "USD" else currentCurrency
 
         updateWithdrawal { copy(
             withdrawalCountryCode = countryCode,
@@ -1948,7 +1953,7 @@ main = it.main.copy(
     }
 
     fun setLoanCurrency(currency: String) {
-        if(currency !in listOf("USD","EUR","CDF") || _uiState.value.isRequestingLoan || currency == _uiState.value.loanCurrency)return
+        if(currency !in _uiState.value.userCurrencies || _uiState.value.isRequestingLoan || currency == _uiState.value.loanCurrency)return
         closeLoanConfirmation()
         updateLoans { copy(loanCurrency=currency,loanOffer=null,loanOfferError=null,loanRequestAmount="",loanRequestError=null) }
         fetchLoanOffer()
@@ -2667,11 +2672,7 @@ main = it.main.copy(
 
     // --- BASCULER COMMISSION ---
     fun openSweepCommissionDialog(currency: String = "USD") {
-        val available = when (currency.uppercase()) {
-            "CDF" -> _uiState.value.agentCommissionCdf
-            "EUR" -> _uiState.value.agentCommissionEur
-            else -> _uiState.value.agentCommissionUsd
-        }
+        val available = _uiState.value.commissionFor(currency)
         updateAgent { copy(isSweepCommissionDialogOpen = true,
                 sweepCurrency = currency.uppercase(),
                 sweepAmount = if (available > 0) String.format(java.util.Locale.US, "%.2f", available) else "",
@@ -2688,11 +2689,7 @@ main = it.main.copy(
 
     fun setSweepCurrency(currency: String) {
         val curr = currency.uppercase()
-        val available = when (curr) {
-            "CDF" -> _uiState.value.agentCommissionCdf
-            "EUR" -> _uiState.value.agentCommissionEur
-            else -> _uiState.value.agentCommissionUsd
-        }
+        val available = _uiState.value.commissionFor(curr)
         updateAgent { copy(sweepCurrency = curr,
                 sweepAmount = if (sweepIsAll && available > 0) String.format(java.util.Locale.US, "%.2f", available) else sweepAmount,
                 sweepCommissionError = null) }
@@ -2703,11 +2700,7 @@ main = it.main.copy(
     }
 
     fun setSweepIsAll(isAll: Boolean) {
-        val available = when (_uiState.value.sweepCurrency.uppercase()) {
-            "CDF" -> _uiState.value.agentCommissionCdf
-            "EUR" -> _uiState.value.agentCommissionEur
-            else -> _uiState.value.agentCommissionUsd
-        }
+        val available = _uiState.value.commissionFor(_uiState.value.sweepCurrency)
         updateAgent { copy(sweepIsAll = isAll,
                 sweepAmount = if (isAll && available > 0) String.format(java.util.Locale.US, "%.2f", available) else sweepAmount,
                 sweepCommissionError = null) }
@@ -2721,11 +2714,7 @@ main = it.main.copy(
         val effectiveUserId = getEffectiveUserId(userId)
         val state = _uiState.value
         val curr = state.sweepCurrency.uppercase()
-        val available = when (curr) {
-            "CDF" -> state.agentCommissionCdf
-            "EUR" -> state.agentCommissionEur
-            else -> state.agentCommissionUsd
-        }
+        val available = state.commissionFor(curr)
 
         val amountToSweep = if (state.sweepIsAll) {
             available
@@ -2794,6 +2783,7 @@ agent = it.agent.copy(
                         agentCommissionUsd = newUsdComm,
                         agentCommissionCdf = newCdfComm,
                         agentCommissionEur = newEurComm,
+                        agentCommissionsMap = it.agent.agentCommissionsMap + (curr to (state.commissionFor(curr) - amountToSweep).coerceAtLeast(0.0)),
                         sweepCommissionSuccess = res.message ?: "Commission de ${String.format(java.util.Locale.US, "%.2f", amountToSweep)} $curr basculée avec succès dans votre solde principal.",
                         sweepCommissionError = null,
                         sweepPin = "",
@@ -3197,6 +3187,7 @@ agent = it.agent.copy(
                             agentCommissionUsd = newUsdComm,
                             agentCommissionCdf = newCdfComm,
                             agentCommissionEur = newEurComm,
+                            agentCommissionsMap = agentCommissionsMap + (currency.uppercase() to (state.commissionFor(currency) + earnedComm)),
                             agentOperationsHistory = listOf(op) + agentOperationsHistory) }
                     fetchWallet(effectiveUserId)
                 }.onFailure { err ->
@@ -3303,6 +3294,7 @@ agent = it.agent.copy(
                         agentCommissionUsd = newUsdComm,
                         agentCommissionCdf = newCdfComm,
                         agentCommissionEur = newEurComm,
+                        agentCommissionsMap = agentCommissionsMap + (currency.uppercase() to (state.commissionFor(currency) + earnedComm)),
                         agentOperationsHistory = listOf(op) + agentOperationsHistory) }
                 fetchWallet(effectiveUserId)
             }.onFailure { err ->
@@ -3314,7 +3306,7 @@ agent = it.agent.copy(
 
     // --- EXCHANGE / CONVERSION METHODS (Temps Réel depuis la Base de Données) ---
     fun fetchExchangeRates(countryCode: String? = null) {
-        val effectiveCode = countryCode ?: userProfile.value?.country ?: "CD"
+        val effectiveCode = countryCode ?: userProfile.value?.country ?: _uiState.value.walletResponse?.nationalCurrency?.countryCode ?: ""
         updateExchange { copy(isExchangeRatesLoading = true) }
         viewModelScope.launch {
             val result = repository.getExchangeRates(effectiveCode)
@@ -3366,7 +3358,7 @@ agent = it.agent.copy(
     }
 
     fun openExchangeDialog(from: String = "USD", to: String? = null) {
-        val natCode = _uiState.value.walletResponse?.nationalCurrency?.code ?: "CDF"
+        val natCode = _uiState.value.nationalCurrencyCode ?: "EUR"
         val targetTo = to ?: if (from == "USD") natCode else "USD"
         updateExchange { copy(isExchangeDialogOpen = true,
                 exchangeFromCurrency = from,
@@ -3398,7 +3390,7 @@ agent = it.agent.copy(
     }
 
     fun setExchangeFromCurrency(currency: String) {
-        val natCode = _uiState.value.walletResponse?.nationalCurrency?.code ?: "CDF"
+        val natCode = _uiState.value.nationalCurrencyCode ?: "EUR"
         updateExchange {
             val to = if (exchangeToCurrency == currency) {
                 if (currency == "USD") natCode else "USD"
@@ -3411,7 +3403,7 @@ agent = it.agent.copy(
     }
 
     fun setExchangeToCurrency(currency: String) {
-        val natCode = _uiState.value.walletResponse?.nationalCurrency?.code ?: "CDF"
+        val natCode = _uiState.value.nationalCurrencyCode ?: "EUR"
         updateExchange {
             val from = if (exchangeFromCurrency == currency) {
                 if (currency == "USD") natCode else "USD"
@@ -3616,13 +3608,13 @@ agent = it.agent.copy(
                     !resp.stats?.currency.isNullOrBlank() && !resp.stats?.currency.equals("USD", ignoreCase = true) && !resp.stats?.currency.equals("EUR", ignoreCase = true) -> resp.stats!!.currency!!.uppercase()
                     !resp.currency.isNullOrBlank() && !resp.currency.equals("USD", ignoreCase = true) && !resp.currency.equals("EUR", ignoreCase = true) -> resp.currency!!.uppercase()
                     walletNatCode != null && !walletNatCode.equals("USD", ignoreCase = true) && !walletNatCode.equals("EUR", ignoreCase = true) -> walletNatCode.uppercase()
-                    refCode.startsWith("CD", ignoreCase = true) || userCountry.contains("congo") || userCountry.contains("rdc") -> "CDF"
+                    refCode.startsWith("CD", ignoreCase = true) -> "CDF"
                     userCountry.contains("ivoire") || userCountry.contains("senegal") || userCountry.contains("benin") || userCountry.contains("togo") || userCountry.contains("mali") || userCountry.contains("burkina") -> "XOF"
                     userCountry.contains("cameroun") || userCountry.contains("gabon") || userCountry.contains("tchad") || userCountry.contains("centrafrique") -> "XAF"
                     userCountry.contains("guinée") || userCountry.contains("guinea") -> "GNF"
                     userCountry.contains("rwanda") -> "RWF"
                     userCountry.contains("kenya") -> "KES"
-                    else -> "CDF"
+                    else -> walletNatCode?.uppercase() ?: "USD"
                 }
 
                 val effectiveNatSymbol = when (effectiveNatCode) {

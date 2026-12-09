@@ -66,8 +66,8 @@ fun ExchangeDialog(
 ) {
     if (!isOpen) return
 
-    val nationalCode = walletResponse?.nationalCurrency?.code?.uppercase() ?: "CDF"
-    val availableCurrencies = remember(nationalCode) { listOf("USD", "EUR", nationalCode, "BTC", "USDT") }
+    val nationalCode = walletResponse?.nationalCurrency?.code?.uppercase()?.takeIf { it.isNotBlank() }
+    val availableCurrencies = remember(nationalCode) { listOfNotNull("USD", "EUR", nationalCode, "BTC", "USDT").distinct() }
     var showInfoDialog by remember { mutableStateOf(false) }
 
     // Source available balance
@@ -78,8 +78,7 @@ fun ExchangeDialog(
         when (code) {
             "USD" -> fiatMap["USD"] ?: 0.0
             "EUR" -> fiatMap["EUR"] ?: 0.0
-            nationalCode -> fiatMap[nationalCode] ?: (fiatMap["CDF"] ?: (fiatMap["national"] ?: 0.0))
-            "CDF" -> fiatMap["CDF"] ?: (fiatMap["national"] ?: 0.0)
+            nationalCode -> fiatMap[nationalCode] ?: (fiatMap["national"] ?: 0.0)
             "BTC" -> cryptoList.find { it.currency.uppercase() == "BTC" }?.balance ?: (walletResponse?.bitcoin?.balance ?: 0.0)
             "USDT" -> if (usdtBalance > 0.0) usdtBalance else (cryptoList.find { it.currency.uppercase() == "USDT" }?.balance ?: 0.0)
             else -> fiatMap[code] ?: 0.0
@@ -87,41 +86,22 @@ fun ExchangeDialog(
     }
 
     // Dynamic exchange rate detection in real-time
-    val liveRate = remember(fromCurrency, toCurrency, exchangeRatesMap, realtimeQuoteRate) {
+    val liveRate: Double? = remember(fromCurrency, toCurrency, exchangeRatesMap, realtimeQuoteRate) {
         val from = fromCurrency.uppercase()
         val to = toCurrency.uppercase()
-        val pairKey = "${from}_${to}"
-        val reversePairKey = "${to}_${from}"
-        if (from == "BTC" && to != "BTC") {
-            exchangeRatesMap["BTC_${to}"] ?: exchangeRatesMap["BTC_USD"] ?: 82500.0
-        } else if (from != "BTC" && to == "BTC") {
-            val btcRate = exchangeRatesMap["BTC_${from}"] ?: exchangeRatesMap["BTC_USD"] ?: 82500.0
-            if (btcRate > 0.0) 1.0 / btcRate else 0.000012
-        } else if (from == "USDT" && to != "USDT") {
-            if (to == "USD") 1.0
-            else exchangeRatesMap["USDT_${to}"] ?: exchangeRatesMap["USD_${to}"] ?: (if (to == "CDF") 2850.0 else 1.0)
-        } else if (from != "USDT" && to == "USDT") {
-            if (from == "USD") 1.0
-            else {
-                val rate = exchangeRatesMap["${from}_USDT"] ?: exchangeRatesMap["${from}_USD"]
-                if (rate != null && rate > 0.0) rate
-                else {
-                    val rev = exchangeRatesMap["USD_${from}"]
-                    if (rev != null && rev > 0.0) 1.0 / rev else (if (from == "CDF") 1.0 / 2850.0 else 1.0)
-                }
-            }
-        } else if (from == to) {
-            1.0
-        } else if (realtimeQuoteRate != null && realtimeQuoteRate > 0.0) {
-            realtimeQuoteRate
-        } else if (exchangeRatesMap.containsKey(pairKey) && (exchangeRatesMap[pairKey] ?: 0.0) > 0.0) {
-            exchangeRatesMap[pairKey]!!
-        } else if (exchangeRatesMap.containsKey(reversePairKey) && (exchangeRatesMap[reversePairKey] ?: 0.0) > 0.0) {
-            1.0 / (exchangeRatesMap[reversePairKey]!!)
-        } else {
-            1.0
+        fun direct(f: String, t: String): Double? {
+            val d = exchangeRatesMap["${f}_${t}"]
+            if (d != null && d > 0.0) return d
+            val r = exchangeRatesMap["${t}_${f}"]
+            if (r != null && r > 0.0) return 1.0 / r
+            return null
         }
+        if (from == to) 1.0
+        else if (realtimeQuoteRate != null && realtimeQuoteRate > 0.0) realtimeQuoteRate
+        else direct(from, to)
+        // Aucun taux de secours : si rien n'est configuré, liveRate = null ("taux non configuré").
     }
+    val rateMissing = liveRate == null
 
     val parsedAmount = amount.toDoubleOrNull() ?: 0.0
     val estimatedToAmount = remember(parsedAmount, liveRate, realtimeQuoteAmount) {
@@ -141,7 +121,7 @@ fun ExchangeDialog(
         val details = listOf(
             StatusDetailItem("Débité", "${formatAmount(debitAmount, fromCurrency)} $fromCurrency"),
             StatusDetailItem("Crédité", "${formatAmount(creditAmount, toCurrency)} $toCurrency", isHighlight = true),
-            StatusDetailItem("Taux", "1 $fromCurrency = ${formatRate(successResponse.rate ?: (liveRate ?: 1.0))} $toCurrency")
+            StatusDetailItem("Taux", "1 $fromCurrency = ${successResponse.rate?.let { formatRate(it) } ?: liveRate?.let { formatRate(it) } ?: "—"} $toCurrency")
         )
 
         CashPaySquareStatusDialog(
@@ -550,7 +530,7 @@ fun ExchangeDialog(
                                 )
                             } else {
                                 Text(
-                                    text = if (liveRate != null) "1 $fromCurrency = ${formatRate(liveRate)} $toCurrency" else "...",
+                                    text = if (liveRate != null) "1 $fromCurrency = ${formatRate(liveRate)} $toCurrency" else "Taux non configuré",
                                     fontSize = 11.5.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = Color(0xFF00E676),
@@ -622,8 +602,15 @@ fun ExchangeDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                if (rateMissing && fromCurrency != toCurrency) {
+                    Text(
+                        "Taux de change non configuré pour $fromCurrency → $toCurrency. L'échange est indisponible pour le moment.",
+                        color = Color(0xFFFFB74D), fontSize = 12.sp,
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)
+                    )
+                }
                 // Concise Submit Button (Clean, no long text!)
-                val isSubmitEnabled = parsedAmount > 0 && pin.length >= 4 && !isLoading && fromCurrency != toCurrency
+                val isSubmitEnabled = parsedAmount > 0 && pin.length >= 4 && !isLoading && fromCurrency != toCurrency && !rateMissing
                 Button(
                     onClick = onSubmit,
                     enabled = isSubmitEnabled,

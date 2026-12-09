@@ -9,7 +9,7 @@ fun formatLoanMoney(amount: Double, currency: String): String {
     if (!amount.isFinite()) return "— $code"
     val format = NumberFormat.getNumberInstance(Locale.FRANCE).apply {
         isGroupingUsed = true
-        minimumFractionDigits = if (code == "CDF") 0 else 2
+        minimumFractionDigits = Currencies.decimals(code)
         maximumFractionDigits = 2
     }
     return "${format.format(amount)} $code"

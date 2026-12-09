@@ -1290,16 +1290,20 @@ fun DashboardScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             val fiatMap = uiState.walletResponse?.balances?.fiat ?: emptyMap()
-                            val natCode = uiState.walletResponse?.nationalCurrency?.code ?: "CDF"
-                            val availableCurrencies = listOf("USD", "CDF", "EUR", "BTC")
+                            val natCode = uiState.nationalCurrencyCode
+                            // Destinataire hors pays (wallet ID d'un autre pays) : devises internationales uniquement
+                            val recipientId = (uiState.prefilledRecipient?.walletId ?: uiState.transferRecipient).trim().uppercase()
+                            val myWalletPrefix = uiState.walletResponse?.nationalCurrency?.countryCode?.uppercase()
+                            val isForeignRecipient = myWalletPrefix != null && recipientId.length >= 2 &&
+                                recipientId.take(2).all { it.isLetter() } && recipientId.take(2) != myWalletPrefix
+                            val availableCurrencies = com.example.util.Currencies.forTransfer(natCode, !isForeignRecipient) + "BTC"
                             availableCurrencies.forEach { curr ->
                                 val selected = uiState.transferCurrency == curr
                                 val balText = when (curr) {
                                     "USD" -> "${String.format(java.util.Locale.US, "%.1f", fiatMap["USD"] ?: 0.0)}$"
-                                    "CDF" -> "${String.format(java.util.Locale.US, "%,.0f", fiatMap["CDF"] ?: (fiatMap[natCode] ?: 0.0))}F"
                                     "EUR" -> "${String.format(java.util.Locale.US, "%.1f", fiatMap["EUR"] ?: 0.0)}€"
                                     "BTC" -> "${String.format(java.util.Locale.US, "%.3f", uiState.walletResponse?.bitcoin?.balance ?: 0.0)}"
-                                    else -> ""
+                                    else -> "${com.example.util.Currencies.format(fiatMap[curr] ?: 0.0, curr)}"
                                 }
                                 Surface(
                                     modifier = Modifier
@@ -1811,8 +1815,8 @@ private fun BalanceCardsCarousel(
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
 
-    val natCode = walletResponse?.nationalCurrency?.code ?: "CDF"
-    val natName = walletResponse?.nationalCurrency?.name ?: (if (natCode.contains("CDF")) "Franc Congolais" else if (natCode.contains("XOF") || natCode.contains("XAF")) "Franc CFA" else "Devise Nationale")
+    val natCode = walletResponse?.nationalCurrency?.code ?: ""
+    val natName = walletResponse?.nationalCurrency?.name ?: (if (natCode.isBlank()) "" else if (natCode.contains("CDF")) "Franc Congolais" else if (natCode.contains("XOF") || natCode.contains("XAF")) "Franc CFA" else "Devise Nationale")
     val natSymbol = walletResponse?.nationalCurrency?.symbol ?: (if (natCode == "CDF") "FC" else if (natCode.contains("XOF") || natCode.contains("XAF")) "CFA" else natCode)
     val natBal = walletResponse?.balances?.fiat?.get(natCode) ?: (walletResponse?.balances?.fiat?.get("national") ?: 0.0)
 
@@ -2577,8 +2581,8 @@ private fun ToofanDashboardTab(
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
 
-    val natCode = walletResponse?.nationalCurrency?.code ?: "CDF"
-    val natName = walletResponse?.nationalCurrency?.name ?: (if (natCode.contains("CDF")) "Franc Congolais" else if (natCode.contains("XOF") || natCode.contains("XAF")) "Franc CFA" else "Devise Nationale")
+    val natCode = walletResponse?.nationalCurrency?.code ?: ""
+    val natName = walletResponse?.nationalCurrency?.name ?: (if (natCode.isBlank()) "" else if (natCode.contains("CDF")) "Franc Congolais" else if (natCode.contains("XOF") || natCode.contains("XAF")) "Franc CFA" else "Devise Nationale")
     val natSymbol = walletResponse?.nationalCurrency?.symbol ?: (if (natCode == "CDF") "FC" else if (natCode.contains("XOF") || natCode.contains("XAF")) "CFA" else natCode)
     val natBal = walletResponse?.balances?.fiat?.get(natCode) ?: (walletResponse?.balances?.fiat?.get("national") ?: 0.0)
 

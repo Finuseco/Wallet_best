@@ -190,7 +190,7 @@ fun AgentServicesDialog(
                         val commMap = if (uiState.agentCommissionsMap.isNotEmpty()) {
                             uiState.agentCommissionsMap
                         } else {
-                            mapOf("USD" to uiState.agentCommissionUsd, "CDF" to uiState.agentCommissionCdf)
+                            uiState.userCurrencies.associateWith { uiState.commissionFor(it) }
                         }
 
                         Row(
@@ -989,7 +989,7 @@ private fun AgentDepositModal(
                 } else if (uiState.agentBalancesMap.isNotEmpty()) {
                     uiState.agentBalancesMap
                 } else {
-                    mapOf("CDF" to 250000.0, "USD" to 150.0)
+                    emptyMap()
                 }
 
                 // Mini client banner
@@ -1478,7 +1478,7 @@ private fun AgentWithdrawModal(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("USD", "CDF", "EUR").forEach { curr ->
+                    uiState.userCurrencies.forEach { curr ->
                         val selected = uiState.agentWithdrawCurrency == curr
                         Surface(
                             shape = RoundedCornerShape(20.dp),
@@ -2092,11 +2092,7 @@ private fun SweepCommissionModalDialog(
     onSubmit: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val available = when (uiState.sweepCurrency.uppercase()) {
-        "CDF" -> uiState.agentCommissionCdf
-        "EUR" -> uiState.agentCommissionEur
-        else -> uiState.agentCommissionUsd
-    }
+    val available = uiState.commissionFor(uiState.sweepCurrency)
 
     ModalBottomSheet(
         onDismissRequest = onClose,
@@ -2154,13 +2150,9 @@ private fun SweepCommissionModalDialog(
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("USD", "CDF", "EUR").forEach { curr ->
+                uiState.userCurrencies.forEach { curr ->
                     val selected = uiState.sweepCurrency == curr
-                    val currAvailable = when (curr) {
-                        "CDF" -> uiState.agentCommissionCdf
-                        "EUR" -> uiState.agentCommissionEur
-                        else -> uiState.agentCommissionUsd
-                    }
+                    val currAvailable = uiState.commissionFor(curr)
                     Surface(
                         shape = RoundedCornerShape(8.dp),
                         color = if (selected) Color(0xFF190A28) else Color(0xFFF1F5F9),

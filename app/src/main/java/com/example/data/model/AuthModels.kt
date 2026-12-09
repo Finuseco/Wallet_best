@@ -162,7 +162,7 @@ data class UserProfileDto(
     @Json(name = "nationality") val nationality: String? = null,
     @Json(name = "email") val email: String? = null,
     @Json(name = "phone") val phone: String? = null,
-    @Json(name = "country") val country: String? = "République démocratique du Congo",
+    @Json(name = "country") val country: String? = null,
     @Json(name = "province") val province: String? = null,
     @Json(name = "city") val city: String? = null,
     @Json(name = "address") val address: String? = null,

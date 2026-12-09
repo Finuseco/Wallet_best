@@ -877,7 +877,7 @@ private fun CpkIssueModalDialog(
 
                 // Devise (USD, CDF, EUR)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("USD", "CDF", "EUR").forEach { curr ->
+                    uiState.userCurrencies.forEach { curr ->
                         val isSelected = cpk.issueCurrency == curr
                         Surface(
                             shape = RoundedCornerShape(8.dp),

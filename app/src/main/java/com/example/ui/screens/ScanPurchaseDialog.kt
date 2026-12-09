@@ -29,7 +29,7 @@ fun ScanPurchaseDialog(raw:String,viewModel:DashboardViewModel,onClose:()->Unit)
   error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
   receipt?.let{Text(it)}
   if(receipt==null){
-   Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf("USD","EUR","CDF").forEach{c->FilterChip(selected=currency==c,label={Text(c)},enabled=!busy,onClick={currency=c;quote=null;pin=""})}}
+   Row(horizontalArrangement=Arrangement.spacedBy(4.dp)){viewModel.uiState.value.userCurrencies.forEach{c->FilterChip(selected=currency==c,label={Text(c)},enabled=!busy,onClick={currency=c;quote=null;pin=""})}}
    if(quote==null&&result?.products?.isNotEmpty()==true){
     Text("Choisissez le magasin et l’article. Les prix ci-dessous sont ceux du catalogue du magasin.")
     OutlinedTextField(quantity,{quantity=it},label={Text("Quantité")},enabled=!busy)

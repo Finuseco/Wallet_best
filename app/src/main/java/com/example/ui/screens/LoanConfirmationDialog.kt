@@ -31,7 +31,7 @@ fun LoanConfirmationDialog(uiState:DashboardUiState,viewModel:DashboardViewModel
         text={Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement=Arrangement.spacedBy(12.dp)) {
             if(busy) CircularProgressIndicator(color=BrandPurple)
             state.application?.let { q ->
-                Text(if(q.currency=="CDF") "Compte en francs congolais (CDF)" else "Compte en ${q.currency}", color=BrandPurple, fontWeight=FontWeight.Bold)
+                Text("Compte en ${q.currency}", color=BrandPurple, fontWeight=FontWeight.Bold)
                 QuoteLine("Montant demandé", formatLoanMoney(q.principal,q.currency))
                 QuoteLine("Intérêt forfaitaire", formatLoanPercent(q.interestRate))
                 QuoteLine("Total à rembourser", formatLoanMoney(q.totalRepayment,q.currency), true)

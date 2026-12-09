@@ -91,13 +91,13 @@ fun ReferralDialog(
     val natCurrencyCode = when {
         !rawCurrency.isNullOrBlank() && !rawCurrency.equals("USD", ignoreCase = true) && !rawCurrency.equals("EUR", ignoreCase = true) -> rawCurrency.uppercase()
         walletNatCode != null && !walletNatCode.equals("USD", ignoreCase = true) && !walletNatCode.equals("EUR", ignoreCase = true) -> walletNatCode.uppercase()
-        refCode.startsWith("CD", ignoreCase = true) || userCountry.contains("congo") || userCountry.contains("rdc") -> "CDF"
+        refCode.startsWith("CD", ignoreCase = true) -> "CDF"
         userCountry.contains("ivoire") || userCountry.contains("senegal") || userCountry.contains("benin") || userCountry.contains("togo") || userCountry.contains("mali") || userCountry.contains("burkina") || userCountry.contains("niger") -> "XOF"
         userCountry.contains("cameroun") || userCountry.contains("gabon") || userCountry.contains("tchad") || userCountry.contains("centrafrique") || userCountry.contains("guinée équatoriale") -> "XAF"
         userCountry.contains("guinée") || userCountry.contains("guinea") -> "GNF"
         userCountry.contains("rwanda") -> "RWF"
         userCountry.contains("kenya") -> "KES"
-        else -> "CDF" // Devise nationale par défaut CashPay All (RDC)
+        else -> walletNatCode?.uppercase() ?: "USD"
     }
 
     val natCurrencySymbol = when (natCurrencyCode) {

@@ -524,7 +524,8 @@ fun PayScanDialog(
 
                 // Supermarket Basket Live Summary Card
                 val basketTotalInSelected = dashboardViewModel.calculateBasketTotalInCurrency(paymentCurrency)
-                val totalCdf = dashboardViewModel.calculateBasketTotalInCurrency("CDF")
+                val natCur = uiState.nationalCurrencyCode ?: "USD"
+                val totalNat = dashboardViewModel.calculateBasketTotalInCurrency(natCur)
                 val totalUsd = dashboardViewModel.calculateBasketTotalInCurrency("USD")
 
                 Surface(
@@ -553,7 +554,7 @@ fun PayScanDialog(
 
                             // Currency Chips Selector (USD, CDF, EUR)
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                listOf("USD", "CDF", "EUR").forEach { curr ->
+                                uiState.userCurrencies.forEach { curr ->
                                     val isCurrSelected = paymentCurrency.equals(curr, ignoreCase = true)
                                     Box(
                                         modifier = Modifier
@@ -603,7 +604,7 @@ fun PayScanDialog(
                                     color = Color.Gray
                                 )
                                 Text(
-                                    text = if (!totalCdf.isFinite() || !totalUsd.isFinite()) "Taux indisponible" else if (paymentCurrency == "USD") "≈ ${String.format(java.util.Locale.US, "%,.0f CDF", totalCdf)}"
+                                    text = if (!totalNat.isFinite() || !totalUsd.isFinite()) "Taux indisponible" else if (paymentCurrency == "USD" && natCur != "USD") "≈ ${com.example.util.Currencies.format(totalNat, natCur)} $natCur"
                                            else "≈ ${String.format(java.util.Locale.US, "%.2f USD", totalUsd)}",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,

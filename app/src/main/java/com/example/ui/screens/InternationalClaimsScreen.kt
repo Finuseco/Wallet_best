@@ -591,7 +591,7 @@ fun NewClaimDialog(
         "moneygram" to "MoneyGram",
         "ria" to "Ria"
     )
-    val currencies = listOf("USD", "EUR", "CDF")
+    val currencies = com.example.util.Currencies.INTERNATIONAL
     val commonCountries = listOf(
         "US" to "États-Unis (US)",
         "FR" to "France (FR)",

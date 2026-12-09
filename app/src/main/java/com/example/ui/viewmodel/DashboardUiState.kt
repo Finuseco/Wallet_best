@@ -213,7 +213,7 @@ data class AgentSuiteUiState(
     val agentDepositFoundClient: AgentDepositClientDto? = null,
     val agentDepositAgentBalances: Map<String, Double> = emptyMap(),
     val agentDepositAmount: String = "",
-    val agentDepositCurrency: String = "CDF",
+    val agentDepositCurrency: String = "USD",
     val agentDepositPin: String = "",
     val isAgentDepositLoading: Boolean = false,
     val agentDepositError: String? = null,
@@ -391,7 +391,7 @@ data class ExchangeUiState(
     val isExchangeDialogOpen: Boolean = false,
     val exchangeAmount: String = "",
     val exchangeFromCurrency: String = "USD",
-    val exchangeToCurrency: String = "CDF",
+    val exchangeToCurrency: String = "EUR",
     val exchangePin: String = "",
     val isExchangeLoading: Boolean = false,
     val exchangeError: String? = null,
@@ -755,6 +755,22 @@ data class DashboardUiState(
     val repayInstallmentError: String? = loans.repayInstallmentError
     val loanInstallmentSuccess: Boolean = loans.loanInstallmentSuccess
     val loanSelectedTab: Int = loans.loanSelectedTab
+
+    // --- DEVISES : dérivées du pays/profil (jamais figées sur la RDC) ---
+    val nationalCurrencyCode: String?
+        get() = com.example.util.Currencies.normalize(main.walletResponse?.nationalCurrency?.code)
+    val userCurrencies: List<String>
+        get() = com.example.util.Currencies.forUser(nationalCurrencyCode)
+    /** Commission disponible dans une devise quelconque (carte serveur d'abord). */
+    fun commissionFor(currency: String): Double {
+        val code = currency.trim().uppercase()
+        return agent.agentCommissionsMap[code] ?: when (code) {
+            "USD" -> agent.agentCommissionUsd
+            "EUR" -> agent.agentCommissionEur
+            "CDF" -> agent.agentCommissionCdf
+            else -> 0.0
+        }
+    }
 
     // --- AGENT SUITE IMMUTABLE FIELDS ---
     val isAgentBalanceVisible: Boolean = agent.isAgentBalanceVisible
