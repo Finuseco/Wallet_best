@@ -52,3 +52,11 @@ val DarkSurface = Color(0xFF2A0E42)
 val DarkSurfaceVariant = Color(0xFF59158D)
 val DarkTextPrimary = Color(0xFFFFFFFF)
 val DarkTextSecondary = Color(0xFFA5A7C4)
+
+// --- Palette lumineuse (mélange de teintes violet / indigo / bleu / orchidée) ---
+val BrandViolet = Color(0xFF8B3FE8)
+val BrandIndigo = Color(0xFF5B5BE6)
+val BrandSky = Color(0xFF4A8BF5)
+val BrandMagenta = Color(0xFFB04ADF)
+val BrandOrchid = Color(0xFF9B5CF0)
+val BrandDeepViolet = Color(0xFF4A2A9E)

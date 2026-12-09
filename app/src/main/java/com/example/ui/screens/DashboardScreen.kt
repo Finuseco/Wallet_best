@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import androidx.compose.runtime.collectAsState
 import android.content.Context
 import android.content.pm.PackageManager
@@ -146,6 +147,12 @@ import com.example.ui.theme.MulishFontFamily
 import com.example.ui.theme.BrandBlue
 import com.example.ui.theme.BrandBlueVibrant
 import com.example.ui.theme.BrandBlueDark
+import com.example.ui.theme.BrandViolet
+import com.example.ui.theme.BrandIndigo
+import com.example.ui.theme.BrandMagenta
+import com.example.ui.theme.BrandSky
+import com.example.ui.theme.BrandOrchid
+import com.example.ui.theme.BrandDeepViolet
 import com.example.ui.theme.BrandOrange
 import com.example.ui.theme.BrandOrangeDark
 import com.example.ui.theme.BrandOrangeLight
@@ -1275,14 +1282,12 @@ fun DashboardScreen(
                             }
                         }
                         Spacer(modifier = Modifier.height(6.dp))
-                        OutlinedTextField(
-                            value = pinInput,
-                            onValueChange = { pinInput = it.filter { ch -> ch.isDigit() }.take(4) },
-                            label = { Text("Code PIN CashPay (4 chiffres)") },
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = true
-                        )
+                        PinKeypadField(
+ value = pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = { pinInput = it.filter { ch -> ch.isDigit() }.take(4) }; h(v) },
+ label = "Code PIN CashPay",
+ maxLength = 4
+)
                     } else {
                         // Currency Selector with live user balances
                         Row(
@@ -1476,14 +1481,12 @@ fun DashboardScreen(
                         
                         // Always show PIN field for validation
                         Spacer(modifier = Modifier.height(6.dp))
-                        OutlinedTextField(
-                            value = pinInput,
-                            onValueChange = { pinInput = it.filter { ch -> ch.isDigit() }.take(4) },
-                            label = { Text("Code PIN CashPay (4 chiffres)") },
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                            singleLine = true
-                        )
+                        PinKeypadField(
+ value = pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = { pinInput = it.filter { ch -> ch.isDigit() }.take(4) }; h(v) },
+ label = "Code PIN CashPay",
+ maxLength = 4
+)
                     }
 
                     if (uiState.transferError != null) {
@@ -1562,8 +1565,8 @@ fun CashPayTopHeader(
         .background(
             Brush.verticalGradient(
                 colors = listOf(
-                    Color(0xFF2A0E42),
-                    Color(0xFF190A28)
+                    Color(0xFF5B2FB8),
+                    Color(0xFF3F1F8A)
                 )
             )
         )
@@ -1851,11 +1854,7 @@ private fun BalanceCardsCarousel(
                                 .fillMaxSize()
                                 .background(
                                     Brush.linearGradient(
-                                        listOf(
-                                            BrandBlueVibrant,
-                                            BrandBlue,
-                                            BrandBlueDark
-                                        )
+                                        listOf(Color(0xFF7A3FE0), Color(0xFF8B3FE8), Color(0xFF5B5BE6))
                                     )
                                 )
                                 .padding(18.dp)
@@ -1974,11 +1973,7 @@ private fun BalanceCardsCarousel(
                                 .fillMaxSize()
                                 .background(
                                     Brush.linearGradient(
-                                        listOf(
-                                            Color(0xFF7A22D4),
-                                            Color(0xFF7A22D4),
-                                            Color(0xFF190A28)
-                                        )
+                                        listOf(Color(0xFF8B3FE8), Color(0xFF9B5CF0), Color(0xFFB04ADF))
                                     )
                                 )
                                 .padding(18.dp)
@@ -2097,11 +2092,7 @@ private fun BalanceCardsCarousel(
                                 .fillMaxSize()
                                 .background(
                                     Brush.linearGradient(
-                                        listOf(
-                                            Color(0xFF7A22D4),
-                                            Color(0xFF7A22D4),
-                                            Color(0xFF190A28)
-                                        )
+                                        listOf(Color(0xFF5B5BE6), Color(0xFF6F6CF0), Color(0xFF4A8BF5))
                                     )
                                 )
                                 .padding(18.dp)
@@ -2687,7 +2678,7 @@ private fun ToofanDashboardTab(
                         .padding(horizontal = 20.dp)
                         .clickable { dashboardViewModel.openAgentServicesScreen() },
                     shape = RoundedCornerShape(14.dp),
-                    color = Color(0xFF190A28),
+                    color = Color(0xFF4A2A9E),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)),
                     shadowElevation = 2.dp
                 ) {
@@ -2970,28 +2961,28 @@ private fun ToofanDashboardTab(
                 ) {
                     ToofanActionSquare(
                         title = "Envoyer\nTransfert",
-                        bgColor = BrandOrange,
+                        bgColor = BrandViolet,
                         icon = Icons.Default.Send,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenTransfer
                     )
                     ToofanActionSquare(
                         title = "Retrait\nEspèces",
-                        bgColor = BrandBlue,
+                        bgColor = BrandIndigo,
                         icon = Icons.Default.CallReceived,
                         modifier = Modifier.weight(1f),
                         onClick = { dashboardViewModel.openWithdrawalDialog() }
                     )
                     ToofanActionSquare(
                         title = "Crédit\n& Prêts",
-                        bgColor = BrandBlue,
+                        bgColor = BrandMagenta,
                         icon = Icons.Default.MonetizationOn,
                         modifier = Modifier.weight(1f),
                         onClick = { dashboardViewModel.openLoansScreen() }
                     )
                     ToofanActionSquare(
                         title = if (isAgentUser) "Espace\nAgent" else "PayScan\nPanier/POS",
-                        bgColor = BrandBlue,
+                        bgColor = BrandSky,
                         icon = if (isAgentUser) Icons.Default.SupportAgent else Icons.Default.QrCode,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -3008,7 +2999,7 @@ private fun ToofanDashboardTab(
                 ) {
                     ToofanActionSquare(
                         title = "Dépôt\nRecharger",
-                        bgColor = BrandOrange,
+                        bgColor = BrandOrchid,
                         icon = Icons.Default.Add,
                         modifier = Modifier.weight(1f),
                         onClick = {
@@ -3017,21 +3008,21 @@ private fun ToofanDashboardTab(
                     )
                     ToofanActionSquare(
                         title = "Paiement\nFactures",
-                        bgColor = BrandBlue,
+                        bgColor = BrandDeepViolet,
                         icon = Icons.Default.Receipt,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenServices
                     )
                     ToofanActionSquare(
                         title = "Mes\nCartes",
-                        bgColor = BrandBlue,
+                        bgColor = BrandIndigo,
                         icon = Icons.Default.CreditCard,
                         modifier = Modifier.weight(1f),
                         onClick = { dashboardViewModel.setSelectedTab(2) }
                     )
                     ToofanActionSquare(
                         title = "Voir\nPlus",
-                        bgColor = BrandBlue,
+                        bgColor = BrandViolet,
                         icon = Icons.Default.FilterList,
                         modifier = Modifier.weight(1f),
                         onClick = onActionPlusClick
@@ -4331,13 +4322,12 @@ private fun ToofanEditProfileDialog(
                     placeholder = "Adresse"
                 )
 
-                ToofanInputField(
-                    value = uiState.editPinConfirmation,
-                    onValueChange = onPinChange,
-                    placeholder = "Code PIN CashPay",
-                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword)
-                )
+                PinKeypadField(
+ value = uiState.editPinConfirmation,
+ onValueChange = { v -> val h: (String) -> Unit = onPinChange; h(v) },
+ label = "Code PIN CashPay",
+ maxLength = 4
+)
 
                 if (uiState.editErrorMessage != null) {
                     Text(
@@ -5325,15 +5315,12 @@ fun BuyCardDialog(
 
                         Spacer(modifier = Modifier.height(10.dp))
                         Text("Entrez votre code PIN CashPay pour valider", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        ToofanInputField(
-                            value = uiState.purchasePin,
-                            onValueChange = { viewModel.setPurchasePin(it) },
-                            placeholder = "Code PIN de validation",
-                            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
-                            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                                keyboardType = androidx.compose.ui.text.input.KeyboardType.NumberPassword
-                            )
-                        )
+                        PinKeypadField(
+ value = uiState.purchasePin,
+ onValueChange = { v -> val h: (String) -> Unit = { viewModel.setPurchasePin(it) }; h(v) },
+ label = "Code PIN de validation",
+ maxLength = 4
+)
                         Text(
                             "Le PIN est strictement confidentiel : ne le partagez jamais.",
                             fontSize = 10.sp,

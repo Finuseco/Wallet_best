@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -1240,18 +1241,12 @@ private fun AgentDepositModal(
                     }
                 }
 
-                OutlinedTextField(
-                    value = uiState.agentDepositPin,
-                    onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) onPinChange(it) },
-                    label = { Text("Code PIN Agent (4 chiffres)") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    leadingIcon = {
-                        Icon(imageVector = Icons.Default.Lock, contentDescription = null, tint = Color(0xFF7B42AD))
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(8.dp)
-                )
+                PinKeypadField(
+ value = uiState.agentDepositPin,
+ onValueChange = { v -> val h: (String) -> Unit = { if (it.length <= 4 && it.all { c -> c.isDigit() }) onPinChange(it) }; h(v) },
+ label = "Code PIN Agent",
+ maxLength = 4
+)
 
                 if (uiState.agentDepositError != null) {
                     Text(
@@ -1897,15 +1892,12 @@ private fun AgentLoanModal(
                     )
 
                     uiState.agentLoanFee?.let { fee -> Text("Frais : $fee ${uiState.agentLoanCurrency} · Débit agent : ${uiState.agentLoanTotalDebit} ${uiState.agentLoanCurrency}") }
-                    OutlinedTextField(
-                        value = uiState.agentLoanPin,
-                        onValueChange = { if (it.length <= 4) onPinChange(it) },
-                        label = { Text("Code PIN Agent (4 chiffres)") },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp)
-                    )
+                    PinKeypadField(
+ value = uiState.agentLoanPin,
+ onValueChange = { v -> val h: (String) -> Unit = { if (it.length <= 4) onPinChange(it) }; h(v) },
+ label = "Code PIN Agent",
+ maxLength = 4
+)
 
                     if (uiState.agentLoanRepayError != null) {
                         Text(
@@ -2268,15 +2260,12 @@ private fun SweepCommissionModalDialog(
                 color = Color(0xFF059669)
             )
 
-            OutlinedTextField(
-                value = uiState.sweepPin,
-                onValueChange = { if (it.length <= 4) onPinChange(it) },
-                label = { Text("Confirmez avec votre code PIN (4 chiffres)") },
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(8.dp)
-            )
+            PinKeypadField(
+ value = uiState.sweepPin,
+ onValueChange = { v -> val h: (String) -> Unit = { if (it.length <= 4) onPinChange(it) }; h(v) },
+ label = "Confirmez avec votre code PIN",
+ maxLength = 4
+)
 
             if (uiState.sweepCommissionError != null) {
                 Text(

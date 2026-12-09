@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -433,34 +434,12 @@ fun SendUsdtDialog(
                         fontFamily = MulishFontFamily
                     )
                     Spacer(modifier = Modifier.height(4.dp))
-                    OutlinedTextField(
-                        value = pinInput,
-                        onValueChange = { if (it.length <= 6) pinInput = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("••••", fontSize = 12.sp, color = Color(0xFF7B42AD)) },
-                        visualTransformation = if (isPinVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        trailingIcon = {
-                            IconButton(onClick = { isPinVisible = !isPinVisible }, modifier = Modifier.size(32.dp)) {
-                                Icon(
-                                    imageVector = if (isPinVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = "Afficher PIN",
-                                    tint = Color(0xFF94A3B8),
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        },
-                        shape = RoundedCornerShape(10.dp),
-                        singleLine = true,
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = UsdtTeal,
-                            unfocusedBorderColor = Color(0xFF4A2B62),
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White,
-                            focusedContainerColor = UsdtSurface,
-                            unfocusedContainerColor = UsdtSurface
-                        )
-                    )
+                    PinKeypadField(
+ value = pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = { if (it.length <= 6) pinInput = it }; h(v) },
+ label = "Afficher PIN",
+ maxLength = 4
+)
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))

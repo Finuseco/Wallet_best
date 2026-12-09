@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -491,36 +492,14 @@ fun SendBtcDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                OutlinedTextField(
-                    value = pinInput,
-                    onValueChange = {
+                PinKeypadField(
+ value = pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = {
                         pinInput = it.filter { ch -> ch.isDigit() }.take(4)
-                    },
-                    placeholder = { Text("••••", color = Color(0xFF7B42AD)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    visualTransformation = if (isPinVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    shape = RoundedCornerShape(12.dp),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedBorderColor = Color(0xFFF59E0B),
-                        unfocusedBorderColor = Color(0xFF4A2B62),
-                        focusedContainerColor = Color(0xFF190A28),
-                        unfocusedContainerColor = Color(0xFF190A28)
-                    ),
-                    trailingIcon = {
-                        IconButton(onClick = { isPinVisible = !isPinVisible }) {
-                            Icon(
-                                imageVector = if (isPinVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = "Afficher PIN",
-                                tint = Color(0xFF94A3B8),
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                    }; h(v) },
+ label = "Afficher PIN",
+ maxLength = 4
+)
 
                 Spacer(modifier = Modifier.height(18.dp))
 

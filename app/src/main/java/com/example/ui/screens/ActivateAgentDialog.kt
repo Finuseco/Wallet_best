@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -208,15 +209,12 @@ fun ActivateAgentDialog(
                         color = ToofanMainDark
                     )
 
-                    OutlinedTextField(
-                        value = pin,
-                        onValueChange = { if (it.length <= 4) onPinChange(it) },
-                        placeholder = { Text("Code PIN (4 chiffres)") },
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    PinKeypadField(
+ value = pin,
+ onValueChange = { v -> val h: (String) -> Unit = { if (it.length <= 4) onPinChange(it) }; h(v) },
+ label = "Code PIN",
+ maxLength = 4
+)
 
                     Spacer(modifier = Modifier.height(4.dp))
 

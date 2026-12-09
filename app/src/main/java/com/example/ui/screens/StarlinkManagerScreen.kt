@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
@@ -435,15 +436,12 @@ fun StarlinkManagerScreen(
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    OutlinedTextField(
-                        value = starlinkState.pinInput,
-                        onValueChange = { dashboardViewModel.onStarlinkPinChanged(it) },
-                        label = { Text("Code PIN CashPay (4 chiffres)") },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    PinKeypadField(
+ value = starlinkState.pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = { dashboardViewModel.onStarlinkPinChanged(it) }; h(v) },
+ label = "Code PIN CashPay",
+ maxLength = 4
+)
 
                     Spacer(modifier = Modifier.height(18.dp))
 
@@ -688,15 +686,12 @@ fun StarlinkManagerScreen(
                     )
                     Spacer(modifier = Modifier.height(14.dp))
 
-                    OutlinedTextField(
-                        value = starlinkState.pinInput,
-                        onValueChange = { dashboardViewModel.onStarlinkPinChanged(it) },
-                        label = { Text("Code PIN CashPay (4 chiffres)") },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    PinKeypadField(
+ value = starlinkState.pinInput,
+ onValueChange = { v -> val h: (String) -> Unit = { dashboardViewModel.onStarlinkPinChanged(it) }; h(v) },
+ label = "Code PIN CashPay",
+ maxLength = 4
+)
 
                     Spacer(modifier = Modifier.height(18.dp))
 
@@ -1589,15 +1584,12 @@ fun StarlinkAddSubCustomerDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = pinCode,
-                    onValueChange = { pinCode = it },
-                    label = { Text("Code PIN d'accès") },
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                PinKeypadField(
+ value = pinCode,
+ onValueChange = { v -> val h: (String) -> Unit = { pinCode = it }; h(v) },
+ label = "Code PIN d'accès",
+ maxLength = 4
+)
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(

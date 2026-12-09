@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.components.PinKeypadField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -495,24 +496,12 @@ fun TvSubscriptionDialog(
                                 color = Color(0xFFE6DCF0)
                             )
                             Spacer(modifier = Modifier.height(6.dp))
-                            OutlinedTextField(
-                                value = tv.pin,
-                                onValueChange = { viewModel.setTvPin(it) },
-                                modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text("Code PIN secret à 4 chiffres", color = Color(0xFF7B42AD), fontSize = 12.sp) },
-                                singleLine = true,
-                                visualTransformation = PasswordVisualTransformation(),
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = BrandGreen,
-                                    unfocusedBorderColor = DarkBorderColor,
-                                    focusedTextColor = Color.White,
-                                    unfocusedTextColor = Color.White,
-                                    focusedContainerColor = DarkCardBg,
-                                    unfocusedContainerColor = DarkCardBg
-                                ),
-                                shape = RoundedCornerShape(10.dp)
-                            )
+                            PinKeypadField(
+ value = tv.pin,
+ onValueChange = { v -> val h: (String) -> Unit = { viewModel.setTvPin(it) }; h(v) },
+ label = "Code PIN secret à 4 chiffres",
+ maxLength = 4
+)
                         }
 
                         // Submit error message
