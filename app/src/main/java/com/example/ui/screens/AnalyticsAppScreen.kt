@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.util.Currencies
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -1369,7 +1370,7 @@ private fun NeumorphicTotalPortfolioCard(
             ) {
                 val fiat = walletResponse?.balances?.fiat ?: emptyMap()
                 PortfolioCurrencyPill(label = "USD", value = String.format(Locale.US, "$ %,.2f", fiat["USD"] ?: 0.0), color = NeumorphGreen, modifier = Modifier.weight(1f))
-                uiState.nationalCurrencyCode?.let { nat -> PortfolioCurrencyPill(label = nat, value = com.example.util.Currencies.format(fiat[nat] ?: 0.0, nat), color = NeumorphCyan, modifier = Modifier.weight(1f)) }
+                Currencies.normalize(walletResponse?.nationalCurrency?.code)?.takeIf { it != "USD" && it != "EUR" }?.let { nat -> PortfolioCurrencyPill(label = nat, value = Currencies.format(fiat[nat] ?: 0.0, nat), color = NeumorphCyan, modifier = Modifier.weight(1f)) }
                 PortfolioCurrencyPill(label = "BTC", value = String.format(Locale.US, "%.5f ₿", walletResponse?.bitcoin?.balance ?: 0.0), color = NeumorphBlue, modifier = Modifier.weight(1f))
                 PortfolioCurrencyPill(label = "USDT", value = String.format(Locale.US, "%,.2f ₮", usdtBalance), color = Color(0xFF26A17B), modifier = Modifier.weight(1f))
             }
@@ -2246,7 +2247,7 @@ private fun NeumorphicUserBtcPortfolioCard(
             )
 
             Text(
-                text = "≈ ${String.format(Locale.US, "$ %,.2f USD", usdEquivalent)} • ${if (natEquivalent != null && natCode != null) com.example.util.Currencies.format(natEquivalent, natCode) + " " + natCode else "taux non configuré"}",
+                text = "≈ ${String.format(Locale.US, "$ %,.2f USD", usdEquivalent)} • ${if (natEquivalent != null && natCode != null) Currencies.format(natEquivalent, natCode) + " " + natCode else "taux non configuré"}",
                 fontFamily = MulishFontFamily,
                 fontSize = 11.5.sp,
                 color = NeumorphCyan,
