@@ -748,13 +748,17 @@ class AuthViewModel(
         }
     }
 
-    fun sendRegisterPhoneOtp(phone: String, accountType: String = "national", channel: String = "sms") {
+    fun sendRegisterPhoneOtp(phone: String, accountType: String = "national", channel: String = "sms", email: String? = null) {
         if (phone.isBlank()) return
+        if (channel == "email" && !android.util.Patterns.EMAIL_ADDRESS.matcher(email.orEmpty().trim()).matches()) {
+            _uiState.update { it.copy(phoneOtpError = "Entrez une adresse email valide pour recevoir le code.", phoneOtpSuccess = null) }
+            return
+        }
         _uiState.update { it.copy(isPhoneOtpSending = true, phoneOtpError = null, phoneOtpSuccess = null, existingAccountErrorModalMessage = null) }
         viewModelScope.launch {
-            val res = repository.registerSendPhoneOtp(phone.trim(), accountType, channel)
+            val res = repository.registerSendPhoneOtp(phone.trim(), accountType, channel, email)
             res.onSuccess { resp ->
-                val channelLabel = if (channel.lowercase() == "whatsapp") "WhatsApp" else "SMS"
+                val channelLabel = when (channel.lowercase()) { "whatsapp" -> "WhatsApp"; "email" -> "email"; else -> "SMS" }
                 _uiState.update {
                     it.copy(
                         isPhoneOtpSending = false,

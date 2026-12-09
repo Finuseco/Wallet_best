@@ -355,9 +355,9 @@ class CashPayRepository(
         return register(RegisterRequest(action = "verify_phone", phone = phone, countryCode = countryCode, country = country))
     }
 
-    suspend fun registerSendPhoneOtp(phone: String, accountType: String = "national", preferredOtpChannel: String = "sms"): Result<RegisterResponse> {
+    suspend fun registerSendPhoneOtp(phone: String, accountType: String = "national", preferredOtpChannel: String = "sms", email: String? = null): Result<RegisterResponse> {
         val cleanPhone = phone.filter { it.isDigit() }
-        return register(RegisterRequest(action = "start", phone = cleanPhone, accountType = accountType.lowercase(), preferredOtpChannel = preferredOtpChannel))
+        return register(RegisterRequest(action = "start", phone = cleanPhone, accountType = accountType.lowercase(), preferredOtpChannel = preferredOtpChannel, otpEmail = email?.trim()?.takeIf { it.isNotEmpty() && preferredOtpChannel == "email" }))
     }
 
     suspend fun registerVerifyPhoneOtp(phone: String, countryCode: String = "CD", country: String = "République démocratique du Congo", otp: String = ""): Result<RegisterResponse> {

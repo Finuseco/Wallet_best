@@ -898,6 +898,26 @@ fun RegisterAccountScreen(
                                                         selected = selectedOtpChannel == "whatsapp",
                                                         modifier = Modifier.weight(1f)
                                                     ) { selectedOtpChannel = "whatsapp" }
+
+                                                    OtpChannelCard(
+                                                        title = "Email",
+                                                        channel = "email",
+                                                        icon = Icons.Default.Email,
+                                                        selected = selectedOtpChannel == "email",
+                                                        modifier = Modifier.weight(1f)
+                                                    ) { selectedOtpChannel = "email" }
+                                                }
+
+                                                if (selectedOtpChannel == "email") {
+                                                    Spacer(modifier = Modifier.height(8.dp))
+                                                    OutlinedTextField(
+                                                        value = emailOptional,
+                                                        onValueChange = { emailOptional = it.trim() },
+                                                        label = { Text("Adresse email pour recevoir le code") },
+                                                        singleLine = true,
+                                                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Email),
+                                                        modifier = Modifier.fillMaxWidth()
+                                                    )
                                                 }
 
                                                 Spacer(modifier = Modifier.height(14.dp))
@@ -908,7 +928,8 @@ fun RegisterAccountScreen(
                                                         viewModel.sendRegisterPhoneOtp(
                                                             phone = uiState.fullPhone,
                                                             accountType = accountType,
-                                                            channel = selectedOtpChannel
+                                                            channel = selectedOtpChannel,
+                                                            email = emailOptional
                                                         )
                                                     },
                                                     enabled = uiState.isPhoneValid && !uiState.isPhoneOtpSending,
