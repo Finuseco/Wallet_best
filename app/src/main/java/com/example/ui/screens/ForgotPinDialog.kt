@@ -202,7 +202,7 @@ fun ForgotPinDialog(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                val channels = listOf("sms" to "💬 SMS", "whatsapp" to "🟢 WhatsApp")
+                                val channels = listOf("sms" to "SMS", "whatsapp" to "WhatsApp")
                                 channels.forEach { (chKey, chLabel) ->
                                     val isSel = channel == chKey
                                     Surface(

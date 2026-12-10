@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -149,9 +150,9 @@ fun OtpScreen(
 
                         val channels = uiState.channels.map { channelId ->
                             when (channelId.lowercase()) {
-                                "sms" -> Triple("sms", "SMS sécurisé", uiState.maskedPhone)
-                                "whatsapp" -> Triple("whatsapp", "WhatsApp Direct", uiState.maskedPhone)
-                                "email" -> Triple("email", "Courrier électronique", uiState.maskedEmail)
+                                "sms" -> Triple("sms", "SMS", uiState.maskedPhone)
+                                "whatsapp" -> Triple("whatsapp", "WhatsApp", uiState.maskedPhone)
+                                "email" -> Triple("email", "Email", uiState.maskedEmail)
                                 else -> Triple(channelId, channelId.replaceFirstChar { it.uppercase() }, uiState.maskedPhone)
                             }
                         }
@@ -187,13 +188,14 @@ fun OtpScreen(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Row(
+                                        modifier = Modifier.weight(1f),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                                     ) {
                                         Surface(
                                             shape = CircleShape,
                                             color = if (isSelected) BrandPurple.copy(alpha = 0.15f) else ToofanBgColor,
-                                            modifier = Modifier.size(38.dp)
+                                            modifier = Modifier.size(40.dp)
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
                                                 Icon(
@@ -205,16 +207,20 @@ fun OtpScreen(
                                             }
                                         }
 
-                                        Column {
+                                        Column(modifier = Modifier.weight(1f)) {
                                             Text(
                                                 text = channelTitle,
                                                 fontFamily = MulishFontFamily,
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 14.sp,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                                 color = ToofanMainDark
                                             )
                                             Text(
                                                 text = maskedRecipient,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                                 fontFamily = MulishFontFamily,
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Medium,

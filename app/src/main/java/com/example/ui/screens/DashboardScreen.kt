@@ -6263,55 +6263,42 @@ fun ContactsPageDialog(
                         .fillMaxWidth()
                         .statusBarsPadding()
                         .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        IconButton(onClick = onDismiss) {
-                            Icon(Icons.Default.ArrowBack, contentDescription = "Retour", tint = Color.White)
-                        }
-                        Column {
-                            Text(
-                                text = "Contacts & Répertoire",
-                                fontFamily = MulishFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 18.sp,
-                                color = Color.White
-                            )
-                            Text(
-                                text = "Détection automatique des comptes CashPay",
-                                fontFamily = MulishFontFamily,
-                                fontSize = 11.sp,
-                                color = SuccessGreen
-                            )
-                        }
+                    IconButton(onClick = onDismiss, modifier = Modifier.size(44.dp)) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Retour", tint = Color.White)
                     }
-
-                    // Button to manually add / verify a number or wallet
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Contacts",
+                            fontFamily = MulishFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            color = Color.White
+                        )
+                        Text(
+                            text = "Comptes CashPay détectés",
+                            fontFamily = MulishFontFamily,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            color = Color.White.copy(alpha = 0.65f)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    // Bouton rond « ajouter un contact » : taille fixe, toujours visible à droite
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = SuccessGreen.copy(alpha = 0.2f),
-                        border = BorderStroke(1.dp, SuccessGreen),
-                        modifier = Modifier.clickable {
-                            dashboardViewModel.openAddContactDialog()
-                        }
+                        shape = CircleShape,
+                        color = Color(0xFF7A22D4),
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clickable { dashboardViewModel.openAddContactDialog() }
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(Icons.Default.Add, contentDescription = null, tint = SuccessGreen, modifier = Modifier.size(16.dp))
-                            Text(
-                                text = "Ajouter",
-                                fontFamily = MulishFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 12.sp,
-                                color = SuccessGreen
-                            )
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.PersonAdd, contentDescription = "Ajouter un contact", tint = Color.White, modifier = Modifier.size(22.dp))
                         }
                     }
                 }

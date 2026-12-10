@@ -213,10 +213,11 @@ fun ExchangeDialog(
         Surface(
             modifier = Modifier
                 .widthIn(min = 310.dp, max = 350.dp)
+                .heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.9f).dp)
                 .wrapContentHeight()
                 .padding(16.dp),
             shape = RoundedCornerShape(22.dp),
-            color = Color(0xFF190A28),
+            color = Color(0xFF2E1560),
             shadowElevation = 24.dp,
             border = BorderStroke(1.dp, Color(0xFF190A28))
         ) {

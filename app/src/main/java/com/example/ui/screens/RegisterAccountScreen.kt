@@ -884,7 +884,7 @@ fun RegisterAccountScreen(
                                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                                 ) {
                                                     OtpChannelCard(
-                                                        title = "SMS sécurisé",
+                                                        title = "SMS",
                                                         channel = "sms",
                                                         icon = Icons.Default.Sms,
                                                         selected = selectedOtpChannel == "sms",
@@ -892,7 +892,7 @@ fun RegisterAccountScreen(
                                                     ) { selectedOtpChannel = "sms" }
 
                                                     OtpChannelCard(
-                                                        title = "WhatsApp Direct",
+                                                        title = "WhatsApp",
                                                         channel = "whatsapp",
                                                         icon = Icons.Default.Chat,
                                                         selected = selectedOtpChannel == "whatsapp",
@@ -1553,21 +1553,29 @@ private fun OtpChannelCard(
             ),
         color = if (selected) ToofanGreen.copy(alpha = 0.08f) else ToofanWhite
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 68.dp)
+                .padding(horizontal = 4.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = title,
                 tint = if (selected) ToofanGreen else ToofanBodyText,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(22.dp)
             )
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = title,
                 fontFamily = MulishFontFamily,
                 fontSize = 12.sp,
+                maxLines = 1,
+                softWrap = false,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 color = if (selected) ToofanGreen else ToofanMainDark
             )
