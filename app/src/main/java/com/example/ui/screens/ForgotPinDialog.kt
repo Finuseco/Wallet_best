@@ -187,7 +187,7 @@ fun ForgotPinDialog(
                             ToofanInputField(
                                 value = phone,
                                 onValueChange = onPhoneChange,
-                                placeholder = "+243812345678"
+                                placeholder = "+indicatif et numéro"
                             )
 
                             Text(

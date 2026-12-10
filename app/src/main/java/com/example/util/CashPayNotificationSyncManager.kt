@@ -1,5 +1,6 @@
 package com.example.util
 
+import kotlinx.coroutines.flow.first
 import android.content.Context
 import android.util.Log
 import com.example.data.local.CashPayDao
@@ -47,42 +48,48 @@ class CashPayNotificationSyncManager(
     }
 
     fun syncNow(forcePushOnSessionUnlock: Boolean = false) {
-        syncScope.launch {
-            try {
-                val token = ApiClient.sessionToken
-                if (token.isNullOrBlank() || token.startsWith("token_")) return@launch
+        syncScope.launch { syncNowAndWait() }
+    }
 
-                val response = apiService.getNotifications(limit = 20)
-                if (response.isSuccessful && response.body() != null && response.body()!!.success) {
-                    val dtos = response.body()!!.notifications
-                    val entities = dtos.map { dto ->
-                        NotificationEntity(
-                            id = dto.id,
-                            title = dto.title ?: "Notification CashPay All",
-                            description = dto.description ?: "",
-                            timestamp = dto.timestamp ?: "",
-                            read = dto.read,
-                            type = dto.type ?: "general",
-                            link = dto.link
-                        )
-                    }
-                    dao.insertNotifications(entities)
-
-                    // 1. Post push notifications only for genuinely new unshown and unread notifications
-                    dtos.forEach { dto ->
-                        if (!dto.read && !CashPayNotificationHelper.isNotificationAlreadyShown(context, dto.id)) {
-                            CashPayNotificationHelper.showPushNotification(context, dto)
-                        }
-                    }
-
-                    // Update Home Screen Widget with latest notifications
-                    try {
-                        com.example.widget.NotificationWidgetProvider.updateAllWidgets(context)
-                    } catch (_: Exception) {}
-                }
-            } catch (e: Exception) {
-                Log.w("NotificationSync", "Erreur lors de la synchronisation des notifications: ${e.message}")
+    /** Synchronisation complète (utilisable depuis WorkManager, même si le processus vient de démarrer). */
+    suspend fun syncNowAndWait() {
+        try {
+            var token = ApiClient.sessionToken
+            if (token.isNullOrBlank()) {
+                token = dao.getSessionOnce()?.sessionToken
+                if (!token.isNullOrBlank() && !token.startsWith("token_")) ApiClient.sessionToken = token
             }
+            if (token.isNullOrBlank() || token.startsWith("token_")) return
+
+            val response = apiService.getNotifications(limit = 20)
+            if (response.isSuccessful && response.body() != null && response.body()!!.success) {
+                val dtos = response.body()!!.notifications
+                val entities = dtos.map { dto ->
+                    NotificationEntity(
+                        id = dto.id,
+                        title = dto.title ?: "Notification CashPay All",
+                        description = dto.description ?: "",
+                        timestamp = dto.timestamp ?: "",
+                        read = dto.read,
+                        type = dto.type ?: "general",
+                        link = dto.link
+                    )
+                }
+                dao.insertNotifications(entities)
+
+                dtos.forEach { dto ->
+                    if (!dto.read && !CashPayNotificationHelper.isNotificationAlreadyShown(context, dto.id)) {
+                        CashPayNotificationHelper.showPushNotification(context, dto)
+                    }
+                }
+                try {
+                    com.example.widget.NotificationWidgetProvider.updateAllWidgets(context)
+                } catch (_: Exception) {}
+            } else if (response.code() == 401) {
+                Log.w("NotificationSync", "Session expirée (401) : reconnexion nécessaire pour recevoir les alertes.")
+            }
+        } catch (e: Exception) {
+            Log.w("NotificationSync", "Erreur lors de la synchronisation des notifications: ${e.message}")
         }
     }
 

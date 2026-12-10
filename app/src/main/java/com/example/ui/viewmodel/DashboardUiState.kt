@@ -148,7 +148,7 @@ data class WithdrawalUiState(
     val withdrawalCurrency: String = "USD",
     val withdrawalCountryCode: String = "CD",
     val withdrawalCountryName: String = "RD Congo",
-    val withdrawalCountryDialCode: String = "+243",
+    val withdrawalCountryDialCode: String = "",
     val withdrawalPreview: WithdrawalPreviewDto? = null,
     val isWithdrawalPreviewLoading: Boolean = false,
     val withdrawalPreviewError: String? = null,

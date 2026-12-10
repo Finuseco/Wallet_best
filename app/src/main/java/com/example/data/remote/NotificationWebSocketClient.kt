@@ -15,6 +15,18 @@ class NotificationWebSocketClient(
     private val onNotificationReceived: (NotificationDto) -> Unit
 ) {
     private var webSocket: WebSocket? = null
+    @Volatile private var wantedToken: String? = null
+    @Volatile private var retryDelaySec = 3L
+    private val reconnectExecutor = java.util.concurrent.Executors.newSingleThreadScheduledExecutor()
+
+    private fun scheduleReconnect() {
+        val token = wantedToken ?: return
+        val delay = retryDelaySec
+        retryDelaySec = (retryDelaySec * 2).coerceAtMost(60L)
+        reconnectExecutor.schedule({
+            if (wantedToken != null && webSocket == null) connect(token)
+        }, delay, TimeUnit.SECONDS)
+    }
     private val client = OkHttpClient.Builder()
         .readTimeout(0, TimeUnit.MILLISECONDS)
         .pingInterval(30, TimeUnit.SECONDS)
@@ -33,6 +45,7 @@ class NotificationWebSocketClient(
             return
         }
 
+        wantedToken = token
         if (webSocket != null) return
 
         val request = Request.Builder()
@@ -45,6 +58,7 @@ class NotificationWebSocketClient(
         webSocket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {
                 Log.d("NotificationWS", "WebSocket connecté avec succès")
+                retryDelaySec = 3L
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
@@ -61,16 +75,19 @@ class NotificationWebSocketClient(
             override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
                 Log.w("NotificationWS", "Notification WebSocket indisponible ou fermé: ${t.message}")
                 this@NotificationWebSocketClient.webSocket = null
+                scheduleReconnect()
             }
 
             override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
                 Log.d("NotificationWS", "WebSocket fermé: $reason")
                 this@NotificationWebSocketClient.webSocket = null
+                scheduleReconnect()
             }
         })
     }
 
     fun disconnect() {
+        wantedToken = null
         webSocket?.close(1000, "User disconnected")
         webSocket = null
     }

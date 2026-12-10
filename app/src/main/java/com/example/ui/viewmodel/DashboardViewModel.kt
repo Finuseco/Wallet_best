@@ -2199,7 +2199,7 @@ main = it.main.copy(
 
     // --- FORGOT PIN METHODS IN DASHBOARD ---
     fun openForgotPinDialog(defaultPhone: String? = null) {
-        val phoneToUse = defaultPhone ?: _uiState.value.withdrawalRecipient.ifBlank { "+243812345678" }
+        val phoneToUse = defaultPhone ?: _uiState.value.withdrawalRecipient.ifBlank { "" }
         updateForgotPin { copy(isForgotPinDialogOpen = true,
                 forgotPinStep = 1,
                 forgotPinPhone = phoneToUse,
@@ -2392,9 +2392,9 @@ main = it.main.copy(
                 val effectiveCountry = opts.country ?: if (!agentCountry.isNullOrBlank()) {
                     com.example.data.model.AgentCountryOptionDto(
                         code = agentCountry,
-                        name = if (agentCountry.equals("CD", ignoreCase = true)) "RD Congo" else agentCountry,
-                        dialCode = if (agentCountry.equals("CD", ignoreCase = true)) "+243" else null,
-                        currencyCode = "USD"
+                        name = agentCountry,
+                        dialCode = null,
+                        currencyCode = _uiState.value.nationalCurrencyCode ?: "USD"
                     )
                 } else null
                 val finalOpts = opts.copy(country = effectiveCountry)

@@ -78,9 +78,9 @@ fun AgentCustomerOnboardingDialog(
         optionsResponse?.getAccountTypes() ?: listOf("national", "diaspora", "business")
     }
     val agentCountry = optionsResponse?.country
-    val countryDialCode = agentCountry?.dialCode ?: "+243"
-    val countryName = agentCountry?.name ?: "RD Congo"
-    val countryCode = agentCountry?.code ?: "CD"
+    val countryDialCode = agentCountry?.dialCode ?: ""
+    val countryName = agentCountry?.name ?: ""
+    val countryCode = agentCountry?.code ?: ""
 
     // --- Étape 1 : Identité Personnelle ---
     var selectedAccountType by remember { mutableStateOf("national") }

@@ -118,17 +118,28 @@ data class AuthUiState(
     val isIdentificationReady: Boolean
         get() = if (authMethod == AuthMethod.PHONE) isPhoneValid else isWalletIdValid
 
+    /** Indicatif réel d'un numéro international (préfixe le plus long connu), sans valeur imposée. */
+    private fun dialCodeOf(phone: String): String? {
+        if (!phone.startsWith("+")) return null
+        return countries.map { it.dialCode }.filter { phone.startsWith(it) }.maxByOrNull { it.length }
+    }
+
     val maskedPhone: String
         get() {
             if (!serverMaskedPhone.isNullOrBlank()) {
-                val dial = selectedCountry.dialCode
-                return "$dial $serverMaskedPhone"
+                if (serverMaskedPhone.trim().startsWith("+")) return serverMaskedPhone
+                // Indicatif du vrai numéro du compte ; jamais celui du pays présélectionné pour une connexion par ID.
+                val dial = dialCodeOf(rawPhone)
+                    ?: if (authMethod == AuthMethod.PHONE) selectedCountry.dialCode else ""
+                return "$dial $serverMaskedPhone".trim()
             }
             val phoneToMask = if (rawPhone.isNotBlank()) rawPhone else fullPhone
             val digits = phoneToMask.filter { it.isDigit() }
             return if (digits.length >= 9) {
-                val dial = if (phoneToMask.startsWith("+")) phoneToMask.substring(0, 4) else "+243"
-                val first2 = digits.drop(3).take(2)
+                val dial = dialCodeOf(phoneToMask)
+                    ?: if (phoneToMask.startsWith("+")) phoneToMask.take(4) else selectedCountry.dialCode
+                val national = digits.drop(dial.filter { it.isDigit() }.length)
+                val first2 = national.take(2)
                 val last2 = digits.takeLast(2)
                 "$dial $first2 ••• ••$last2"
             } else {
@@ -186,7 +197,12 @@ class AuthViewModel(
         viewModelScope.launch {
             repository.countries.collect { list ->
                 if (list.isNotEmpty()) {
-                    _uiState.update { it.copy(countries = list) }
+                    // Pays présélectionné : celui du téléphone (SIM/langue), sinon on garde la sélection actuelle.
+                    val deviceIso = java.util.Locale.getDefault().country.uppercase()
+                    _uiState.update { st ->
+                        val detected = if (!countryChosenByUser) list.firstOrNull { it.code.equals(deviceIso, ignoreCase = true) } else null
+                        st.copy(countries = list, selectedCountry = detected ?: st.selectedCountry)
+                    }
                 }
             }
         }
@@ -269,7 +285,10 @@ class AuthViewModel(
         _uiState.update { it.copy(countrySearchQuery = query) }
     }
 
+    private var countryChosenByUser = false
+
     fun selectCountry(country: CountryDto) {
+        countryChosenByUser = true
         _uiState.update {
             it.copy(
                 selectedCountry = country,

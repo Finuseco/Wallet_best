@@ -29,5 +29,21 @@ class CashPayApplication : Application() {
         CashPayNotificationHelper.initNotificationChannel(this)
         // Instantiate and warm up NotificationSyncManager
         notificationSyncManager
+        try {
+            val request = androidx.work.PeriodicWorkRequestBuilder<com.example.util.NotificationSyncWorker>(15, java.util.concurrent.TimeUnit.MINUTES)
+                .setConstraints(
+                    androidx.work.Constraints.Builder()
+                        .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
+                        .build()
+                )
+                .build()
+            androidx.work.WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "cashpay_notification_sync",
+                androidx.work.ExistingPeriodicWorkPolicy.KEEP,
+                request
+            )
+        } catch (e: Exception) {
+            android.util.Log.w("CashPayApplication", "WorkManager indisponible: ${e.message}")
+        }
     }
 }
