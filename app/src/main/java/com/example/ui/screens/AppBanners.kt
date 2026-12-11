@@ -187,18 +187,40 @@ fun UpdateBannerSlot() {
     }
 }
 
-/** Bannière publicitaire cliquable sous le statut agent (même largeur que la carte agent). */
+/** Bande défilante sous le statut agent : 1 bannière fixe, 2 ou plus défilent seules toutes les 5 secondes. */
 @Composable
 fun AgentBelowBannerSlot() {
     val context = LocalContext.current
     val list = rememberBanners().filter { it.placement == "agent_below" }
     if (list.isEmpty()) return
-    val b = list.first()
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).clickable { openBanner(context, b) },
-        shape = RoundedCornerShape(14.dp), color = Color.Transparent, shadowElevation = 2.dp,
-    ) {
-        BannerMedia(b, Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).let { if (b.mediaType == "video") it.aspectRatio(2f) else it }, ContentScale.FillWidth)
+    @Composable
+    fun Card(b: AppBanner) {
+        Surface(
+            modifier = Modifier.fillMaxWidth().clickable { openBanner(context, b) },
+            shape = RoundedCornerShape(14.dp), color = Color.Transparent, shadowElevation = 2.dp,
+        ) {
+            BannerMedia(b, Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).let { if (b.mediaType == "video") it.aspectRatio(2f) else it }, ContentScale.FillWidth)
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+        if (list.size == 1) {
+            Card(list[0])
+        } else {
+            val pager = androidx.compose.foundation.pager.rememberPagerState(pageCount = { list.size })
+            LaunchedEffect(list.size) {
+                while (true) {
+                    kotlinx.coroutines.delay(5000)
+                    pager.animateScrollToPage((pager.currentPage + 1) % list.size)
+                }
+            }
+            androidx.compose.foundation.pager.HorizontalPager(state = pager, pageSpacing = 12.dp, verticalAlignment = Alignment.Top) { i -> Card(list[i]) }
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.Center) {
+                list.indices.forEach { i ->
+                    Box(Modifier.padding(horizontal = 3.dp).size(if (i == pager.currentPage) 8.dp else 6.dp)
+                        .background(if (i == pager.currentPage) Color(0xFF7C3AED) else Color(0xFFCBC3D6), CircleShape))
+                }
+            }
+        }
     }
 }
 
@@ -207,25 +229,31 @@ fun AgentBelowBannerSlot() {
 fun PopupBannerHost() {
     val context = LocalContext.current
     val all = rememberBanners()
-    var chosen by remember { mutableStateOf<AppBanner?>(null) }
+    var queue by remember { mutableStateOf(emptyList<AppBanner>()) }
+    var current by remember { mutableStateOf<AppBanner?>(null) }
     LaunchedEffect(all) {
-        if (chosen != null || BannerRepo.popupHandled || all.isEmpty()) return@LaunchedEffect
+        if (queue.isNotEmpty() || BannerRepo.popupHandled || all.isEmpty()) return@LaunchedEffect
         val now = System.currentTimeMillis()
-        val candidate = all.filter { it.placement == "popup" }.firstOrNull { c ->
+        val eligible = all.filter { it.placement == "popup" }.filter { c ->
             val last = prefs(context).getLong("popup_${c.id}", 0L)
             last == 0L || (c.repeatHours > 0 && now - last >= c.repeatHours * 3_600_000L)
         }
         BannerRepo.popupHandled = true
-        if (candidate != null) {
+        queue = eligible
+    }
+    // Les pop-up défilent l'un après l'autre : le suivant apparaît 1,5 s après la fermeture du précédent.
+    LaunchedEffect(queue, current) {
+        if (current == null && queue.isNotEmpty()) {
+            kotlinx.coroutines.delay(1500)
+            val next = queue.first()
+            queue = queue.drop(1)
             // Marqué dès l'affichage : fermer l'application avec le pop-up ouvert ne le fait pas revenir à chaque session.
-            prefs(context).edit().putLong("popup_${candidate.id}", now).apply()
-            chosen = candidate
+            prefs(context).edit().putLong("popup_${next.id}", System.currentTimeMillis()).apply()
+            current = next
         }
     }
-    val b = chosen ?: return
-    var open by remember(b.id) { mutableStateOf(true) }
-    if (!open) return
-    fun close() { prefs(context).edit().putLong("popup_${b.id}", System.currentTimeMillis()).apply(); open = false }
+    val b = current ?: return
+    fun close() { current = null }
     Dialog(onDismissRequest = { if (b.dismissible) close() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.padding(24.dp).fillMaxWidth(0.88f)) {
             Surface(shape = RoundedCornerShape(20.dp), color = Color.White, modifier = Modifier.fillMaxWidth()) {

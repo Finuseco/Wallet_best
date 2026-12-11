@@ -2669,7 +2669,7 @@ private fun ToofanDashboardTab(
             contentPadding = PaddingValues(top = 8.dp, bottom = 100.dp)
         ) {
             // Action Buttons: Agent (if role agent), Retrait, Crédit, Transfer, Payment, Services
-            val isAgentUser = userProfile?.role?.lowercase()?.trim() == "agent"
+            val isAgentUser = com.example.data.model.isAgentRole(userProfile?.role)
 
         item { UpdateBannerSlot() }
 
@@ -6829,7 +6829,7 @@ fun ActionPlusModalDialog(
     onAgentHistory: () -> Unit = {},
     onAgentShopping: () -> Unit = {}
 ) {
-    val isAgent = userProfile?.role?.lowercase()?.trim() == "agent"
+    val isAgent = com.example.data.model.isAgentRole(userProfile?.role)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -7065,7 +7065,7 @@ fun CashPaySettingsModal(
 ) {
     var selectedLang by remember { mutableStateOf("Français (RDC)") }
     var isBiometricEnabled by remember { mutableStateOf(true) }
-    val isAgentUser = userProfile?.role?.lowercase()?.trim() == "agent"
+    val isAgentUser = com.example.data.model.isAgentRole(userProfile?.role)
 
     AlertDialog(
         onDismissRequest = onDismiss,

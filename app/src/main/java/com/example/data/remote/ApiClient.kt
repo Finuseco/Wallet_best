@@ -126,7 +126,7 @@ object ApiClient {
         }
         currentUserRole?.takeIf { it.isNotBlank() }?.let { role ->
             builder.addHeader("x-role", role)
-            if (role.equals("agent", ignoreCase = true)) {
+            if (com.example.data.model.isAgentRole(role)) {
                 builder.addHeader("x-is-agent", "true")
                 builder.addHeader("x-agent", "true")
             }

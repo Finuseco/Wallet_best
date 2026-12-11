@@ -1682,7 +1682,7 @@ main = it.main.copy(
                         val profile = resp.profile
                         val role = profile.role?.lowercase() ?: "client"
 
-                        if (role == "agent") {
+                        if (com.example.data.model.isAgentRole(role)) {
                             updateWithdrawal { copy(searchedAgentProfile = profile,
                                     withdrawalStep = 2) }
                         } else {
@@ -2839,7 +2839,7 @@ agent = it.agent.copy(
             result.onSuccess { res ->
                 if (res.success && res.client != null) {
                     val clientRole = res.client.role?.lowercase()?.trim()
-                    if (clientRole == "agent") {
+                    if (com.example.data.model.isAgentRole(clientRole)) {
                         updateAgent { copy(isAgentDepositLoading = false,
                                 agentDepositError = "Le compte destinataire saisi appartient à un Agent. Le dépôt d'espèces est réservé aux comptes Clients. Pour transférer des fonds entre agents, utilisez le menu Transfert.",
                                 agentDepositFoundClient = null) }
@@ -2855,7 +2855,7 @@ agent = it.agent.copy(
                     profileRes.onSuccess { pubResp ->
                         val profile = pubResp.profile
                         if (profile != null) {
-                            if (profile.role?.lowercase()?.trim() == "agent") {
+                            if (com.example.data.model.isAgentRole(profile.role)) {
                                 updateAgent { copy(isAgentDepositLoading = false,
                                         agentDepositError = "Le compte destinataire saisi appartient à un Agent. Le dépôt d'espèces est réservé aux comptes Clients. Pour transférer des fonds entre agents, utilisez le menu Transfert.",
                                         agentDepositFoundClient = null) }
@@ -2886,7 +2886,7 @@ agent = it.agent.copy(
                 val profileRes = if (isPhone) repository.searchProfileByPhone(clientRef) else repository.searchProfileByWallet(clientRef)
                 profileRes.onSuccess { pubResp ->
                     val profile = pubResp.profile
-                    if (profile != null && profile.role?.lowercase() != "agent") {
+                    if (profile != null && !com.example.data.model.isAgentRole(profile.role)) {
                         val clientDto = com.example.data.model.AgentDepositClientDto(
                             walletId = profile.walletId,
                             phone = clientRef,
