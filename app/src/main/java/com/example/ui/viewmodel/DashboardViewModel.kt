@@ -1120,7 +1120,10 @@ class DashboardViewModel(
         }
         updateMain { copy(isSearchingTransferRecipient = true, transferError = null) }
         viewModelScope.launch {
-            resolveProfile(raw).onSuccess { pubResp ->
+            // Mode « N° Téléphone » : on interroge d'abord la recherche par numéro, puis le reste.
+            val phoneFirst = if (_uiState.value.transferSearchMode != "wallet")
+                repository.searchProfileByPhone(raw).takeIf { it.isSuccess && it.getOrNull()?.found == true } else null
+            (phoneFirst ?: resolveProfile(raw)).onSuccess { pubResp ->
                 val profile = pubResp.profile
                 if (profile != null) {
                     _uiState.update {
