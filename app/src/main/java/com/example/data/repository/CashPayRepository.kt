@@ -1749,6 +1749,11 @@ class CashPayRepository(
         val trimmed = walletId.trim()
         if (trimmed.isBlank()) return Result.failure(Exception("Identifiant vide"))
 
+        // 0. Profil public existant (/api/v1/profile/by-phone) : accepte aussi l'ID wallet.
+        searchProfileByPhone(trimmed).let { r ->
+            if (r.isSuccess && r.getOrNull()?.found == true) return r
+        }
+
         // 1. Direct GET /api/v1/profile/by-wallet
         try {
             val directRes = apiService.searchProfileByWallet(trimmed)
