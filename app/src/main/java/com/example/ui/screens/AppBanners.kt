@@ -29,6 +29,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -40,7 +41,9 @@ data class AppBanner(
     val placement: String,
     val title: String,
     val message: String,
+    val mediaType: String,
     val imageUrl: String,
+    val videoUrl: String,
     val linkUrl: String,
     val versionName: String,
     val versionCode: Int,
@@ -51,26 +54,58 @@ data class AppBanner(
 
 private const val BANNERS_URL = "https://app.cashpay-all.com/api/v1/banners"
 
-private suspend fun fetchBanners(versionCode: Int): List<AppBanner> = withContext(Dispatchers.IO) {
-    try {
-        val c = URL("$BANNERS_URL?platform=android&version_code=$versionCode").openConnection() as HttpURLConnection
-        c.connectTimeout = 8000; c.readTimeout = 8000
-        if (c.responseCode != 200) return@withContext emptyList()
-        val arr = JSONObject(c.inputStream.bufferedReader().readText()).optJSONArray("banners") ?: return@withContext emptyList()
-        (0 until arr.length()).map { i ->
-            val o = arr.getJSONObject(i)
-            AppBanner(
-                id = o.optInt("id"), placement = o.optString("placement"),
-                title = o.optString("title").takeIf { it != "null" } ?: "",
-                message = o.optString("message").takeIf { it != "null" } ?: "",
-                imageUrl = o.optString("image_url").takeIf { it != "null" } ?: "",
-                linkUrl = o.optString("link_url").takeIf { it != "null" } ?: "",
-                versionName = o.optString("version_name").takeIf { it != "null" } ?: "",
-                versionCode = o.optInt("version_code"), forceUpdate = o.optBoolean("force_update"),
-                dismissible = o.optBoolean("dismissible", true), repeatHours = o.optInt("repeat_hours", 24),
-            )
+private fun parseBanners(text: String): List<AppBanner> {
+    val arr = JSONObject(text).optJSONArray("banners") ?: return emptyList()
+    fun JSONObject.str(k: String) = if (isNull(k)) "" else optString(k)
+    return (0 until arr.length()).map { i ->
+        val o = arr.getJSONObject(i)
+        AppBanner(
+            id = o.optInt("id"), placement = o.str("placement"), title = o.str("title"), message = o.str("message"),
+            mediaType = o.str("media_type").ifBlank { "image" }, imageUrl = o.str("image_url"), videoUrl = o.str("video_url"),
+            linkUrl = o.str("link_url"), versionName = o.str("version_name"), versionCode = o.optInt("version_code"),
+            forceUpdate = o.optBoolean("force_update"), dismissible = o.optBoolean("dismissible", true),
+            repeatHours = o.optInt("repeat_hours", 24),
+        )
+    }
+}
+
+/** Récupération unique, partagée par tous les emplacements : cache mémoire + disque (10 min) et ETag. */
+object BannerRepo {
+    private const val TTL_MS = 10 * 60 * 1000L
+    @Volatile private var memory: List<AppBanner>? = null
+    @Volatile private var memoryAt = 0L
+    /** Le pop-up n'apparaît qu'une fois par ouverture de l'application (à la connexion), jamais à chaque écran. */
+    @Volatile var popupHandled = false
+
+    private val lock = kotlinx.coroutines.sync.Mutex()
+
+    suspend fun get(context: Context, versionCode: Int): List<AppBanner> = lock.withLock { withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        memory?.let { if (now - memoryAt < TTL_MS) return@withContext it }
+        val p = prefs(context)
+        val cachedText = p.getString("cache_body", null)
+        val cachedAt = p.getLong("cache_at", 0L)
+        if (cachedText != null && now - cachedAt < TTL_MS && p.getInt("cache_vc", -1) == versionCode) {
+            return@withContext try { parseBanners(cachedText).also { memory = it; memoryAt = now } } catch (_: Exception) { emptyList() }
         }
-    } catch (_: Exception) { emptyList() }
+        try {
+            val c = URL("$BANNERS_URL?platform=android&version_code=$versionCode").openConnection() as HttpURLConnection
+            c.connectTimeout = 6000; c.readTimeout = 6000
+            p.getString("cache_etag", null)?.let { if (cachedText != null) c.setRequestProperty("If-None-Match", it) }
+            when (c.responseCode) {
+                304 -> { p.edit().putLong("cache_at", now).apply(); return@withContext cachedText?.let { parseBanners(it) } ?: emptyList() }
+                200 -> {
+                    val body = c.inputStream.bufferedReader().readText()
+                    p.edit().putString("cache_body", body).putString("cache_etag", c.getHeaderField("ETag"))
+                        .putLong("cache_at", now).putInt("cache_vc", versionCode).apply()
+                    parseBanners(body).also { memory = it; memoryAt = now }
+                }
+                else -> cachedText?.let { parseBanners(it) } ?: emptyList()
+            }
+        } catch (_: Exception) {
+            try { cachedText?.let { parseBanners(it) } ?: emptyList() } catch (_: Exception) { emptyList() }
+        }
+    } }
 }
 
 private fun openBanner(context: Context, b: AppBanner) {
@@ -95,8 +130,28 @@ private fun rememberBanners(): List<AppBanner> {
         } catch (_: Exception) { 0 }
     }
     var banners by remember { mutableStateOf(emptyList<AppBanner>()) }
-    LaunchedEffect(Unit) { banners = fetchBanners(code) }
+    LaunchedEffect(Unit) { banners = BannerRepo.get(context, code) }
     return banners
+}
+
+/** Photo ou vidéo : la vidéo démarre seule, en boucle et sans son. */
+@Composable
+private fun BannerMedia(b: AppBanner, modifier: Modifier, contentScale: ContentScale) {
+    if (b.mediaType == "video" && b.videoUrl.isNotBlank()) {
+        androidx.compose.ui.viewinterop.AndroidView(
+            modifier = modifier,
+            factory = { ctx ->
+                android.widget.VideoView(ctx).apply {
+                    setVideoURI(Uri.parse(b.videoUrl))
+                    setOnPreparedListener { mp -> mp.isLooping = true; mp.setVolume(0f, 0f); start() }
+                    setOnErrorListener { _, _, _ -> true }
+                }
+            },
+            onRelease = { it.stopPlayback() },
+        )
+    } else {
+        AsyncImage(model = b.imageUrl, contentDescription = b.title, contentScale = contentScale, modifier = modifier)
+    }
 }
 
 /** Bannière de mise à jour (haut de l'accueil) : visible tant que la version installée est plus ancienne. */
@@ -143,8 +198,7 @@ fun AgentBelowBannerSlot() {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).clickable { openBanner(context, b) },
         shape = RoundedCornerShape(14.dp), color = Color.Transparent, shadowElevation = 2.dp,
     ) {
-        AsyncImage(model = b.imageUrl, contentDescription = b.title, contentScale = ContentScale.FillWidth,
-            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)))
+        BannerMedia(b, Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).let { if (b.mediaType == "video") it.aspectRatio(2f) else it }, ContentScale.FillWidth)
     }
 }
 
@@ -152,11 +206,23 @@ fun AgentBelowBannerSlot() {
 @Composable
 fun PopupBannerHost() {
     val context = LocalContext.current
-    val now = System.currentTimeMillis()
-    val b = rememberBanners().filter { it.placement == "popup" }.firstOrNull { c ->
-        val last = prefs(context).getLong("popup_${c.id}", 0L)
-        last == 0L || (c.repeatHours > 0 && now - last >= c.repeatHours * 3_600_000L)
-    } ?: return
+    val all = rememberBanners()
+    var chosen by remember { mutableStateOf<AppBanner?>(null) }
+    LaunchedEffect(all) {
+        if (chosen != null || BannerRepo.popupHandled || all.isEmpty()) return@LaunchedEffect
+        val now = System.currentTimeMillis()
+        val candidate = all.filter { it.placement == "popup" }.firstOrNull { c ->
+            val last = prefs(context).getLong("popup_${c.id}", 0L)
+            last == 0L || (c.repeatHours > 0 && now - last >= c.repeatHours * 3_600_000L)
+        }
+        BannerRepo.popupHandled = true
+        if (candidate != null) {
+            // Marqué dès l'affichage : fermer l'application avec le pop-up ouvert ne le fait pas revenir à chaque session.
+            prefs(context).edit().putLong("popup_${candidate.id}", now).apply()
+            chosen = candidate
+        }
+    }
+    val b = chosen ?: return
     var open by remember(b.id) { mutableStateOf(true) }
     if (!open) return
     fun close() { prefs(context).edit().putLong("popup_${b.id}", System.currentTimeMillis()).apply(); open = false }
@@ -164,8 +230,9 @@ fun PopupBannerHost() {
         Box(Modifier.padding(24.dp).fillMaxWidth(0.88f)) {
             Surface(shape = RoundedCornerShape(20.dp), color = Color.White, modifier = Modifier.fillMaxWidth()) {
                 Column {
-                    AsyncImage(model = b.imageUrl, contentDescription = b.title, contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxWidth().aspectRatio(1f).clickable { openBanner(context, b); close() })
+                    Box(Modifier.fillMaxWidth().aspectRatio(1f).clickable { openBanner(context, b); close() }) {
+                        BannerMedia(b, Modifier.fillMaxSize(), ContentScale.Crop)
+                    }
                     if (b.title.isNotBlank() || b.message.isNotBlank()) Column(Modifier.padding(14.dp)) {
                         if (b.title.isNotBlank()) Text(b.title, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color(0xFF190A28))
                         if (b.message.isNotBlank()) Text(b.message, fontSize = 12.sp, color = Color(0xFF4B4558))
