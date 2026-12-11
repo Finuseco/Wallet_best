@@ -2640,6 +2640,7 @@ private fun ToofanDashboardTab(
             .fillMaxSize()
             .background(ToofanBgColor)
     ) {
+        PopupBannerHost()
         // Pinned Top Bar Header: Anchored at the top, hosting user info & balance cards carousel directly on the header layer
         CashPayTopHeader(
             userProfile = userProfile,
@@ -2669,6 +2670,8 @@ private fun ToofanDashboardTab(
         ) {
             // Action Buttons: Agent (if role agent), Retrait, Crédit, Transfer, Payment, Services
             val isAgentUser = userProfile?.role?.lowercase()?.trim() == "agent"
+
+        item { UpdateBannerSlot() }
 
         if (isAgentUser) {
             item {
@@ -2738,6 +2741,8 @@ private fun ToofanDashboardTab(
                 }
             }
         }
+
+        item { AgentBelowBannerSlot() }
 
         // Widget Installation Banner (Shown ONLY if the widget is NOT already configured on the home screen)
         item {
